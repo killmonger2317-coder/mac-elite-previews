@@ -130,6 +130,12 @@
     '.sx-own{margin:22px auto 0;max-width:1080px;padding:0 20px;font-size:14px;color:var(--muted)}.sx-own a{color:var(--accent)}' +
     '@media (max-width:640px){.sx-ph{display:none}.sx-pr{grid-template-columns:repeat(3,1fr)}.sx-pr span:first-child{grid-column:1/-1;padding-bottom:4px}.sx-pr span+span{font-size:18px;padding-top:4px}.sx-pr span+span::before{content:attr(data-l);display:block;font:600 11px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.sx-pi{flex-direction:column;align-items:flex-start}}' +
     'section[id]{scroll-margin-top:64px}' +
+    '.sx-tr{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.sx-ti{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:18px;background:var(--surface);border:1px solid color-mix(in srgb,var(--text) 10%,transparent)}.alt .sx-ti{background:var(--bg)}' +
+    '.sx-ck{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);font-weight:800;margin-bottom:6px}.sx-ti b{font-size:17px}.sx-ti small{color:var(--muted);font-size:14px;line-height:1.45}' +
+    '.sx-offer{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 12px;padding:10px 16px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:600;font-size:15px;text-align:center}' +
+    '.sx-offer i{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.04em;padding:2px 8px;border-radius:999px;border:1px dashed currentColor;opacity:.75}.sx-offer b{white-space:nowrap}' +
+    '.sx-areas{margin-top:26px}.sx-areas h3{font-size:18px;margin:0 0 10px}.sx-areas div{display:flex;flex-wrap:wrap;gap:8px}.sx-areas span{padding:7px 12px;border-radius:999px;background:var(--surface);border:1px solid color-mix(in srgb,var(--text) 10%,transparent);font-size:14px}.alt .sx-areas span{background:var(--bg)}.sx-areas small{display:block;margin-top:10px;color:var(--muted);font-size:13px}' +
+    '@media (max-width:900px){.sx-tr{grid-template-columns:repeat(2,1fr)}}@media (max-width:480px){.sx-tr{grid-template-columns:1fr}.sx-ti{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:12px;padding:16px}.sx-ti .sx-ck{margin:0}.sx-ti small{flex-basis:100%}}' +
     '@media (max-width:760px){.sx-revs{grid-template-columns:1fr}.sx-menu .sx-book{display:none}.sx-rate .big{font-size:42px}}';
   d.head.appendChild(css);
 
@@ -192,7 +198,40 @@
     ph += '<p class="sx-pn rv">' + esc(pr.note) + '</p><div class="actions rv"><a class="btn" href="#book">Book now</a>' + (tool ? '<a class="btn ghost" href="#tool">Get an exact quote</a>' : '') + '</div>';
     prEl = sec('pricing', '', ph);
   }
-  // Order: services > pricing > work > how > tool > reviews > book > faq > visit > cta
+  // Trust row (2026-12-08): the promises customers look for before booking, as competitors show them. Labeled sample.
+  var TR = {
+    detailing: [['We come to you', 'Your driveway, office or apartment lot'], ['Satisfaction guarantee', 'Not happy? We come back and make it right'], ['Fully insured', 'Your vehicle is covered while we work'], ['Easy payment', 'Card, cash or Zelle when the job is done']],
+    mechanic: [['Upfront pricing', 'You approve the price before any work'], ['Repair warranty', 'Parts and labor backed'], ['Fully insured', 'Covered while we work on your car'], ['Easy payment', 'Card, cash or Zelle']],
+    appliance: [['Upfront pricing', 'You approve the price before any work'], ['Repair warranty', 'Parts and labor backed'], ['All major brands', 'Washers to wall ovens'], ['Easy payment', 'Card, cash or Zelle']],
+    tax: [['Year-round help', 'Not just in April'], ['E-file + direct deposit', 'The fastest way to your refund'], ['IRS letter support', 'We help if the IRS writes'], ['Clear pricing', 'Your price before we start']],
+    handyman: [['Upfront quotes', 'A price before we start'], ['Fully insured', 'Covered while we work in your home'], ['Clean-up included', 'We leave it tidy'], ['Easy payment', 'Card, cash or Zelle']],
+    tree: [['Free estimates', 'Written price before any cutting'], ['Fully insured', 'Covered for work near your home'], ['Clean-up + haul-away', 'Nothing left behind'], ['Storm response', 'Fast help when limbs come down']],
+    roofing: [['Free inspections', 'Photos of what we find'], ['Insurance claim help', 'We document the damage'], ['Workmanship warranty', 'Our work is backed'], ['Fully insured', 'Licensed crews, covered work']],
+    cleaning: [['Bonded + insured', 'Peace of mind in your home'], ['Supplies included', 'We bring everything'], ['Happiness guarantee', 'Missed a spot? We come back'], ['Easy payment', 'Card, cash or Zelle']],
+    lawn: [['Free quotes', 'From a few photos'], ['Same day every week', 'You always know when'], ['Fully insured', 'Covered on your property'], ['Easy payment', 'Card, cash or Zelle']]
+  };
+  var tr = TR[ind], trEl = null;
+  if (tr) trEl = sec('trust', 'sx-trust', '<h2 class="rv">Why ' + esc(name) + '</h2><span class="sx-tag">Sample promises · we confirm yours at the consultation</span><div class="sx-tr">' +
+    tr.map(function (t, i) { return '<div class="sx-ti rv" style="transition-delay:' + i * 70 + 'ms"><span class="sx-ck" aria-hidden="true">&#10003;</span><b>' + esc(t[0]) + '</b><small>' + esc(t[1]) + '</small></div>'; }).join('') + '</div>');
+
+  // Seasonal offer ribbon under the header (competitors run holiday gift cards, tax-season pushes, storm offers)
+  var mo = new Date().getMonth() + 1, OF = null;
+  if (ind === 'tax' && (mo >= 11 || mo <= 4)) OF = mo >= 11 ? 'Tax season opens soon. Book early and get the time you want.' : 'Tax season is here. Book your appointment before the rush.';
+  else if ((mo === 11 || mo === 12) && /detailing|cleaning|handyman|lawn/.test(ind)) OF = 'Holiday gift cards available. The easiest gift on the list.';
+  else if ((mo >= 11 || mo <= 2) && ind === 'mechanic') OF = 'Winter ready: battery, brake and tire checks at your door.';
+  else if ((mo === 11 || mo === 12) && ind === 'appliance') OF = 'Hosting for the holidays? Oven and fridge repairs, fast.';
+  else if (ind === 'roofing' || ind === 'tree') OF = 'Storm damage? Ask about a free inspection.';
+  if (OF) { var rib = d.createElement('a'); rib.className = 'sx-offer'; rib.href = '#book'; rib.innerHTML = '<span>' + esc(OF) + '</span><i>Sample offer</i><b>Book &rarr;</b>'; var hdr = d.querySelector('header.top'); hdr = hdr ? hdr.closest('.wrap') || hdr : null; if (hdr && hdr.parentNode) hdr.parentNode.insertBefore(rib, hdr); }
+
+  // Areas we serve, like the suburb lists that help competitors show up in Google
+  if (visit) {
+    var AR = ['Indianapolis', 'Carmel', 'Fishers', 'Noblesville', 'Westfield', 'Zionsville', 'Lawrence', 'Greenwood', 'Avon', 'Brownsburg', 'Plainfield', 'Speedway', 'Beech Grove', 'Castleton'];
+    var ab = visit.querySelector('.rv') || visit.querySelector('.wrap');
+    if (ab) { var ad = d.createElement('div'); ad.className = 'sx-areas'; ad.innerHTML = '<h3>Areas we serve</h3><div>' + AR.map(function (a) { return '<span>' + a + '</span>'; }).join('') + '</div><small>Sample list · we set your real service area together</small>'; ab.appendChild(ad); }
+  }
+
+  // Order: services > trust > pricing > work > how > tool > reviews > book > faq > visit > cta
+  if (trEl) services = after(services, trEl);
   function after(ref, el) { if (ref && ref.parentNode) ref.parentNode.insertBefore(el, ref.nextSibling); else main.appendChild(el); return el; }
   var last = services; if (prEl) last = after(last, prEl);
   last = after(last, workEl);
@@ -208,7 +247,7 @@
 
 
   // Owner note: every booking lands in the business's private back office
-  if (book) { var own = d.createElement('p'); own.className = 'sx-own rv'; own.innerHTML = 'For the owner: every booking here lands in your private back office, where you confirm jobs, block days off and set your hours. <a href="https://maceliteconsulting.com/backoffice.html">See the back office &rarr;</a>'; book.appendChild(own); }
+  if (book) { var own = d.createElement('p'); own.className = 'sx-own rv'; own.innerHTML = 'For the owner: every booking here lands in your private back office, where you confirm jobs, block days off and set your hours. <a href="/backoffice.html">See the back office &rarr;</a>'; book.appendChild(own); }
   // Section menu under the header
   var links = [['services', 'Services'], ['pricing', 'Prices'], ['work', 'Our work'], ['reviews', 'Reviews'], ['faq', 'FAQ'], ['visit', 'Area & hours']].filter(function (l) { return d.getElementById(l[0]); });
   var menu = d.createElement('nav'); menu.className = 'sx-menu'; menu.setAttribute('aria-label', 'Sections');
@@ -230,7 +269,7 @@
   if (demo) { var a = d.createElement('a'); a.className = 'sx-c'; a.href = 'https://maceliteconsulting.com/consult.html?type=' + c.type + '&business=' + encodeURIComponent(name); a.textContent = 'Start your free consultation →'; demo.appendChild(d.createTextNode(' ')); demo.appendChild(a); }
 
   // New sections join the page's reveal-on-scroll
-  var nr = [].slice.call(d.querySelectorAll('#pricing .rv,#work .rv,#reviews .rv,#faq .rv,#cta .rv,.sx-own'));
+  var nr = [].slice.call(d.querySelectorAll('#trust .rv,#pricing .rv,#work .rv,#reviews .rv,#faq .rv,#cta .rv,.sx-own'));
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) nr.forEach(function (e) { e.classList.add('in'); });
   else { var ro = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }); }, { threshold: 0.12 }); nr.forEach(function (e) { ro.observe(e); }); }
 })();
