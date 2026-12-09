@@ -37,3 +37,13 @@ div.callbar .btn.book{background:#fff;color:#0f172a;border-color:#22c55e}
 @media (max-width:760px){.top .top-cta .btn{display:none}}
 div.callbar .btn{flex:1 1 0;min-width:0;width:auto;white-space:normal;text-align:center;line-height:1.2;padding:13px 12px;font-size:15px}
 div.callbar .btn.book{flex:0 0 auto}
+
+/* Look switch: Classic = white, calmer version of the same page (2026-12-09) */
+.look-sw{display:inline-flex;align-items:center;gap:2px;margin-left:10px;padding:2px;border-radius:999px;background:color-mix(in srgb,currentColor 16%,transparent);vertical-align:middle;white-space:nowrap}
+.look-sw>span{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.7;padding:0 6px 0 8px}
+.look-sw button{font:600 12px Inter,system-ui,sans-serif;border:0;background:transparent;color:inherit;padding:4px 11px;border-radius:999px;cursor:pointer}
+.look-sw button[aria-pressed="true"]{background:var(--bg);color:var(--text)}
+html[data-look=classic]{--bg:#ffffff;--surface:#f4f6f9;--text:#111827;--muted:#4b5563;--accent:var(--classic-accent);--on-accent:#ffffff;color-scheme:light}
+html[data-look=classic] .demo{background:#111827;color:#fff}
+html[data-look=classic] .look-sw button[aria-pressed="true"]{background:#fff;color:#111827}
+@media (max-width:560px){.look-sw{display:flex;width:max-content;margin:6px auto 0}}

@@ -1,4 +1,4 @@
-/* Industry toolkit for client previews. <script src="/demos/_kit/kit.js" data-industry="detailing|mechanic|appliance|lawn|tax" data-accent="#hex" data-font="Google Font"> */
+/* Industry toolkit for client previews. <script src="../_kit/kit.js" data-industry="detailing|mechanic|appliance|lawn|tax" data-accent="#hex" data-font="Google Font"> */
 (function () {
   var me = document.currentScript, ind = me.dataset.industry, ac = me.dataset.accent || '#0891b2', font = me.dataset.font;
   var d = document, root = d.documentElement;
@@ -14,6 +14,34 @@
     d.head.appendChild(l); root.style.setProperty('--kit-font', "'" + font + "'");
     root.classList.add('kit-font');
   }
+  // Look switch: "Bold" is the page as designed; "Classic" is a white, calmer version for owners who want plain.
+  // A link ending in ?look=classic opens the white version. The choice is remembered on this device.
+  (function () {
+    var KEY = 'mac-look', saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    var q = (location.search.match(/[?&]look=(classic|bold)\b/) || [])[1];
+    var acc = (getComputedStyle(root).getPropertyValue('--accent') || ac).trim();
+    function rgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&'); var n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+    function lum(c) { return c.map(function (v) { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }).reduce(function (s, v, i) { return s + v * [.2126, .7152, .0722][i]; }, 0); }
+    function hex(c) { return '#' + c.map(function (v) { return ('0' + Math.round(v).toString(16)).slice(-2); }).join(''); }
+    // Darken the brand color until it reads on white (contrast 4.5:1), so buttons and links stay legible.
+    var dark = /^#[0-9a-f]{3,6}$/i.test(acc) ? rgb(acc) : rgb('#0891b2'), guard = 0;
+    while ((1.05 / (lum(dark) + .05)) < 4.5 && guard++ < 40) dark = dark.map(function (v) { return v * .92; });
+    root.style.setProperty('--classic-accent', hex(dark));
+    var bar = d.querySelector('.demo'), sw;
+    function apply(l) {
+      root.dataset.look = l;
+      root.style.setProperty('--kit-ac', l === 'classic' ? hex(dark) : ac);
+      if (sw) [].forEach.call(sw.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.dataset.look === l); });
+    }
+    if (bar) {
+      sw = d.createElement('span'); sw.className = 'look-sw'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Page style');
+      sw.innerHTML = '<span>Style</span><button type="button" data-look="bold">Bold</button><button type="button" data-look="classic">Classic</button>';
+      sw.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; apply(b.dataset.look); try { localStorage.setItem(KEY, b.dataset.look); } catch (er) {} });
+      bar.appendChild(sw);
+    }
+    apply(q || saved || 'bold');
+  })();
   var og = d.querySelector('meta[property="og:title"]'), name = og ? og.content : d.title.split('|')[0].trim();
   var tel = d.querySelector('a[href^="tel:"]'), phone = tel ? tel.getAttribute('href').slice(4) : '';
   var host = d.getElementById('tool'); if (!host) return;
