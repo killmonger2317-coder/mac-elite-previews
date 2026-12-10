@@ -66,6 +66,21 @@
     });
   }
   root.style.setProperty('--kit-ac', ac);
+  // Logo badge on the hero photo, so the picture reads as theirs. Uses the owner's real logo when the
+  // Call Desk added one (.bk-logo), otherwise the page's own logo mark. Runs after the brand-kit logo is in.
+  (function () {
+    var st = d.createElement('style');
+    st.textContent = '.hero-badge{position:absolute;z-index:3;top:16px;left:16px;display:grid;place-items:center;padding:8px;border-radius:18px;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(0,0,0,.3);line-height:0}' +
+      '.hero-badge img,.hero-badge svg{height:64px;width:auto;max-width:150px;margin:0;object-fit:contain}@media (max-width:860px){.hero-badge img,.hero-badge svg{height:48px}}';
+    d.head.appendChild(st);
+    function badge() {
+      var fig = d.querySelector('.hero-img'); if (!fig || fig.querySelector('.hero-badge')) return;
+      var src = d.querySelector('.brand .bk-logo') || d.querySelector('.brand svg.logo, .brand img.logo'); if (!src) return;
+      var b = d.createElement('span'), c = src.cloneNode(true); b.className = 'hero-badge'; b.setAttribute('aria-hidden', 'true');
+      c.removeAttribute('class'); b.appendChild(c); fig.appendChild(b);
+    }
+    if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', badge); else badge();
+  })();
   // sections.js (fuller page: work, reviews, FAQ) must run before fx.js, which splits headings and builds the marquee.
   ['sections', 'fx'].forEach(function (n) {
     if (d.querySelector('script[src$="/_kit/' + n + '.js"]')) return;

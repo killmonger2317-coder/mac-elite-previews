@@ -71,6 +71,13 @@ footer{padding:32px 0 110px;color:var(--muted);font-size:14px}
 .area{font-size:19px;margin:0 0 6px;font-weight:600}
 @media (max-width:760px){.steps{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+.hx{display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center}.hx-text{min-width:0}
+.hero-img{position:relative;margin:0;aspect-ratio:4/5;max-height:540px;border-radius:28px;overflow:hidden;background:var(--surface);border:1px solid color-mix(in srgb,var(--text) 12%,transparent);box-shadow:0 30px 70px rgba(0,0,0,.28)}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 45%)}
+.hero-img figcaption{position:absolute;z-index:2;left:16px;bottom:16px;right:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#fff;font-size:13px;font-weight:600}
+.hero-img figcaption i{font-style:normal;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.55);border:1px dashed rgba(255,255,255,.4)}
+@media (max-width:860px){.hx{grid-template-columns:1fr;gap:36px}.hero-img{aspect-ratio:16/10;max-height:none}}
 </style>
 </head>
 <body>
@@ -82,7 +89,7 @@ footer{padding:32px 0 110px;color:var(--muted);font-size:14px}
   </header>
 </div>
 <main>
-  <div class="hero"><div class="wrap">
+  <div class="hero"><div class="wrap hx"><div class="hx-text">
     <span class="eyebrow">Auto Detailing · Indianapolis</span>
     <h1>Showroom shine, every time.</h1>
     <p class="lede">Interior deep cleans, exterior wash and wax, and paint protection from detailers who sweat the small stuff.</p>
@@ -92,6 +99,8 @@ footer{padding:32px 0 110px;color:var(--muted);font-size:14px}
       <a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&destination=Dr%20Detail%20-%20Indianapolis%20Auto%20Detailing%2C%204200%20N%20Arlington%20Ave%2C%20Indianapolis%2C%20IN" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Get directions</a>
     </div>
     <a class="rating" href="https://www.google.com/maps/search/?api=1&query=Dr%20Detail%20-%20Indianapolis%20Auto%20Detailing%2C%204200%20N%20Arlington%20Ave%2C%20Indianapolis%2C%20IN" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★</span><b>5.0</b><span>96 Google reviews</span></a>
+  </div>
+    <figure class="hero-img"><img src="../_kit/img/det-g2.webp" alt="Sample photo for Dr Detail - Indianapolis Auto Detailing" fetchpriority="high"><figcaption><span>Dr Detail - Indianapolis Auto Detailing</span><i>Sample photo</i></figcaption></figure>
   </div></div>
 
   <section class="alt" id="services"><div class="wrap">
