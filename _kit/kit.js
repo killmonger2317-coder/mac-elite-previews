@@ -25,7 +25,9 @@
     function lum(c) { return c.map(function (v) { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }).reduce(function (s, v, i) { return s + v * [.2126, .7152, .0722][i]; }, 0); }
     function hex(c) { return '#' + c.map(function (v) { return ('0' + Math.round(v).toString(16)).slice(-2); }).join(''); }
     // Darken the brand color until it reads on white (contrast 4.5:1), so buttons and links stay legible.
-    var dark = /^#[0-9a-f]{3,6}$/i.test(acc) ? rgb(acc) : rgb('#0891b2'), guard = 0;
+    // A page can name its own white-version color (--brand-classic), e.g. a navy from the logo when the bold color is gold.
+    var pick = getComputedStyle(root).getPropertyValue('--brand-classic').trim() || acc;
+    var dark = /^#[0-9a-f]{3,6}$/i.test(pick) ? rgb(pick) : rgb('#0891b2'), guard = 0;
     while ((1.05 / (lum(dark) + .05)) < 4.5 && guard++ < 40) dark = dark.map(function (v) { return v * .92; });
     root.style.setProperty('--classic-accent', hex(dark));
     var bar = d.querySelector('.demo'), sw;
