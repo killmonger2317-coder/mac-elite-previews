@@ -2,6 +2,69 @@
 (function () {
   var me = document.currentScript, ind = me.dataset.industry, ac = me.dataset.accent || '#0891b2', font = me.dataset.font;
   var d = document, root = d.documentElement;
+  // Personal touches for one owner: colors, logo, tagline, prices and photos.
+  // Source: a link ending in #p=<base64url JSON> made by the Call Desk "Personalize" panel (kept for this tab),
+  // or a baked <script id="brand-kit" type="application/json"> in the page. Fields: c{bg,surface,text,muted,accent,onAccent,classic}, l logo, lt logo has the name, t tagline, s [[name,detail,price]], ph [photos].
+  var BK = null;
+  (function () {
+    var raw = null, m = location.hash.match(/[#&]p=([A-Za-z0-9_-]+)/);
+    try { if (m) { raw = m[1]; sessionStorage.setItem('bk:' + location.pathname, raw); } else raw = sessionStorage.getItem('bk:' + location.pathname); } catch (e) { raw = m ? m[1] : null; }
+    try {
+      if (raw) { var b = atob(raw.replace(/-/g, '+').replace(/_/g, '/')), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); BK = JSON.parse(new TextDecoder().decode(u)); }
+      else { var el = d.getElementById('brand-kit'); if (el) BK = JSON.parse(el.textContent); }
+    } catch (e) { BK = null; }
+    if (!BK || typeof BK !== 'object') { BK = null; return; }
+    var hx = /^#[0-9a-f]{6}$/i, c = BK.c || {}, map = { bg: '--bg', surface: '--surface', text: '--text', muted: '--muted', accent: '--accent', onAccent: '--on-accent', classic: '--brand-classic' };
+    Object.keys(map).forEach(function (k) { if (hx.test(c[k] || '')) root.style.setProperty(map[k], c[k]); });
+    if (hx.test(c.accent || '')) ac = c.accent;
+  })();
+  function bkImg(s) { return typeof s === 'string' && /^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(s) ? s : (typeof s === 'string' && /^[\w.\-\/]+\.(png|jpe?g|webp|svg)$/i.test(s) && s.indexOf('..') < 0 ? s : null); }
+  if (BK) {
+    var bkTxt = function (el, s) { if (el && typeof s === 'string' && s.trim()) el.textContent = s.trim().slice(0, 300); };
+    var bkStyle = d.createElement('style');
+    bkStyle.textContent = '.bk-logo{height:52px;width:auto;max-width:180px;object-fit:contain;vertical-align:middle;margin-right:12px}.brand:has(.bk-logo){display:inline-flex;align-items:center}.bk-only .bk-logo{height:48px;margin:0}.foot-brand .bk-logo{height:32px}' +
+      '.bk-own{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent) 16%,var(--surface));color:var(--text);margin:-18px 0 22px}';
+    d.head.appendChild(bkStyle);
+    var bkDom = function () {
+      var logo = bkImg(BK.l);
+      if (logo) [].forEach.call(d.querySelectorAll('.brand,.foot-brand'), function (b) {
+        if (b.querySelector('.bk-logo')) return;
+        var im = d.createElement('img'); im.className = 'bk-logo'; im.src = logo; im.alt = BK.lt ? b.textContent.trim() : '';
+        if (BK.lt && b.classList.contains('brand')) { b.setAttribute('aria-label', b.textContent.trim()); b.textContent = ''; b.classList.add('bk-only'); }
+        b.insertBefore(im, b.firstChild);
+      });
+      bkTxt(d.querySelector('.hero .lede'), BK.t);
+      var ph = (BK.ph || []).map(bkImg).filter(Boolean).slice(0, 6), hi = d.querySelector('.hero-img img');
+      if (ph.length && hi) { hi.src = ph[0]; hi.alt = 'Photo of our work'; var cap = d.querySelector('.hero-img figcaption i'); if (cap) cap.textContent = 'Your photo'; }
+      return ph;
+    };
+    if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', bkDom); else bkDom();
+    // Prices and gallery are built by sections.js, so patch them once everything has run.
+    addEventListener('load', function () {
+      var ph = (BK.ph || []).map(bkImg).filter(Boolean).slice(0, 6), w = d.getElementById('work');
+      if (ph.length && w) {
+        var ba = w.querySelector('.sx-ba'); if (ba) ba.remove();
+        var g = w.querySelector('.sx-gal'), tg = w.querySelector('.sx-tag');
+        if (tg) { tg.className = 'bk-own'; tg.textContent = 'Photos from your page · we only publish with your OK'; }
+        if (g) g.innerHTML = ph.map(function (s) { return '<figure style="opacity:1;transform:none"><img src="' + s + '" alt="Photo of our work"></figure>'; }).join('');
+      }
+      var rows = (BK.s || []).filter(function (r) { return r && r[0]; }).slice(0, 12);
+      if (!rows.length) return;
+      var pr = d.getElementById('pricing');
+      if (!pr) { pr = d.createElement('section'); pr.id = 'pricing'; pr.innerHTML = '<div class="wrap"><h2>Services &amp; prices</h2></div>'; var sv = d.getElementById('services'); if (sv && sv.parentNode) sv.parentNode.insertBefore(pr, sv.nextSibling); else (d.querySelector('main') || d.body).appendChild(pr); }
+      var wr = pr.querySelector('.wrap') || pr, h2 = wr.querySelector('h2');
+      [].slice.call(wr.children).forEach(function (ch) { if (ch !== h2) ch.remove(); });
+      var tag = d.createElement('span'); tag.className = 'bk-own'; tag.textContent = 'Your services, from your page'; wr.appendChild(tag);
+      var list = d.createElement('div'); list.className = 'sx-plist';
+      rows.forEach(function (r) {
+        var it = d.createElement('div'), sp = d.createElement('span'), bb = d.createElement('b'), sm = d.createElement('small'), em = d.createElement('em');
+        it.className = 'sx-pi'; bb.textContent = String(r[0]).slice(0, 80); sm.textContent = String(r[1] || '').slice(0, 140); em.textContent = String(r[2] || 'Call for price').slice(0, 40);
+        sp.appendChild(bb); if (r[1]) sp.appendChild(sm); it.appendChild(sp); it.appendChild(em); list.appendChild(it);
+      });
+      wr.appendChild(list);
+      var act = d.createElement('div'); act.className = 'actions'; act.style.marginTop = '20px'; act.innerHTML = '<a class="btn" href="#book">Book now</a>'; if (d.getElementById('book')) wr.appendChild(act);
+    });
+  }
   root.style.setProperty('--kit-ac', ac);
   // sections.js (fuller page: work, reviews, FAQ) must run before fx.js, which splits headings and builds the marquee.
   ['sections', 'fx'].forEach(function (n) {
