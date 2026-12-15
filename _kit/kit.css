@@ -1,7 +1,7 @@
 .kit-font h1,.kit-font h2,.kit-font h3{font-family:var(--kit-font),Poppins,system-ui,sans-serif!important;letter-spacing:-.01em}
 #tool{padding:84px 20px}
 .kit-wrap{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}
-.kit-head span{display:inline-block;font:700 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--kit-ac);margin-bottom:12px}
+.kit-head>span{display:inline-block;font:700 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--kit-ac);margin-bottom:12px}
 .kit-head h2{font-size:clamp(30px,4vw,48px);line-height:1.05;margin:0 0 14px}
 .kit-head p{opacity:.78;font-size:17px;margin:0}
 .kit-form{display:grid;gap:12px;padding:28px;border-radius:22px;border:1px solid color-mix(in srgb,currentColor 14%,transparent);background:color-mix(in srgb,currentColor 4%,transparent);box-shadow:0 30px 60px rgba(0,0,0,.12)}
@@ -47,3 +47,4 @@ html[data-look=classic]{--bg:#ffffff;--surface:#f4f6f9;--text:#111827;--muted:#4
 html[data-look=classic] .demo{background:#111827;color:#fff}
 html[data-look=classic] .look-sw button[aria-pressed="true"]{background:#fff;color:#111827}
 @media (max-width:560px){.look-sw{display:flex;width:max-content;margin:6px auto 0}}
+

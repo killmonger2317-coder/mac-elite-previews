@@ -112,16 +112,18 @@
     function apply(l) {
       root.dataset.look = l;
       root.style.setProperty('--kit-ac', l === 'classic' ? hex(dark) : ac);
-      if (sw) [].forEach.call(sw.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.dataset.look === l); });
+      if (sw) [].forEach.call(sw.querySelectorAll('button[data-look]'), function (b) { b.setAttribute('aria-pressed', b.dataset.look === l); });
     }
     if (bar) {
       sw = d.createElement('span'); sw.className = 'look-sw'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Page style');
       sw.innerHTML = '<span>Style</span><button type="button" data-look="bold">Bold</button><button type="button" data-look="classic">Classic</button>';
-      sw.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; apply(b.dataset.look); try { localStorage.setItem(KEY, b.dataset.look); } catch (er) {} });
+      sw.addEventListener('click', function (e) { var b = e.target.closest('button[data-look]'); if (!b) return; apply(b.dataset.look); try { localStorage.setItem(KEY, b.dataset.look); } catch (er) {} });
       bar.appendChild(sw);
     }
     apply(q || saved || 'bold');
   })();
+  // Español switch (English / Español) lives in lang.js, shared with hand-built previews that don't use this kit.
+  (function () { var s = d.createElement('script'); s.src = '../_kit/lang.js'; s.async = false; d.head.appendChild(s); })();
   var og = d.querySelector('meta[property="og:title"]'), name = og ? og.content : d.title.split('|')[0].trim();
   var tel = d.querySelector('a[href^="tel:"]'), phone = tel ? tel.getAttribute('href').slice(4) : '';
   var host = d.getElementById('tool'); if (!host) return;
@@ -179,7 +181,7 @@
     return v;
   }
   function upd() {
-    var v = read(), m = C.msg(v);
+    var v = read(), m = (window.MAC_ES && window.MAC_ES.on && window.MAC_ES.msg(ind, v)) || C.msg(v);
     msgEl.textContent = '“' + m + '”';
     if (phone) sms.href = 'sms:' + phone + '?&body=' + encodeURIComponent(m);
     if (ind === 'tax') {

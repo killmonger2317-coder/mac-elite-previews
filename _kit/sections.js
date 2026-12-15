@@ -184,7 +184,7 @@
   var rating = d.querySelector('a.rating'), rv = '<h2 class="rv">What customers say</h2><span class="sx-tag">Sample reviews · your real Google reviews show here</span>';
   if (rating) {
     var num = rating.querySelector('b'), cnt = rating.querySelectorAll('span')[1];
-    rv += '<div class="sx-rate rv"><span class="big">' + esc(num ? num.textContent : '') + '</span><span><span class="stars" aria-hidden="true">' + stars(num ? num.textContent : '') + '</span><br><a href="' + esc(rating.href) + '" target="_blank" rel="noopener">' + esc(cnt ? cnt.textContent : 'Google reviews') + ' · read them on Google</a></span></div>';
+    rv += '<div class="sx-rate rv"><span class="big">' + esc(num ? num.textContent : '') + '</span><span><span class="stars" aria-hidden="true">' + stars(num ? num.textContent : '') + '</span><br><a href="' + esc(rating.href) + '" target="_blank" rel="noopener">' + esc(cnt ? cnt.textContent : 'Google reviews') + (/yelp\./i.test(rating.href) ? '' : ' · read them on Google') + '</a></span></div>';
   }
   rv += '<div class="sx-revs">' + c.r.map(function (r, i) { return '<figure class="sx-rev rv" style="transition-delay:' + i * 80 + 'ms"><span class="stars" aria-label="5 stars">★★★★★</span><p>' + esc(r[0]) + '</p><footer><b>' + esc(r[1]) + '</b> · ' + esc(r[2]) + '</footer></figure>'; }).join('') + '</div>';
   var revEl = sec('reviews', 'alt', rv);
