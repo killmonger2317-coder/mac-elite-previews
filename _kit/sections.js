@@ -1,6 +1,7 @@
 /* Fuller client previews (loaded by kit.js before fx.js). Adds, per industry: a sticky section menu, our-work gallery with a
    before/after slider, sample reviews, FAQ and a closing call to action, and reorders sections so the page reads:
-   services > work > how it works > quote tool > reviews > book > FAQ > area.
+   services > quote tool > book > trust > prices > work > reviews > how it works > FAQ > area
+   (the quote tool and booking sit high so a ready buyer never has to scroll for them).
    Photos are stock and reviews are samples, and both are labeled as such on the page. */
 (function () {
   var d = document, kit = d.querySelector('script[src$="/_kit/kit.js"]'), ind = kit ? kit.dataset.industry : 'other';
@@ -269,15 +270,16 @@
     if (ab) { var ad = d.createElement('div'); ad.className = 'sx-areas'; ad.innerHTML = '<h3>Areas we serve</h3><div>' + AR.map(function (a) { return '<span>' + a + '</span>'; }).join('') + '</div><small>Sample list · we set your real service area together</small>'; ab.appendChild(ad); }
   }
 
-  // Order: services > trust > pricing > work > how > tool > reviews > book > faq > visit > cta
-  if (trEl) services = after(services, trEl);
+  // Order: services > tool > book > trust > pricing > work > reviews > how > faq > visit > cta
   function after(ref, el) { if (ref && ref.parentNode) ref.parentNode.insertBefore(el, ref.nextSibling); else main.appendChild(el); return el; }
-  var last = services; if (prEl) last = after(last, prEl);
-  last = after(last, workEl);
-  if (how) last = after(last, how);
+  var last = services;
   if (tool) last = after(last, tool);
-  last = after(last, revEl);
   if (book) last = after(last, book);
+  if (trEl) last = after(last, trEl);
+  if (prEl) last = after(last, prEl);
+  last = after(last, workEl);
+  last = after(last, revEl);
+  if (how) last = after(last, how);
   last = after(last, faqEl);
   if (visit) last = after(last, visit);
   after(last, ctaEl);
