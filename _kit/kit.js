@@ -127,6 +127,8 @@
   var og = d.querySelector('meta[property="og:title"]'), name = og ? og.content : d.title.split('|')[0].trim();
   var tel = d.querySelector('a[href^="tel:"]'), phone = tel ? tel.getAttribute('href').slice(4) : '';
   var host = d.getElementById('tool'); if (!host) return;
+  // Food previews (taqueria, bakery, ice cream) get an order-ahead menu instead of a quote form.
+  if (ind === 'food') { var fs = d.createElement('script'); fs.src = '../_kit/food.js'; fs.async = false; d.head.appendChild(fs); return; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function chips(nm, arr, multi) { return '<div class="kit-chips">' + arr.map(function (a, i) { return '<label><input type="' + (multi ? 'checkbox' : 'radio') + '" name="' + nm + '" value="' + esc(a) + '"' + (!multi && i === 0 ? ' checked' : '') + '><span>' + esc(a) + '</span></label>'; }).join('') + '</div>'; }
   var C = {

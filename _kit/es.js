@@ -9,7 +9,7 @@
   var og = d.querySelector('meta[property="og:title"]'), N = og ? og.content : d.title.split('|')[0].trim();
   var tel = d.querySelector('a[href^="tel:"]'), P = tel ? tel.textContent.trim() : '';
   var INL = /^(A|EM|STRONG|B|I|SPAN|BR|SMALL|SUP|SUB|MARK|U|CODE|ABBR|TIME|S|LABEL)$/;
-  var ATTR = ['placeholder', 'aria-label', 'alt', 'title'];
+  var ATTR = ['placeholder', 'aria-label', 'alt', 'title', 'label'];
   var D = window.MAC_ES_DICT || {};
   var MON = { Jan: 'ene', Feb: 'feb', Mar: 'mar', Apr: 'abr', May: 'may', Jun: 'jun', Jul: 'jul', Aug: 'ago', Sep: 'sep', Oct: 'oct', Nov: 'nov', Dec: 'dic' };
   var MONL = { January: 'enero', February: 'febrero', March: 'marzo', April: 'abril', May: 'mayo', June: 'junio', July: 'julio', August: 'agosto', September: 'septiembre', October: 'octubre', November: 'noviembre', December: 'diciembre' };
@@ -28,6 +28,7 @@
     [/^Call (\(\d{3}\) \d{3}-\d{4})$/, function (m) { return 'Llame al ' + m[1]; }],
     [/^Call \[(.+)\] · Text \[(.+)\]$/, function (m) { return 'Llame al [' + m[1] + '] · Texto al [' + m[2] + ']'; }],
     [/^Pick a time online or call (.+)\.$/, function (m) { return 'Elija una hora en línea o llame al ' + m[1] + '.'; }],
+    [/^Order ahead for pickup or call (.+)\.$/, function (m) { return 'Ordene por adelantado para recoger o llame al ' + m[1] + '.'; }],
     [/^(\d+) Google reviews? · read them on Google$/, function (m) { return m[1] + ' reseñas en Google · léalas en Google'; }],
     [/^(©.*)Serving Indianapolis and surrounding areas(.*)$/, function (m) { return m[1] + 'Servimos Indianápolis y alrededores' + m[2]; }],
     [/^Advisor: (.+)$/, function (m) { return 'Asesor: ' + m[1]; }],

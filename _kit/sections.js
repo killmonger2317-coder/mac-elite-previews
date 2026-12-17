@@ -152,6 +152,40 @@
           ['How is the price set?', 'By the size of the space and the type of clean. You get a price before we start.'],
           ['What if something is missed?', 'Tell us within a day and we will come back and fix it.']] }
   };
+
+  // Food previews: one entry per kind of shop (data-sub on the kit script). The order-ahead menu itself is food.js.
+  var sub = kit ? (kit.dataset.sub || 'taqueria') : 'taqueria';
+  var FOOD = {
+    taqueria: { noun: 'order', type: 'other',
+      g: [['food-tacos.svg', 'Tacos al pastor'], ['food-salsa.svg', 'Fresh salsas'], ['food-aguas.svg', 'Aguas frescas']],
+      r: [['Best al pastor on this side of town. I order ahead on my lunch break and it is ready when I walk in.', 'Luis M.', 'Tacos al pastor'],
+          ['The birria tacos with consomé are the real deal. Big portions, fair prices.', 'Jasmine R.', 'Birria plate'],
+          ['Ordered three dozen tacos for a birthday party. Ready on time and everyone loved them.', 'Carlos D.', 'Party order']],
+      f: [['Can I order ahead?', 'Yes. Pick your food, choose a pickup time and it will be ready when you get here.'],
+          ['Do you cater or do party trays?', 'Yes. Call a day ahead for big orders so we can have everything fresh.'],
+          ['How do I pay?', 'Pay when you pick up. Card or cash.'],
+          ['Do you have vegetarian options?', 'Yes. Ask about bean, cheese and veggie tacos and burritos.']] },
+    bakery: { noun: 'order', type: 'other',
+      g: [['food-pan.svg', 'Pan dulce, fresh every morning'], ['food-cake.svg', 'Tres leches cakes'], ['food-aguas.svg', 'Café de olla and champurrado']],
+      r: [['The conchas are still warm in the morning. I grab a dozen for the office every Friday.', 'Ana P.', 'Pan dulce'],
+          ['Ordered a tres leches cake for my daughter\'s quinceañera. Beautiful and delicious.', 'Rosa V.', 'Whole cake'],
+          ['Great prices and everything is fresh. The orejas are my favorite.', 'Mike S.', 'Pastries']],
+      f: [['Can I order a cake ahead?', 'Yes. Whole cakes need one day. Order here or call us.'],
+          ['When is the bread freshest?', 'Pan dulce comes out of the oven every morning.'],
+          ['Do you take big orders for parties?', 'Yes. Trays of pan dulce and cakes for birthdays, quinceañeras and holidays.'],
+          ['How do I pay?', 'Pay when you pick up. Card or cash.']] },
+    icecream: { noun: 'order', type: 'other',
+      g: [['food-paletas.svg', 'Paletas, fruit and cream'], ['food-icecream.svg', 'Ice cream by the scoop'], ['food-aguas.svg', 'Aguas frescas']],
+      r: [['The mangonada is the best I have had. My kids ask to come here every weekend.', 'Daniela F.', 'Mangonada'],
+          ['So many paleta flavors. The strawberries and cream is my go-to.', 'Tony B.', 'Paletas'],
+          ['Ordered ahead for a birthday party and picked up two dozen paletas. Easy.', 'Gabriela S.', 'Party order']],
+      f: [['Can I order ahead?', 'Yes. Pick what you want, choose a pickup time and skip the line.'],
+          ['Do you do party orders?', 'Yes. Paletas and ice cream for birthdays and events. Call a day ahead for big orders.'],
+          ['Are the paletas made here?', 'Ask us about our flavors of the day.'],
+          ['How do I pay?', 'Pay when you pick up. Card or cash.']] }
+  };
+  if (ind === 'food') C.food = FOOD[sub] || FOOD.taqueria;
+  var food = ind === 'food';
   var c = C[ind]; if (!c) return;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }); }
   var css = d.createElement('style');
@@ -202,9 +236,9 @@
   var services = d.getElementById('services'), tool = d.getElementById('tool'), book = d.getElementById('book'), how = d.getElementById('how'), visit = d.getElementById('visit');
 
   // Our work: before/after + gallery
-  var work = '<h2 class="rv">Our work</h2><span class="sx-tag">Sample photos · your real work goes here</span>';
+  var work = food ? '<h2 class="rv">From our kitchen</h2><span class="sx-tag">Sample images · your real food photos go here</span>' : '<h2 class="rv">Our work</h2><span class="sx-tag">Sample photos · your real work goes here</span>';
   if (c.ba) work += '<div class="sx-ba rv"><img src="' + c.ba[0] + '" alt="' + esc(c.ba[2]) + '" loading="lazy"><img class="after" src="' + c.ba[1] + '" alt="' + esc(c.ba[3]) + '" loading="lazy"><span class="ln"></span><b class="l">Before</b><b class="r">After</b><input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after"></div>';
-  work += '<div class="sx-gal">' + c.g.map(function (g) { return '<figure class="rv"><img src="' + I + g[0] + '.webp" alt="' + esc(g[1]) + '" loading="lazy"><figcaption>' + esc(g[1]) + '</figcaption></figure>'; }).join('') + '</div>';
+  work += '<div class="sx-gal">' + c.g.map(function (g) { return '<figure class="rv"><img src="' + I + (g[0].indexOf('.') > 0 ? g[0] : g[0] + '.webp') + '" alt="' + esc(g[1]) + '" loading="lazy"><figcaption>' + esc(g[1]) + '</figcaption></figure>'; }).join('') + '</div>';
   var workEl = sec('work', '', work);
 
   // Reviews: real rating link from the page + labeled samples
@@ -218,7 +252,7 @@
   var revEl = sec('reviews', 'alt', rv);
 
   var faqEl = sec('faq', 'sx-faq', '<h2 class="rv">Questions</h2><span class="sx-tag">Sample answers · we write these with you</span>' + c.f.map(function (f) { return '<details class="rv"><summary>' + esc(f[0]) + '</summary><p>' + esc(f[1]) + '</p></details>'; }).join(''));
-  var ctaEl = sec('cta', 'sx-cta', '<h2 class="rv">Ready to book your ' + c.noun + '?</h2><p class="rv">Pick a time online or call ' + esc(phone) + '.</p><div class="actions rv"><a class="btn" href="#book">Book online</a>' + (telHref ? '<a class="btn ghost" href="' + esc(telHref) + '">Call ' + esc(phone) + '</a>' : '') + '</div>');
+  var ctaEl = sec('cta', 'sx-cta', (food ? '<h2 class="rv">Hungry?</h2><p class="rv">Order ahead for pickup or call ' + esc(phone) + '.</p><div class="actions rv"><a class="btn" href="#tool">Order ahead</a>' : '<h2 class="rv">Ready to book your ' + c.noun + '?</h2><p class="rv">Pick a time online or call ' + esc(phone) + '.</p><div class="actions rv"><a class="btn" href="#book">Book online</a>') + (telHref ? '<a class="btn ghost" href="' + esc(telHref) + '">Call ' + esc(phone) + '</a>' : '') + '</div>');
 
 
   // Sample pricing per trade, laid out the way the best sites in each trade do it (docs/COMPETITOR-RESEARCH-2026-12-01.md).
@@ -286,6 +320,7 @@
     coatings: [['Free estimates', 'Written price before any work'], ['Surface prep', 'Ground and repaired first'], ['Fully insured', 'Covered on your property'], ['Easy payment', 'Card, cash or Zelle']],
     lawn: [['Free quotes', 'From a few photos'], ['Same day every week', 'You always know when'], ['Fully insured', 'Covered on your property'], ['Easy payment', 'Card, cash or Zelle']]
   };
+  TR.food = [['Order ahead', 'Ready when you walk in'], ['Made fresh', 'Every day'], ['Party orders', 'Call a day ahead'], ['Easy payment', 'Card or cash at pickup']];
   var tr = TR[ind], trEl = null;
   if (tr) trEl = sec('trust', 'sx-trust', '<h2 class="rv">Why ' + esc(name) + '</h2><span class="sx-tag">Sample promises · we confirm yours at the consultation</span><div class="sx-tr">' +
     tr.map(function (t, i) { return '<div class="sx-ti rv" style="transition-delay:' + i * 70 + 'ms"><span class="sx-ck" aria-hidden="true">&#10003;</span><b>' + esc(t[0]) + '</b><small>' + esc(t[1]) + '</small></div>'; }).join('') + '</div>');
@@ -298,7 +333,8 @@
   else if ((mo >= 11 || mo <= 2) && ind === 'mechanic') OF = 'Winter ready: battery, brake and tire checks at your door.';
   else if ((mo === 11 || mo === 12) && ind === 'appliance') OF = 'Hosting for the holidays? Oven and fridge repairs, fast.';
   else if (ind === 'roofing' || ind === 'tree') OF = 'Storm damage? Ask about a free inspection.';
-  if (OF) { var rib = d.createElement('a'); rib.className = 'sx-offer'; rib.href = '#book'; rib.innerHTML = '<span>' + esc(OF) + '</span><i>Sample offer</i><b>Book &rarr;</b>'; var hdr = d.querySelector('header.top'); hdr = hdr ? hdr.closest('.wrap') || hdr : null; if (hdr && hdr.parentNode) hdr.parentNode.insertBefore(rib, hdr); }
+  else if (food) OF = { taqueria: 'Feeding a crowd? Taco trays for parties, order a day ahead.', bakery: 'Holiday orders: whole cakes and pan dulce trays, order a day ahead.', icecream: 'Party coming up? Paletas by the dozen, order a day ahead.' }[sub] || null;
+  if (OF) { var rib = d.createElement('a'); rib.className = 'sx-offer'; rib.href = food ? '#tool' : '#book'; rib.innerHTML = '<span>' + esc(OF) + '</span><i>Sample offer</i><b>' + (food ? 'Order' : 'Book') + ' &rarr;</b>'; var hdr = d.querySelector('header.top'); hdr = hdr ? hdr.closest('.wrap') || hdr : null; if (hdr && hdr.parentNode) hdr.parentNode.insertBefore(rib, hdr); }
 
   // Areas we serve, like the suburb lists that help competitors show up in Google
   if (visit) {
@@ -327,9 +363,9 @@
   // Owner note: every booking lands in the business's private back office
   if (book) { var own = d.createElement('p'); own.className = 'sx-own rv'; own.innerHTML = 'For the owner: every booking here lands in your private back office, where you confirm jobs, block days off and set your hours. <a href="/backoffice.html">See the back office &rarr;</a>'; book.appendChild(own); }
   // Section menu under the header
-  var links = [['services', 'Services'], ['pricing', 'Prices'], ['work', 'Our work'], ['reviews', 'Reviews'], ['faq', 'FAQ'], ['visit', 'Area & hours']].filter(function (l) { return d.getElementById(l[0]); });
+  var links = [['services', food ? 'Menu' : 'Services'], ['pricing', 'Prices'], ['work', food ? 'Photos' : 'Our work'], ['reviews', 'Reviews'], ['faq', 'FAQ'], ['visit', 'Area & hours']].filter(function (l) { return d.getElementById(l[0]); });
   var menu = d.createElement('nav'); menu.className = 'sx-menu'; menu.setAttribute('aria-label', 'Sections');
-  menu.innerHTML = '<div class="wrap">' + links.map(function (l) { return '<a href="#' + l[0] + '">' + l[1] + '</a>'; }).join('') + (book ? '<a class="sx-book" href="#book">Book now</a>' : '') + '</div>';
+  menu.innerHTML = '<div class="wrap">' + links.map(function (l) { return '<a href="#' + l[0] + '">' + l[1] + '</a>'; }).join('') + (book ? '<a class="sx-book" href="#book">Book now</a>' : food && tool ? '<a class="sx-book" href="#tool">Order ahead</a>' : '') + '</div>';
   var top = d.querySelector('header.top'); top = top ? top.closest('.wrap') || top : null;
   if (top && top.parentNode) top.parentNode.insertBefore(menu, top.nextSibling); else main.parentNode.insertBefore(menu, main);
   if ('IntersectionObserver' in window) {
