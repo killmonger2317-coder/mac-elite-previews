@@ -30,6 +30,33 @@
           ['How do I get a quote?', 'Use the symptom checker above or call. Tell us the year, make, model and what it is doing.'],
           ['Is there a trip or diagnostic fee?', 'Ask when you call. We tell you any fee before we come out.'],
           ['What can you not fix on site?', 'Some big jobs need a lift or a shop. If that is the case we will tell you up front.']] },
+    tire: { noun: 'service', type: 'mechanic',
+      g: [['mech-g3', 'Tires and wheels'], ['mech-g2', 'Mount and balance'], ['mech-g1', 'Flat repair'], ['mech-g4', 'Back on the road']],
+      r: [['Called with my tire size and they had a set ready when I got there. In and out fast.', 'Darnell T.', 'New tires'],
+          ['Fair price on good used tires. They showed me the tread before mounting them.', 'Maria G.', 'Used tires'],
+          ['Picked up a nail on the way to work. Patched in fifteen minutes.', 'Steve R.', 'Flat repair']],
+      f: [['Do I need an appointment?', 'Walk-ins are welcome. Calling ahead with your size means we can have your tires ready.'],
+          ['Where do I find my tire size?', 'On the side of the tire, like 225/65R17, or on the sticker inside the driver door.'],
+          ['Do you sell used tires?', 'Yes. Used tires are checked for tread and damage before we mount them.'],
+          ['How long does it take?', 'Most tire jobs take 30 to 60 minutes.']] },
+    body: { noun: 'estimate', type: 'mechanic',
+      g: [['mech-g2', 'Collision repair'], ['mech-g4', 'Paint and refinish'], ['mech-g1', 'Dents and bumpers'], ['mech-g3', 'Wheels and frame']],
+      r: [['They handled everything with my insurance and the car looks like it never got hit.', 'Tasha B.', 'Collision repair'],
+          ['My bumper was cracked and scuffed. The paint match is perfect.', 'Luis M.', 'Bumper repair'],
+          ['Got a written estimate the same day and the final bill matched it.', 'Kevin D.', 'Dent repair']],
+      f: [['Do you work with insurance?', 'Yes. We can work with your adjuster and help with the claim.'],
+          ['Can I get an estimate from photos?', 'Yes. Send photos of the damage for a starting estimate, then we confirm in person.'],
+          ['Do I have to use the shop my insurer picks?', 'Ask your insurer. Many policies let you choose your own shop, and we can help with the call.'],
+          ['How long will it take?', 'It depends on the damage and the parts. You get a time estimate with your written estimate.']] },
+    coatings: { noun: 'estimate', type: 'home',
+      g: [['concrete-g1', 'Garage floors'], ['handy-g1', 'Prep and repair']],
+      r: [['Our garage floor looks like a showroom now. Oil wipes right off.', 'Brian H.', 'Garage floor'],
+          ['They fixed the cracks first, then coated. Clean work and on time.', 'Amy S.', 'Basement floor'],
+          ['Our shop floor finally holds up to the forklift.', 'Tony V.', 'Commercial floor']],
+      f: [['How soon can I use the floor?', 'You can usually walk on it the next day and park on it after a few days. We give you the exact times.'],
+          ['Will it hide cracks?', 'We repair cracks and grind the surface before coating, so it bonds well and looks smooth.'],
+          ['Is it slippery?', 'We can add grip to the top coat. Ask about it at your estimate.'],
+          ['How long does it last?', 'A well-prepped coating lasts for years. We explain the options at your estimate.']] },
     lawn: { noun: 'quote', type: 'lawn',
       ba: [I + 'lawn-before.webp', I + 'lawn-after.webp', 'Overgrown yard before', 'After cleanup and mowing'],
       g: [['lawn-g1', 'Weekly mowing'], ['lawn-g2', 'Trimming and edging'], ['lawn-g3', 'Clean, even cuts']],
@@ -201,6 +228,12 @@
       extras: [['Pet hair removal', 'from $40'], ['Engine bay', 'from $50'], ['Headlight restore', 'from $60'], ['Odor removal', 'from $50'], ['Ceramic coating', 'from $800']] },
     mechanic: { h: 'Common jobs & prices', note: 'Parts vary by vehicle. You approve the price before any work starts.',
       list: [['Diagnostic visit', 'Find the problem, explain it plainly', 'from $89'], ['Oil change', 'At your home or work', '$70 – $110'], ['Brake pads', 'Per axle, parts included', 'from $180'], ['Battery install', 'Plus the battery', 'from $50'], ['Jump start / roadside', 'Get you moving again', 'from $60']] },
+    tire: { h: 'Common jobs & prices', note: 'Prices depend on tire size and brand. You get the exact price before we start.',
+      list: [['New tires', 'Name brands, mounted and balanced', 'from $89 / tire'], ['Used tires', 'Checked for tread and damage', 'from $35 / tire'], ['Flat repair', 'Plug or patch', 'from $20'], ['Mount & balance', 'Per tire', 'from $20'], ['Alignment', 'Front or all four wheels', 'from $89']] },
+    body: { h: 'Common repairs & prices', note: 'Every repair is different. You get a written estimate before any work, and we can work with your insurance.',
+      list: [['Estimate', 'Written, with photos of the damage', 'free'], ['Paintless dent repair', 'Small dents and dings', 'from $125'], ['Bumper repair & refinish', 'Cracks, scuffs, paint match', 'from $350'], ['Scratch & paint repair', 'Per panel', 'from $250'], ['Collision repair', 'Insurance claims welcome', 'quoted']] },
+    coatings: { h: 'Floors & prices', note: 'Prices depend on size and the condition of the concrete. You get a written estimate after we measure.',
+      list: [['Estimate', 'Measured on site', 'free'], ['1-car garage', 'Flake epoxy system', 'from $1,200'], ['2-car garage', 'Flake epoxy system', 'from $2,000'], ['Basement or patio', 'Priced by square foot', 'quoted'], ['Crack repair', 'Filled before coating', 'included']] },
     lawn: { h: 'Plans & prices', note: 'Starting prices for a typical city lot. Bigger yards are quoted from photos.',
       list: [['Weekly mowing', 'Mow, trim, edge and blow', 'from $40 / visit'], ['Every-other-week mowing', 'Same service, every two weeks', 'from $50 / visit'], ['Spring or fall cleanup', 'Leaves, beds, branches, haul-away', 'from $150'], ['Mulch install', 'Delivered and spread', 'from $75 / yard'], ['Hedge trimming', 'Shaped and cleaned up', 'from $60']] },
     appliance: { h: 'Service call & common repairs', note: 'The service call fee is waived when you go ahead with the repair. Parts extra.',
@@ -248,6 +281,9 @@
     tree: [['Free estimates', 'Written price before any cutting'], ['Fully insured', 'Covered for work near your home'], ['Clean-up + haul-away', 'Nothing left behind'], ['Storm response', 'Fast help when limbs come down']],
     roofing: [['Free inspections', 'Photos of what we find'], ['Insurance claim help', 'We document the damage'], ['Workmanship warranty', 'Our work is backed'], ['Fully insured', 'Licensed crews, covered work']],
     cleaning: [['Bonded + insured', 'Peace of mind in your home'], ['Supplies included', 'We bring everything'], ['Happiness guarantee', 'Missed a spot? We come back'], ['Easy payment', 'Card, cash or Zelle']],
+    tire: [['Upfront prices', 'Your price before we start'], ['New and used', 'Options for every budget'], ['Quick service', 'Most jobs done while you wait'], ['Easy payment', 'Card or cash']],
+    body: [['Free estimates', 'Written, before any work'], ['Insurance help', 'We work with your adjuster'], ['Paint matched', 'Blends with your factory color'], ['Repair warranty', 'Our work is backed']],
+    coatings: [['Free estimates', 'Written price before any work'], ['Surface prep', 'Ground and repaired first'], ['Fully insured', 'Covered on your property'], ['Easy payment', 'Card, cash or Zelle']],
     lawn: [['Free quotes', 'From a few photos'], ['Same day every week', 'You always know when'], ['Fully insured', 'Covered on your property'], ['Easy payment', 'Card, cash or Zelle']]
   };
   var tr = TR[ind], trEl = null;
@@ -258,6 +294,7 @@
   var mo = new Date().getMonth() + 1, OF = null;
   if (ind === 'tax' && (mo >= 11 || mo <= 4)) OF = mo >= 11 ? 'Tax season opens soon. Book early and get the time you want.' : 'Tax season is here. Book your appointment before the rush.';
   else if ((mo === 11 || mo === 12) && /detailing|cleaning|handyman|lawn/.test(ind)) OF = 'Holiday gift cards available. The easiest gift on the list.';
+  else if ((mo >= 11 || mo <= 2) && ind === 'tire') OF = 'Winter ready: tire checks and swaps, most done while you wait.';
   else if ((mo >= 11 || mo <= 2) && ind === 'mechanic') OF = 'Winter ready: battery, brake and tire checks at your door.';
   else if ((mo === 11 || mo === 12) && ind === 'appliance') OF = 'Hosting for the holidays? Oven and fridge repairs, fast.';
   else if (ind === 'roofing' || ind === 'tree') OF = 'Storm damage? Ask about a free inspection.';

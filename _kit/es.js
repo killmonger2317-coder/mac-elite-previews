@@ -203,6 +203,9 @@
     handyman: function (v) { return 'Hola ' + N + ', necesito ayuda con: ' + lc(x(v.job) || 'una reparación') + '. Tamaño: ' + lc(x(v.sz)) + '.' + (v.where ? ' Ubicación: ' + v.where : ''); },
     tree: function (v) { return 'Hola ' + N + ', necesito un presupuesto para: ' + lc(x(v.svc) || 'trabajo de árboles') + '. Para cuándo: ' + lc(x(v.ur)) + '.' + (v.where ? ' Dirección: ' + v.where : ''); },
     roofing: function (v) { return 'Hola ' + N + ', necesito una inspección o presupuesto del techo: ' + lc(x(v.svc)) + '. Edad del techo: ' + lc(x(v.age)) + '.' + (v.where ? ' Dirección: ' + v.where : ''); },
+    tire: function (v) { return 'Hola ' + N + ', necesito ' + lc(x(v.svc) || 'llantas') + '. ' + x(v.qty) + '.' + (v.size ? ' Medida / vehículo: ' + v.size : ''); },
+    body: function (v) { return 'Hola ' + N + ', necesito un presupuesto para mi ' + (v.car || 'carro') + ': ' + lc(x(v.dmg) || 'daños de carrocería') + '. ' + x(v.ins) + '.'; },
+    coatings: function (v) { return 'Hola ' + N + ', quisiera un precio para recubrir mi ' + lc(x(v.sp)) + '. Acabado: ' + lc(x(v.fin)) + '. Condición: ' + lc(x(v.cond)) + '.' + (v.where ? ' Código postal: ' + v.where : ''); },
     cleaning: function (v) { return 'Hola ' + N + ', quisiera un precio para ' + lc(x(v.ty)) + ' de mi ' + lc(x(v.sp)) + ', ' + lc(x(v.fr)) + '.' + (v.where ? ' Código postal: ' + v.where : ''); }
   };
   window.MAC_ES = {

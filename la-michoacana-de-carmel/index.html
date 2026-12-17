@@ -110,6 +110,26 @@ form.order input,form.order select,form.order textarea{font:16px Inter;padding:1
 .ok{background:#e7f8ef;color:#14532d;border-radius:12px;padding:12px;font-weight:600}
 @media(max-width:820px){.party{grid-template-columns:1fr;padding:24px 18px}}
 @media(max-width:420px){.two{grid-template-columns:1fr}}
+.addb{flex:none;align-self:center;width:34px;height:34px;border-radius:50%;border:0;background:var(--pink);color:#fff;font:800 20px/1 Inter;cursor:pointer;transition:transform .15s,background .2s}
+.addb:hover{transform:scale(1.08)}.addb.done{background:var(--mint)}
+.oweb{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:start}
+@media(max-width:820px){.oweb{grid-template-columns:1fr}}
+.cart{background:var(--bg);border:1.5px solid var(--line);border-radius:22px;padding:22px;min-width:0}
+.cart h3,.order h3{font-size:26px}
+.citem{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.citem span{flex:1;min-width:0}.citem small{display:block;color:var(--muted);font-size:13px;line-height:1.35}
+.citem b{font-family:"Baloo 2";font-size:19px;white-space:nowrap}
+.qty{display:inline-flex;align-items:center;gap:6px;flex:none}
+.qty button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:700 16px/1 Inter;cursor:pointer}
+.qty i{font-style:normal;font-weight:700;min-width:16px;text-align:center}
+.ctotal{display:flex;justify-content:space-between;align-items:baseline;font-family:"Baloo 2";font-size:26px;margin-top:12px}
+.empty{color:var(--muted);padding:14px 0}
+.fine{font-size:13px;color:var(--muted);margin-top:6px}
+.receipt{background:#e7f8ef;color:#14532d;border-radius:14px;padding:14px;display:grid;gap:6px}
+.receipt b{font-family:"Baloo 2";font-size:22px}.receipt ul{margin:0;padding-left:18px}
+.cartpill{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:31;display:none;box-shadow:0 10px 26px rgba(230,0,126,.35)}
+.cartpill.on{display:inline-flex}
+@media(max-width:820px){.cartpill{bottom:calc(76px + env(safe-area-inset-bottom))}}
 .reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
 .rev{background:#fff;border-radius:22px;padding:20px;box-shadow:var(--shadow)}
 .stars{color:var(--mango);letter-spacing:2px}
@@ -143,7 +163,7 @@ footer b{font-family:"Baloo 2";font-size:24px;color:#fff}
       <span><b>La Michoacana</b><small>de Carmel</small></span>
     </a>
     <nav class="links" aria-label="Sections">
-      <a href="#flavors" data-es="Sabores">Flavors</a><a href="#menu" data-es="Menú">Menu</a><a href="#build" data-es="Arma tu vaso">Build a cup</a><a href="#party" data-es="Fiestas">Parties</a><a href="#visit" data-es="Visítanos">Visit</a>
+      <a href="#flavors" data-es="Sabores">Flavors</a><a href="#menu" data-es="Menú">Menu</a><a href="#build" data-es="Arma tu vaso">Build a cup</a><a href="#order" data-es="Pedir">Order</a><a href="#party" data-es="Fiestas">Parties</a><a href="#visit" data-es="Visítanos">Visit</a>
     </nav>
     <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
     <a class="btn btn-pink callsm" href="tel:+14633034601" aria-label="Call (463) 303-4601"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span data-es="Llamar">Call</span></a>
@@ -158,7 +178,8 @@ footer b{font-family:"Baloo 2";font-size:24px;color:#fff}
       <h1 data-es="Paletas, helado y <em>antojitos</em> en Carmel.">Paletas, ice cream &amp; <em>antojitos</em> in Carmel.</h1>
       <p class="lede" data-es="Paletas de fruta y de leche, helado cremoso, mangonadas y botanas al estilo Michoacán. Siéntese adentro o en el patio.">Fruit and cream paletas, scoops of creamy helado, mangonadas and Mexican snacks, Michoacán style. Grab a seat inside or out on the patio.</p>
       <div class="ctas">
-        <a class="btn btn-pink" href="#flavors" data-es="Ver sabores">See the flavors</a>
+        <a class="btn btn-pink" href="#order" data-es="Pide para llevar">Order ahead</a>
+        <a class="btn btn-line" href="#flavors" data-es="Ver sabores">See the flavors</a>
         <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=La+Michoacana+de+Carmel+14580+River+Rd+Carmel+IN+46033" target="_blank" rel="noopener" data-es="Cómo llegar">Get directions</a>
       </div>
       <div class="facts">
@@ -211,8 +232,35 @@ footer b{font-family:"Baloo 2";font-size:24px;color:#fff}
         <svg id="cupArt" viewBox="0 0 150 170" aria-hidden="true"></svg>
         <div class="total" id="bTotal">$4.50</div>
         <ul id="bList"></ul>
-        <a class="btn btn-pink" href="#visit" style="width:100%" data-es="Te esperamos">Come get it</a>
+        <button type="button" class="btn btn-pink" data-addcup="1" style="width:100%" data-es="Agregar al pedido">Add to order</button>
       </aside>
+    </div>
+  </div>
+</section>
+
+<section id="order" style="background:#fff">
+  <div class="wrap">
+    <div class="kicker reveal" data-es="Pide para llevar">Order ahead</div>
+    <h2 class="h2 reveal" data-es="Pide antes y no hagas fila.">Order ahead, skip the line.</h2>
+    <p class="sub reveal"><span data-es="Agrega lo que quieras del menú o tu vaso, escoge la hora y lo tenemos listo cuando llegues.">Add anything from the menu or your custom cup, pick a pickup time, and it's ready when you walk in.</span> <span class="sample" data-es="Precios de ejemplo">Sample prices</span></p>
+    <div class="oweb">
+      <div class="cart" aria-live="polite">
+        <h3 data-es="Tu pedido">Your order</h3>
+        <div id="cartList"></div>
+        <div class="ctotal"><span>Total</span><b id="cartTotal">$0.00</b></div>
+        <p class="fine" data-es="Pagas al recoger.">Pay when you pick up.</p>
+      </div>
+      <form class="order" id="pickupForm" novalidate style="border:1.5px solid var(--line)">
+        <h3 data-es="Datos para recoger">Pickup details</h3>
+        <div class="two">
+          <label><span data-es="Nombre">Name</span><input name="name" autocomplete="name" required></label>
+          <label><span data-es="Teléfono">Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
+        </div>
+        <label><span data-es="Hora para recoger">Pickup time</span><select name="time" id="pTime"></select></label>
+        <label><span data-es="Notas (opcional)">Notes (optional)</span><textarea name="notes" rows="2"></textarea></label>
+        <button class="btn btn-pink" type="submit" data-es="Hacer pedido">Place order</button>
+        <div id="pickupMsg" role="status"></div>
+      </form>
     </div>
   </div>
 </section>
@@ -295,6 +343,7 @@ footer b{font-family:"Baloo 2";font-size:24px;color:#fff}
     <div style="max-width:420px" data-es="Vista previa hecha por MAC Elite Consulting. Los dibujos, precios y reseñas son ejemplos hasta que usted apruebe su sitio.">Preview made by MAC Elite Consulting. Drawings, prices and reviews are samples until you approve your site.</div>
   </div>
 </footer>
+<a class="btn btn-pink cartpill" id="cartPill" href="#order"></a>
 <a class="btn btn-pink sticky-call" href="tel:+14633034601"><span data-es="Llamar · (463) 303-4601">Call · (463) 303-4601</span></a>
 
 <script>
@@ -355,7 +404,7 @@ footer b{font-family:"Baloo 2";font-size:24px;color:#fff}
   function renderFlavors(){$('#flavorGrid').innerHTML=FLAVORS.filter(function(f){return filter==='all'||f[0]===filter}).map(function(f){
       var tag=f[7]==='hot'?'<span class="tag hot">'+t('Spicy','Enchilado')+'</span>':f[7]==='new'?'<span class="tag">'+t('New','Nuevo')+'</span>':f[7]==='fav'?'<span class="tag">'+t('Favorite','Favorito')+'</span>':'';
       return '<div class="flavor">'+(f[0]==='helado'?scoop(f[5],f[6]):paleta(f[5],f[6]))+'<h3>'+(ES?f[2]:f[1])+'</h3><p>'+(ES?f[4]:f[3])+'</p>'+tag+'</div>';}).join('');}
-  function renderMenu(){$('#menuCards').innerHTML=MENU.map(function(m){return '<div class="mcard" style="--c:'+m[0]+'"><h3>'+(ES?m[2]:m[1])+'</h3>'+m[3].map(function(r){return '<div class="row"><span>'+(ES?r[1]:r[0])+'<small>'+(ES?r[3]:r[2])+'</small></span><b>'+money(r[4])+'</b></div>';}).join('')+'</div>';}).join('');}
+  function renderMenu(){$('#menuCards').innerHTML=MENU.map(function(m,mi){return '<div class="mcard" style="--c:'+m[0]+'"><h3>'+(ES?m[2]:m[1])+'</h3>'+m[3].map(function(r,ri){return '<div class="row"><span>'+(ES?r[1]:r[0])+'<small>'+(ES?r[3]:r[2])+'</small></span><b>'+money(r[4])+'</b><button type="button" class="addb" data-add="'+mi+','+ri+'" aria-label="'+t('Add ','Agregar ')+(ES?r[1]:r[0])+t(' to order',' al pedido')+'">+</button></div>';}).join('')+'</div>';}).join('');}
   function opt(label,on,extra,attr){return '<button type="button" class="opt" aria-pressed="'+on+'" '+attr+'>'+label+(extra?'<i>'+extra+'</i>':'')+'</button>';}
   function renderBuilder(){
     var n=SIZES[B.size][2]; while(B.flav.length>n) B.flav.shift();
@@ -385,8 +434,43 @@ footer b{font-family:"Baloo 2";font-size:24px;color:#fff}
     else if(d.flav!=null){var i=+d.flav,n=SIZES[B.size][2],at=B.flav.indexOf(i); if(at>=0) B.flav.splice(at,1); else { if(B.flav.length>=n) B.flav.shift(); B.flav.push(i);} renderBuilder();}
     else if(d.top!=null){var k=+d.top,p=B.tops.indexOf(k); if(p>=0) B.tops.splice(p,1); else B.tops.push(k); renderBuilder();}
     else if(d.base!=null){B.base=+d.base;renderBuilder();}
+    else if(d.add){var a=d.add.split(','),r=MENU[+a[0]][3][+a[1]];addItem({key:'m'+d.add,en:r[0],es:r[1],den:'',des:'',cents:r[4],qty:1});b.classList.add('done');b.textContent='✓';setTimeout(function(){b.classList.remove('done');b.textContent='+'},900);}
+    else if(d.addcup){var n2=SIZES[B.size][2]; if(B.flav.length<n2){b.textContent=t('Pick your flavors first','Escoge tus sabores primero');setTimeout(function(){b.textContent=t('Add to order','Agregar al pedido')},1400);return;} addItem(cupNow()); b.textContent=t('Added ✓','Agregado ✓'); setTimeout(function(){b.textContent=t('Add to order','Agregar al pedido')},1200);}
+    else if(d.inc!=null){CART[+d.inc].qty++;renderCart();}
+    else if(d.dec!=null){var c=CART[+d.dec]; if(--c.qty<1) CART.splice(+d.dec,1); renderCart();}
     else if(d.lang){setLang(d.lang==='es');}
   });
+  var CART=[];
+  function cupNow(){return {key:'cup'+Date.now(),en:SIZES[B.size][0]+' · '+BASES[B.base][0],es:SIZES[B.size][1]+' · '+BASES[B.base][1],
+    den:B.flav.map(function(i){return FLAVORS[i][1]}).concat(B.tops.map(function(i){return TOPS[i][0]})).join(', '),
+    des:B.flav.map(function(i){return FLAVORS[i][2]}).concat(B.tops.map(function(i){return TOPS[i][1]})).join(', '),
+    cents:SIZES[B.size][3]+B.tops.length*TOP_PRICE+BASES[B.base][2],qty:1};}
+  function addItem(it){var have=CART.filter(function(c){return c.key===it.key})[0]; if(have) have.qty++; else CART.push(it); renderCart();}
+  function renderCart(){
+    var tot=0,n=0;
+    $('#cartList').innerHTML=CART.length?CART.map(function(c,i){tot+=c.cents*c.qty;n+=c.qty;
+      return '<div class="citem"><span>'+(ES?c.es:c.en)+(c.den?'<small>'+(ES?c.des:c.den)+'</small>':'')+'</span><span class="qty"><button type="button" data-dec="'+i+'" aria-label="'+t('One less','Uno menos')+'">−</button><i>'+c.qty+'</i><button type="button" data-inc="'+i+'" aria-label="'+t('One more','Uno más')+'">+</button></span><b>'+money(c.cents*c.qty)+'</b></div>';}).join('')
+      :'<p class="empty">'+t('Nothing yet. Tap + on the menu or add your custom cup.','Todavía nada. Toca + en el menú o agrega tu vaso.')+'</p>';
+    $('#cartTotal').textContent=money(tot);
+    var pill=$('#cartPill'); pill.textContent=t('View order','Ver pedido')+' · '+n+' · '+money(tot); pill.classList.toggle('on',n>0);
+  }
+  function fmt(d){return d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});}
+  function renderSlots(){
+    var now=new Date(),open=new Date(now),close=new Date(now),out=[],day='';
+    open.setHours(11,0,0,0); close.setHours(21,45,0,0);
+    var start=new Date(now.getTime()+20*60000); start.setSeconds(0,0); start.setMinutes(Math.ceil(start.getMinutes()/15)*15);
+    if(now>=open && start<=close) out.push(['asap',t('As soon as possible (about 15 min)','Lo antes posible (unos 15 min)')]);
+    if(start<open) start=open;
+    if(start>close){open.setDate(open.getDate()+1);close.setDate(close.getDate()+1);start=open;day=t('Tomorrow ','Mañana ');}
+    for(var x=new Date(start);x<=close;x=new Date(x.getTime()+15*60000)) out.push([x.toISOString(),day+fmt(x)]);
+    var sel=$('#pTime'),keep=sel.value; sel.innerHTML=out.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join(''); if(keep) sel.value=keep;
+  }
+  $('#pickupForm').addEventListener('submit',function(e){e.preventDefault();var f=e.target,m=$('#pickupMsg'),bad='<div class="ok" style="background:#fde8e8;color:#7f1d1d">';
+    if(!CART.length){m.innerHTML=bad+t('Add at least one item first.','Agrega al menos un producto primero.')+'</div>';return;}
+    if(!f.name.value.trim()||!f.phone.value.trim()){m.innerHTML=bad+t('Please add your name and phone.','Agrega tu nombre y teléfono.')+'</div>';return;}
+    var tot=CART.reduce(function(a,c){return a+c.cents*c.qty},0),num='LM-'+(1000+Math.floor(Math.random()*9000)),sel=f.time,when=sel.options[sel.selectedIndex].text;
+    var who=document.createElement('span'); who.textContent=f.name.value.trim();
+    m.innerHTML='<div class="receipt"><b>'+t('Order ','Pedido ')+num+'</b><div>'+t('Thanks, ','¡Gracias, ')+who.innerHTML+t('! Pickup: ','! Para recoger: ')+when+' · '+money(tot)+'</div><ul>'+CART.map(function(c){return '<li>'+c.qty+' × '+(ES?c.es:c.en)+'</li>'}).join('')+'</ul><div style="font-weight:500">'+t('Preview only, nothing was sent. On your live site this order texts your phone right away, and the customer gets a confirmation text.','Solo es una vista previa, no se envió nada. En su sitio real este pedido le llega por texto al instante, y el cliente recibe un mensaje de confirmación.')+'</div></div>';});
   var DAYS=[['Sunday','Domingo'],['Monday','Lunes'],['Tuesday','Martes'],['Wednesday','Miércoles'],['Thursday','Jueves'],['Friday','Viernes'],['Saturday','Sábado']];
   function renderHours(){var d=new Date().getDay();$('#hours').innerHTML=[1,2,3,4,5,6,0].map(function(i){return '<tr'+(i===d?' class="today"':'')+'><td>'+(ES?DAYS[i][1]:DAYS[i][0])+(i===d?t(' (today)',' (hoy)'):'')+'</td><td>11 AM – 10 PM</td></tr>';}).join('');
     var h=new Date().getHours(); $('#openNow').textContent=(h>=11&&h<22)?t('Open now · until 10 PM','Abierto ahora · hasta las 10 PM'):t('Opens at 11 AM · every day','Abrimos a las 11 AM · todos los días');}
@@ -395,8 +479,8 @@ footer b{font-family:"Baloo 2";font-size:24px;color:#fff}
     $('#orderMsg').innerHTML='<div class="ok">'+t('Preview only, nothing was sent. On your live site this request goes straight to your phone.','Solo es una vista previa, no se envió nada. En su sitio real este pedido llega directo a su teléfono.')+'</div>';});
   function setLang(es){ES=es;document.documentElement.lang=es?'es':'en';$$('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String((b.dataset.lang==='es')===es))});
     $$('[data-es]').forEach(function(el){if(el.dataset.en==null) el.dataset.en=el.innerHTML; el.innerHTML=es?el.dataset.es:el.dataset.en;});
-    try{localStorage.setItem('lmc-lang',es?'es':'en')}catch(x){} renderFlavors();renderMenu();renderBuilder();renderHours();}
-  renderTrio();renderFlavors();renderMenu();renderBuilder();renderHours();
+    try{localStorage.setItem('lmc-lang',es?'es':'en')}catch(x){} renderFlavors();renderMenu();renderBuilder();renderHours();renderCart();renderSlots();}
+  renderTrio();renderFlavors();renderMenu();renderBuilder();renderHours();renderCart();renderSlots();
   var want=null;try{want=localStorage.getItem('lmc-lang')}catch(x){} if(/[?&]lang=es/.test(location.search)) want='es'; if(want==='es') setLang(true);
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}})},{threshold:.12});$$('.reveal').forEach(function(el){io.observe(el)});} else $$('.reveal').forEach(function(el){el.classList.add('in')});
 })();
