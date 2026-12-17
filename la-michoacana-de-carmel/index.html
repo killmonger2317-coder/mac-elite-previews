@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La Michoacana de Carmel · Paletas, Helados y Antojitos</title>
+<meta name="description" content="Mexican paletas, ice cream, mangonadas and antojitos in Carmel, Indiana. 14580 River Rd. Open every day 11 AM to 10 PM.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='12' y='3' width='24' height='32' rx='12' fill='%23e6007e'/%3E%3Crect x='21' y='33' width='6' height='13' rx='3' fill='%23d9a066'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fff7ef;--card:#ffffff;--ink:#3a1020;--muted:#7a5560;--pink:#e6007e;--pink-d:#b30062;--mango:#ffb703;--mint:#2ec4b6;--line:#f1dfd3;--shadow:0 10px 30px rgba(120,20,60,.10)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+.demo{background:#2b0a18;color:#ffd6ea;font-size:13px;text-align:center;padding:8px 14px}
+.demo a{color:#fff;font-weight:700}
+.picado{height:34px;background:
+ linear-gradient(135deg,transparent 0 50%,var(--bg) 50%) 0 100%/22px 12px repeat-x,
+ repeating-linear-gradient(90deg,var(--pink) 0 110px,var(--mango) 110px 220px,var(--mint) 220px 330px,#7b2cbf 330px 440px)}
+header{position:sticky;top:0;z-index:20;background:rgba(255,247,239,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand b{font-family:"Baloo 2";font-size:22px;line-height:1;color:var(--pink)}
+.brand small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.links{display:flex;gap:18px;font-weight:600;font-size:15px}
+.links a{text-decoration:none;opacity:.85}.links a:hover{opacity:1;color:var(--pink)}
+.lang{display:flex;border:1.5px solid var(--line);border-radius:99px;overflow:hidden;background:#fff}
+.lang button{border:0;background:none;font:700 13px Inter;padding:7px 11px;cursor:pointer;color:var(--muted)}
+.lang button[aria-pressed=true]{background:var(--pink);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:99px;padding:13px 22px;font:700 16px Inter;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn-pink{background:var(--pink);color:#fff;box-shadow:0 8px 20px rgba(230,0,126,.3)}
+.btn-pink:hover{background:var(--pink-d)}
+.btn-line{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.callsm{padding:9px 15px;font-size:14px}
+@media(max-width:820px){.links{display:none}}
+@media(max-width:420px){.callsm span{display:none}}
+.hero{position:relative;overflow:hidden;padding:56px 0 70px}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto auto;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,#ffd6ea 0,transparent 65%);z-index:-1}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--pink)}
+.dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+.hero h1{font-size:clamp(44px,7vw,78px);margin:18px 0 14px;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--pink)}
+.lede{font-size:19px;color:var(--muted);max-width:30em;margin:0 0 26px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:22px;margin-top:28px;font-size:14px;color:var(--muted)}
+.facts b{display:block;font-size:18px;color:var(--ink)}
+.trio{position:relative;height:440px}
+.trio svg{position:absolute;filter:drop-shadow(0 18px 24px rgba(90,10,40,.18));animation:bob 5s ease-in-out infinite}
+.trio .p1{left:4%;top:40px;width:150px;rotate:-12deg;animation-delay:-1s}
+.trio .p2{left:34%;top:0;width:170px;z-index:2}
+.trio .p3{left:66%;top:60px;width:150px;rotate:12deg;animation-delay:-2.5s}
+@keyframes bob{50%{translate:0 -14px}}
+@media(prefers-reduced-motion:reduce){.trio svg{animation:none}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.trio{height:300px;order:-1}.trio .p1,.trio .p3{width:110px}.trio .p2{width:125px}.hero{padding-top:24px}}
+section{padding:64px 0}
+.kicker{font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--pink)}
+.h2{font-size:clamp(34px,5vw,52px);margin:8px 0 10px}
+.sub{color:var(--muted);max-width:40em;margin:0 0 26px}
+.sample{display:inline-block;font-size:12px;font-weight:700;background:#fff3c4;color:#7a5200;border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;font:700 14px Inter;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.flavor{background:var(--card);border-radius:22px;padding:16px 14px 18px;text-align:center;box-shadow:var(--shadow);transition:transform .2s}
+.flavor:hover{transform:translateY(-4px) rotate(-1deg)}
+.flavor svg{height:150px;width:auto}
+.flavor h3{font-size:21px;margin-top:6px}
+.flavor p{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.4}
+.flavor .tag{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;background:#ffe3f1;color:var(--pink-d)}
+.flavor .tag.hot{background:#ffedd5;color:#c2410c}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:18px}
+.mcard{background:#fff;border-radius:22px;padding:22px 22px 14px;box-shadow:var(--shadow);border-top:8px solid var(--c,var(--pink))}
+.mcard h3{font-size:26px;margin-bottom:6px}
+.row{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border:0}
+.row span{flex:1;min-width:0}
+.row small{display:block;color:var(--muted);font-size:13px;line-height:1.35}
+.row b{font-family:"Baloo 2";font-size:20px;white-space:nowrap}
+.builder{display:grid;grid-template-columns:1fr 320px;gap:22px;align-items:start}
+.bpanel{background:#fff;border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.bstep{margin-bottom:18px}
+.bstep>b{display:block;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:9px 14px;font:600 14px Inter;cursor:pointer;color:var(--ink)}
+.opt[aria-pressed=true]{border-color:var(--pink);background:#ffe9f4;color:var(--pink-d)}
+.opt i{font-style:normal;color:var(--muted);font-weight:600;margin-left:4px}
+.cup{position:sticky;top:84px;background:var(--ink);color:#fff;border-radius:22px;padding:22px;text-align:center}
+.cup svg{width:190px;height:240px;max-width:100%}
+.cup .total{font-family:"Baloo 2";font-size:52px;line-height:1;margin:6px 0}
+.cup ul{list-style:none;padding:0;margin:10px 0 16px;font-size:14px;opacity:.85}
+@media(max-width:820px){.builder{grid-template-columns:1fr}.cup{position:static}}
+.party{background:linear-gradient(135deg,var(--pink),#ff4f9a);color:#fff;border-radius:30px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.party .sub{color:#ffe1ef}
+.packs{display:grid;gap:10px;margin:18px 0}
+.pack{display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(255,255,255,.14);border-radius:16px;padding:12px 16px;font-weight:600}
+.pack b{font-family:"Baloo 2";font-size:22px}
+form.order{background:#fff;color:var(--ink);border-radius:22px;padding:22px;display:grid;gap:12px;min-width:0}
+form.order label{font-size:13px;font-weight:700;display:grid;gap:5px;min-width:0}
+form.order input,form.order select,form.order textarea{font:16px Inter;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fffdfb;color:var(--ink);width:100%;min-width:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ok{background:#e7f8ef;color:#14532d;border-radius:12px;padding:12px;font-weight:600}
+@media(max-width:820px){.party{grid-template-columns:1fr;padding:24px 18px}}
+@media(max-width:420px){.two{grid-template-columns:1fr}}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.rev{background:#fff;border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+.stars{color:var(--mango);letter-spacing:2px}
+.rev p{margin:8px 0 10px}
+.rev small{color:var(--muted);font-weight:600}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.vcard{background:#fff;border-radius:22px;padding:24px;box-shadow:var(--shadow);border:1.5px solid var(--line)}
+.hours{width:100%;border-collapse:collapse;margin-top:8px}
+.hours td{padding:7px 0;border-bottom:1px dashed var(--line)}
+.hours td:last-child{text-align:right;font-weight:700}
+.hours tr.today td{color:var(--pink);font-weight:800}
+.mapart{border-radius:18px;overflow:hidden;background:#e8f6f4;margin-bottom:14px;line-height:0}
+@media(max-width:820px){.visit{grid-template-columns:1fr}}
+footer{background:#2b0a18;color:#f7d9e6;padding:40px 0 calc(90px + env(safe-area-inset-bottom));margin-top:40px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between}
+footer b{font-family:"Baloo 2";font-size:24px;color:#fff}
+.sticky-call{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;display:none}
+@media(max-width:820px){.sticky-call{display:flex}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo" data-es="Vista previa de un sitio web hecha para La Michoacana de Carmel por MAC Elite Consulting. Aún no está publicado. Los dibujos, precios y reseñas son ejemplos. ¿Le gusta? Llame al <a href='tel:+13177587557'>(317) 758-7557</a>">Website preview made for La Michoacana de Carmel by MAC Elite Consulting. Not live yet. Drawings, prices and reviews are samples. Like it? Call <a href="tel:+13177587557">(317) 758-7557</a></div>
+<div class="picado" aria-hidden="true"></div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="La Michoacana de Carmel, home">
+      <svg width="34" height="44" viewBox="0 0 48 62" aria-hidden="true"><rect x="8" y="2" width="32" height="42" rx="16" fill="#e6007e"/><rect x="8" y="2" width="32" height="14" rx="7" fill="#ff6fb5" opacity=".55"/><rect x="20" y="40" width="8" height="20" rx="4" fill="#d9a066"/></svg>
+      <span><b>La Michoacana</b><small>de Carmel</small></span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#flavors" data-es="Sabores">Flavors</a><a href="#menu" data-es="Menú">Menu</a><a href="#build" data-es="Arma tu vaso">Build a cup</a><a href="#party" data-es="Fiestas">Parties</a><a href="#visit" data-es="Visítanos">Visit</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+    <a class="btn btn-pink callsm" href="tel:+14633034601" aria-label="Call (463) 303-4601"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span data-es="Llamar">Call</span></a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span><span id="openNow">Open every day · 11 AM – 10 PM</span></span>
+      <h1 data-es="Paletas, helado y <em>antojitos</em> en Carmel.">Paletas, ice cream &amp; <em>antojitos</em> in Carmel.</h1>
+      <p class="lede" data-es="Paletas de fruta y de leche, helado cremoso, mangonadas y botanas al estilo Michoacán. Siéntese adentro o en el patio.">Fruit and cream paletas, scoops of creamy helado, mangonadas and Mexican snacks, Michoacán style. Grab a seat inside or out on the patio.</p>
+      <div class="ctas">
+        <a class="btn btn-pink" href="#flavors" data-es="Ver sabores">See the flavors</a>
+        <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=La+Michoacana+de+Carmel+14580+River+Rd+Carmel+IN+46033" target="_blank" rel="noopener" data-es="Cómo llegar">Get directions</a>
+      </div>
+      <div class="facts">
+        <div><b>40+</b><span data-es="sabores">flavors</span></div>
+        <div><b>14580 River Rd</b><span>Carmel, IN 46033</span></div>
+        <div><b data-es="Patio">Patio</b><span data-es="adentro y afuera">indoor &amp; outdoor seating</span></div>
+      </div>
+    </div>
+    <div class="trio" aria-hidden="true" id="trio"></div>
+  </div>
+</section>
+
+<section id="flavors">
+  <div class="wrap">
+    <div class="kicker reveal" data-es="Los favoritos">Fan favorites</div>
+    <h2 class="h2 reveal" data-es="Elige tu sabor.">Pick your flavor.</h2>
+    <p class="sub reveal"><span data-es="Paletas de agua con fruta de verdad, paletas cremosas de leche y helado por bola. Los sabores cambian con la temporada.">Water paletas made with real fruit, creamy milk paletas and helado by the scoop. Flavors rotate with the season.</span> <span class="sample" data-es="Sabores de ejemplo">Sample flavor list</span></p>
+    <div class="chips" role="group" aria-label="Filter flavors" id="chips">
+      <button class="chip" data-f="all" aria-pressed="true" data-es="Todos">All</button>
+      <button class="chip" data-f="agua" aria-pressed="false" data-es="Paletas de agua">Fruit paletas</button>
+      <button class="chip" data-f="leche" aria-pressed="false" data-es="Paletas de leche">Cream paletas</button>
+      <button class="chip" data-f="helado" aria-pressed="false" data-es="Helado">Ice cream</button>
+    </div>
+    <div class="grid" id="flavorGrid"></div>
+  </div>
+</section>
+
+<section id="menu" style="background:#fff">
+  <div class="wrap">
+    <div class="kicker reveal" data-es="Menú">Menu</div>
+    <h2 class="h2 reveal" data-es="Algo para cada antojo.">Something for every craving.</h2>
+    <p class="sub reveal"><span data-es="Los precios de abajo son ejemplos para la vista previa. En su sitio usamos su menú y precios reales.">Prices below are examples for this preview. Your real menu and prices go here on the live site.</span> <span class="sample" data-es="Precios de ejemplo">Sample prices</span></p>
+    <div class="menu" id="menuCards"></div>
+  </div>
+</section>
+
+<section id="build">
+  <div class="wrap">
+    <div class="kicker reveal" data-es="Arma tu vaso">Build a cup</div>
+    <h2 class="h2 reveal" data-es="Tú escoges, nosotros servimos.">You pick it, we scoop it.</h2>
+    <p class="sub reveal" data-es="Escoge el tamaño, los sabores y los toppings y ve el precio antes de llegar.">Choose a size, flavors and toppings and see the price before you come in.</p>
+    <div class="builder">
+      <div class="bpanel">
+        <div class="bstep"><b data-es="1. Tamaño">1. Size</b><div class="opts" id="bSize"></div></div>
+        <div class="bstep"><b data-es="2. Sabores (uno por bola)">2. Flavors (one per scoop)</b><div class="opts" id="bFlav"></div></div>
+        <div class="bstep"><b data-es="3. Toppings">3. Toppings</b><div class="opts" id="bTop"></div></div>
+        <div class="bstep" style="margin:0"><b data-es="4. Vaso o cono">4. Cup or cone</b><div class="opts" id="bBase"></div></div>
+      </div>
+      <aside class="cup" aria-live="polite">
+        <svg id="cupArt" viewBox="0 0 150 170" aria-hidden="true"></svg>
+        <div class="total" id="bTotal">$4.50</div>
+        <ul id="bList"></ul>
+        <a class="btn btn-pink" href="#visit" style="width:100%" data-es="Te esperamos">Come get it</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="party">
+  <div class="wrap">
+    <div class="party">
+      <div>
+        <div class="kicker" style="color:#fff" data-es="Fiestas y eventos">Parties &amp; events</div>
+        <h2 class="h2" data-es="Paletas para tu fiesta.">Paletas for your party.</h2>
+        <p class="sub" data-es="Cumpleaños, quinceañeras, bodas, escuelas y oficinas. Paquetes de paletas surtidas listos para recoger, o pregunte por el carrito para su evento.">Birthdays, quinceañeras, weddings, schools and offices. Mixed paleta packs ready for pickup, or ask about the cart for your event.</p>
+        <div class="packs">
+          <div class="pack"><span data-es="25 paletas surtidas">25 mixed paletas</span><b>$70</b></div>
+          <div class="pack"><span data-es="50 paletas surtidas">50 mixed paletas</span><b>$135</b></div>
+          <div class="pack"><span data-es="100 paletas surtidas">100 mixed paletas</span><b>$260</b></div>
+          <div class="pack"><span data-es="Carrito de paletas en su evento">Paleta cart at your event</span><b data-es="Cotizamos">Quoted</b></div>
+        </div>
+        <span class="sample" data-es="Precios de ejemplo">Sample prices</span>
+      </div>
+      <form class="order" id="orderForm" novalidate>
+        <h3 style="font-size:26px" data-es="Pide tu paquete">Request a party order</h3>
+        <div class="two">
+          <label><span data-es="Nombre">Name</span><input name="name" autocomplete="name" required></label>
+          <label><span data-es="Teléfono">Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
+        </div>
+        <div class="two">
+          <label><span data-es="Fecha del evento">Event date</span><input name="date" type="date"></label>
+          <label><span data-es="¿Cuántas?">How many?</span><select name="qty"><option>25</option><option>50</option><option>100</option><option data-es="Carrito">Cart</option></select></label>
+        </div>
+        <label><span data-es="Sabores o detalles">Flavors or details</span><textarea name="msg" rows="3"></textarea></label>
+        <button class="btn btn-pink" type="submit" data-es="Enviar pedido">Send request</button>
+        <div id="orderMsg" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker reveal" data-es="Lo que dicen">What people say</div>
+    <h2 class="h2 reveal" data-es="Hecho con cariño.">Made with cariño.</h2>
+    <p class="sub reveal"><span data-es="Así se verán sus reseñas de Google en el sitio.">This is how your Google reviews will show on the site.</span> <span class="sample" data-es="Reseñas de ejemplo">Sample reviews</span></p>
+    <div class="reviews">
+      <div class="rev reveal"><div class="stars" aria-label="5 stars">★★★★★</div><p data-es="El pistache y la paleta de chocolate Dubai son increíbles. Tantos sabores que no sabíamos cuál escoger.">The pistachio and the Dubai chocolate paleta are unreal. So many flavors we couldn't decide.</p><small data-es="Cliente de ejemplo · Carmel">Sample customer · Carmel</small></div>
+      <div class="rev reveal"><div class="stars" aria-label="5 stars">★★★★★</div><p data-es="La mangonada tiene el chamoy perfecto. A los niños les encantó sentarse en el patio.">The mangonada has the perfect amount of chamoy. The kids loved sitting out on the patio.</p><small data-es="Cliente de ejemplo · Westfield">Sample customer · Westfield</small></div>
+      <div class="rev reveal"><div class="stars" aria-label="5 stars">★★★★★</div><p data-es="Pedimos 50 paletas para un cumpleaños y estaban listas a tiempo. Todos preguntaron de dónde eran.">We ordered 50 paletas for a birthday and they were ready right on time. Everyone asked where they came from.</p><small data-es="Cliente de ejemplo · Indianápolis">Sample customer · Indianapolis</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="visit" style="background:#fff">
+  <div class="wrap">
+    <div class="kicker reveal" data-es="Visítanos">Visit us</div>
+    <h2 class="h2 reveal" data-es="Ven por una paleta.">Come grab a paleta.</h2>
+    <div class="visit">
+      <div class="vcard reveal">
+        <div class="mapart" aria-hidden="true">
+          <svg viewBox="0 0 400 170" width="100%"><rect width="400" height="170" fill="#e8f6f4"/><path d="M0 120 C90 100 150 140 250 110 S360 70 400 80" stroke="#bfe3dd" stroke-width="22" fill="none"/><path d="M140 0 L170 170" stroke="#fff" stroke-width="14"/><path d="M0 60 L400 40" stroke="#fff" stroke-width="10"/><g transform="translate(200 56)"><circle r="26" fill="#e6007e" opacity=".18"/><path d="M0 18 C-14 4 -14 -14 0 -16 C14 -14 14 4 0 18Z" fill="#e6007e"/><circle cy="-5" r="5" fill="#fff"/></g></svg>
+        </div>
+        <h3 style="font-size:26px">14580 River Rd</h3>
+        <p style="margin:2px 0 16px;color:var(--muted)">Carmel, IN 46033</p>
+        <div class="ctas">
+          <a class="btn btn-pink" href="https://www.google.com/maps/search/?api=1&amp;query=La+Michoacana+de+Carmel+14580+River+Rd+Carmel+IN+46033" target="_blank" rel="noopener" data-es="Abrir en Google Maps">Open in Google Maps</a>
+          <a class="btn btn-line" href="tel:+14633034601">(463) 303-4601</a>
+        </div>
+      </div>
+      <div class="vcard reveal">
+        <h3 style="font-size:26px" data-es="Horario">Hours</h3>
+        <table class="hours" id="hours"></table>
+        <p style="font-size:13px;color:var(--muted);margin:14px 0 0" data-es="Horario de Apple Maps. Lo confirmamos con usted antes de publicar.">Hours from Apple Maps. We confirm them with you before the site goes live.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>La Michoacana de Carmel</b><br><span data-es="Paletas, helado y antojitos">Paletas, ice cream &amp; antojitos</span><br>14580 River Rd, Carmel, IN 46033 · (463) 303-4601</div>
+    <div style="max-width:420px" data-es="Vista previa hecha por MAC Elite Consulting. Los dibujos, precios y reseñas son ejemplos hasta que usted apruebe su sitio.">Preview made by MAC Elite Consulting. Drawings, prices and reviews are samples until you approve your site.</div>
+  </div>
+</footer>
+<a class="btn btn-pink sticky-call" href="tel:+14633034601"><span data-es="Llamar · (463) 303-4601">Call · (463) 303-4601</span></a>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)}, $$=function(s){return [].slice.call(document.querySelectorAll(s))};
+  var ES=false, uid=0;
+  function t(en,es){return ES?es:en}
+  function money(c){return '$'+(c/100).toFixed(2)}
+  // ---- drawings ----
+  function paleta(c,o,cls){o=o||{};var id='p'+(++uid),s='<svg'+(cls?' class="'+cls+'"':'')+' viewBox="0 0 100 170" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="'+id+'"><rect x="14" y="6" width="72" height="112" rx="34"/></clipPath><linearGradient id="'+id+'s" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'+
+    '<rect x="42" y="100" width="16" height="64" rx="8" fill="#d9a066"/><rect x="42" y="100" width="6" height="64" rx="3" fill="#e9bd86"/>'+
+    '<g clip-path="url(#'+id+')"><rect x="10" y="0" width="80" height="125" fill="'+c+'"/>';
+    if(o.dip) s+='<path d="M10 0H90V44C80 54 72 40 62 50S44 44 34 52 20 44 10 50Z" fill="'+o.dip+'"/>';
+    if(o.bits){for(var i=0;i<14;i++){s+='<circle cx="'+(20+((i*37)%62))+'" cy="'+(16+((i*53)%96))+'" r="'+(2+(i%3))+'" fill="'+o.bits+'" opacity=".85"/>';}}
+    if(o.seeds){for(var j=0;j<10;j++){s+='<ellipse cx="'+(22+((j*29)%56))+'" cy="'+(30+((j*41)%80))+'" rx="2" ry="3.4" fill="'+o.seeds+'"/>';}}
+    if(o.chile) s+='<path d="M10 0H90V26C70 34 30 18 10 28Z" fill="#d62828" opacity=".85"/>';
+    if(o.rind) s+='<rect x="10" y="104" width="80" height="20" fill="#2d6a4f"/><rect x="10" y="100" width="80" height="6" fill="#d8f3dc"/>';
+    s+='<rect x="14" y="6" width="72" height="112" fill="url(#'+id+'s)"/></g></svg>';return s;}
+  function scoop(c,o){o=o||{};var s='<svg viewBox="0 0 100 170" xmlns="http://www.w3.org/2000/svg"><path d="M22 84 L50 164 L78 84Z" fill="#e2a25c"/><path d="M30 92 L70 92 M34 106 L66 106 M38 120 L62 120" stroke="#c07f3a" stroke-width="3"/>'+
+    '<circle cx="50" cy="62" r="34" fill="'+c+'" stroke="rgba(0,0,0,.06)"/><path d="M16 70 q8 14 17 4 q9 12 17 2 q9 12 17 0 q9 10 17 -6" fill="'+c+'"/><circle cx="38" cy="50" r="8" fill="#fff" opacity=".35"/>';
+    if(o.bits){for(var i=0;i<8;i++){s+='<circle cx="'+(28+((i*31)%44))+'" cy="'+(40+((i*17)%34))+'" r="3" fill="'+o.bits+'"/>';}}
+    if(o.swirl) s+='<path d="M24 58 C40 44 52 74 74 54" stroke="'+o.swirl+'" stroke-width="6" fill="none" stroke-linecap="round"/>';
+    return s+'</svg>';}
+  // ---- sample data: [type, en, es, desc en, desc es, color, drawing opts, tag] ----
+  var FLAVORS=[
+    ['agua','Mango con chile','Mango con chile','Ripe mango, chamoy and Tajín','Mango maduro, chamoy y Tajín','#ffb703',{chile:1,bits:'#e85d04'},'hot'],
+    ['agua','Fresa','Fresa','Real strawberries','Fresas de verdad','#ff4d6d',{seeds:'#ffd6dd'}],
+    ['agua','Sandía','Sandía','Watermelon, seeds and all','Sandía con todo y semilla','#ff5d73',{seeds:'#2b2d42',rind:1}],
+    ['agua','Limón','Limón','Tart lime','Limón bien ácido','#b5e48c',{bits:'#76c893'}],
+    ['agua','Pepino con chile','Pepino con chile','Cucumber, lime and chile','Pepino, limón y chile','#95d5b2',{chile:1},'hot'],
+    ['agua','Tamarindo','Tamarindo','Sweet and tangy','Dulce y enchilado','#a0522d',{bits:'#6b3410'}],
+    ['agua','Jamaica','Jamaica','Hibiscus flower','Flor de jamaica','#9d0208',{}],
+    ['leche','Fresas con crema','Fresas con crema','Strawberries and cream','Fresas con crema','#ffc2d1',{bits:'#e5383b'},'fav'],
+    ['leche','Dubai chocolate','Chocolate Dubai','Chocolate shell, pistachio cream','Cubierta de chocolate y crema de pistache','#a7c957',{dip:'#5c3317',bits:'#6a994e'},'new'],
+    ['leche','Pistachio','Pistache','Creamy pistachio','Pistache cremoso','#c5d86d',{bits:'#7f9a3c'}],
+    ['leche','Coco','Coco','Fresh coconut','Coco natural','#fffaf0',{bits:'#e2dccd'}],
+    ['leche','Mazapán','Mazapán','Mexican peanut candy','Dulce de cacahuate','#e9c46a',{bits:'#c99a3b'}],
+    ['leche','Arroz con leche','Arroz con leche','Rice pudding and cinnamon','Arroz con leche y canela','#fff1d6',{bits:'#a0673b'}],
+    ['leche','Nuez','Nuez','Buttery pecan','Nuez tostada','#d4a373',{bits:'#8b5e34'}],
+    ['helado','Queso con zarzamora','Queso con zarzamora','Cheesecake and blackberry','Queso con zarzamora','#fff3e6',{swirl:'#6a0572'},'fav'],
+    ['helado','Mamey','Mamey','Tropical mamey fruit','Fruta de mamey','#ff8c42',{}],
+    ['helado','Cajeta','Cajeta','Goat-milk caramel','Cajeta de Celaya','#e0b07a',{swirl:'#9c5a1c'}],
+    ['helado','Chicle','Chicle','Bubble gum, a kid favorite','Chicle, el favorito de los niños','#7bdff2',{bits:'#ff70a6'}],
+    ['helado','Chocolate Abuelita','Chocolate Abuelita','Mexican chocolate and cinnamon','Chocolate mexicano con canela','#6f4518',{}],
+    ['helado','Oreo','Oreo','Cookies and cream','Galleta y crema','#f2f2f2',{bits:'#2b2b2b'}]
+  ];
+  var MENU=[
+    ['#e6007e','Paletas','Paletas',[['Fruit paleta','Paleta de agua','Mango, fresa, limón, sandía and more','Mango, fresa, limón, sandía y más',300],['Cream paleta','Paleta de leche','Fresas con crema, coco, nuez, mazapán','Fresas con crema, coco, nuez, mazapán',375],['Specialty paleta','Paleta especial','Dubai chocolate, dipped and stuffed','Chocolate Dubai, bañadas y rellenas',650]]],
+    ['#ffb703','Ice cream','Helado',[['1 scoop','1 bola','Cup or cone','En vaso o cono',450],['2 scoops','2 bolas','Mix any two flavors','Combine dos sabores',650],['3 scoops','3 bolas','The full experience','La experiencia completa',850],['Banana split','Banana split','3 scoops, fruit, cream and nuts','3 bolas, fruta, crema y nuez',950]]],
+    ['#2ec4b6','Antojitos','Antojitos',[['Mangonada','Mangonada','Mango sorbet, chamoy, Tajín, tamarind straw','Nieve de mango, chamoy, Tajín y banderilla',800],['Fresas con crema cup','Vaso de fresas con crema','Fresh strawberries in sweet cream','Fresas frescas con crema dulce',750],['Elote en vaso','Elote en vaso','Corn, mayo, cheese and chile','Elote con mayonesa, queso y chile',550],['Duros con chile','Duros con chile','Wheel chips, lime and Valentina','Duros con limón y Valentina',400]]],
+    ['#7b2cbf','Drinks','Bebidas',[['Agua fresca 16 oz','Agua fresca 16 oz','Horchata, jamaica, piña','Horchata, jamaica, piña',400],['Agua fresca 32 oz','Agua fresca 32 oz','Horchata, jamaica, piña','Horchata, jamaica, piña',600],['Licuado','Licuado','Fruit and milk smoothie','Licuado de fruta con leche',650]]]
+  ];
+  var SIZES=[['1 scoop','1 bola',1,450],['2 scoops','2 bolas',2,650],['3 scoops','3 bolas',3,850]];
+  var TOPS=[['Chamoy','Chamoy'],['Tajín','Tajín'],['Lechera','Lechera'],['Sprinkles','Chispas'],['Strawberries','Fresas'],['Pecans','Nuez'],['Mazapán','Mazapán']];
+  var BASES=[['Cup','Vaso',0],['Sugar cone','Cono',0],['Waffle cone','Cono de waffle',75]];
+  var TOP_PRICE=75, B={size:1,flav:[14,7],tops:[0],base:0}, filter='all';
+  function renderTrio(){$('#trio').innerHTML=paleta('#ffb703',{chile:1,bits:'#e85d04'},'p1')+paleta('#a7c957',{dip:'#5c3317',bits:'#6a994e'},'p2')+paleta('#ffc2d1',{bits:'#e5383b'},'p3');}
+  function renderFlavors(){$('#flavorGrid').innerHTML=FLAVORS.filter(function(f){return filter==='all'||f[0]===filter}).map(function(f){
+      var tag=f[7]==='hot'?'<span class="tag hot">'+t('Spicy','Enchilado')+'</span>':f[7]==='new'?'<span class="tag">'+t('New','Nuevo')+'</span>':f[7]==='fav'?'<span class="tag">'+t('Favorite','Favorito')+'</span>':'';
+      return '<div class="flavor">'+(f[0]==='helado'?scoop(f[5],f[6]):paleta(f[5],f[6]))+'<h3>'+(ES?f[2]:f[1])+'</h3><p>'+(ES?f[4]:f[3])+'</p>'+tag+'</div>';}).join('');}
+  function renderMenu(){$('#menuCards').innerHTML=MENU.map(function(m){return '<div class="mcard" style="--c:'+m[0]+'"><h3>'+(ES?m[2]:m[1])+'</h3>'+m[3].map(function(r){return '<div class="row"><span>'+(ES?r[1]:r[0])+'<small>'+(ES?r[3]:r[2])+'</small></span><b>'+money(r[4])+'</b></div>';}).join('')+'</div>';}).join('');}
+  function opt(label,on,extra,attr){return '<button type="button" class="opt" aria-pressed="'+on+'" '+attr+'>'+label+(extra?'<i>'+extra+'</i>':'')+'</button>';}
+  function renderBuilder(){
+    var n=SIZES[B.size][2]; while(B.flav.length>n) B.flav.shift();
+    var scoops=FLAVORS.map(function(f,i){return [f,i]}).filter(function(x){return x[0][0]!=='agua'});
+    $('#bSize').innerHTML=SIZES.map(function(s,i){return opt(ES?s[1]:s[0],B.size===i,money(s[3]),'data-size="'+i+'"');}).join('');
+    $('#bFlav').innerHTML=scoops.map(function(x){return opt(ES?x[0][2]:x[0][1],B.flav.indexOf(x[1])>=0,'','data-flav="'+x[1]+'"');}).join('');
+    $('#bTop').innerHTML=TOPS.map(function(tp,i){return opt(ES?tp[1]:tp[0],B.tops.indexOf(i)>=0,'+'+money(TOP_PRICE),'data-top="'+i+'"');}).join('');
+    $('#bBase').innerHTML=BASES.map(function(b,i){return opt(ES?b[1]:b[0],B.base===i,b[2]?'+'+money(b[2]):'','data-base="'+i+'"');}).join('');
+    $('#bTotal').textContent=money(SIZES[B.size][3]+B.tops.length*TOP_PRICE+BASES[B.base][2]);
+    var items=[(ES?SIZES[B.size][1]:SIZES[B.size][0])+' · '+(ES?BASES[B.base][1]:BASES[B.base][0])].concat(B.flav.map(function(i){return ES?FLAVORS[i][2]:FLAVORS[i][1]}));
+    if(B.flav.length<n) items.push(t('Pick ','Escoja ')+(n-B.flav.length)+t(' more flavor',' sabor')+((n-B.flav.length)>1?t('s','es más'):t('',' más')));
+    if(B.tops.length) items.push(B.tops.map(function(i){return ES?TOPS[i][1]:TOPS[i][0]}).join(', '));
+    $('#bList').innerHTML=items.map(function(x){return '<li>'+x+'</li>'}).join('')+'<li style="opacity:.6;font-size:12px;margin-top:6px">'+t('Sample prices','Precios de ejemplo')+'</li>';
+    var cols=B.flav.map(function(i){return FLAVORS[i][5]}); if(!cols.length) cols=['#f1dfd3'];
+    var k2=cols.length-1, svg=B.base>0?'<path d="M45 92 L75 168 L105 92Z" fill="#e2a25c"/><path d="M52 104 L98 104 M58 120 L92 120 M64 136 L86 136" stroke="#c07f3a" stroke-width="3"/>':'<path d="M38 96 H112 L102 166 H48Z" fill="#e6007e"/><path d="M44 112 H106" stroke="#fff" stroke-width="4" opacity=".5"/>';
+    cols.forEach(function(c,k){var y=82-k*26;svg+='<circle cx="75" cy="'+y+'" r="30" fill="'+c+'" stroke="rgba(0,0,0,.08)"/><circle cx="64" cy="'+(y-10)+'" r="7" fill="#fff" opacity=".35"/>';});
+    var top=82-k2*26;
+    if(B.tops.indexOf(0)>=0) svg+='<path d="M50 '+(top-8)+' q10 18 25 6 q12 12 25 -4" stroke="#b5172b" stroke-width="6" fill="none" stroke-linecap="round"/>';
+    if(B.tops.indexOf(3)>=0) for(var q=0;q<10;q++) svg+='<rect x="'+(56+(q*13)%38)+'" y="'+(top-22+(q*7)%26)+'" width="7" height="3" rx="1.5" fill="'+['#ff70a6','#70d6ff','#ffd670','#a1e44d'][q%4]+'"/>';
+    if(B.tops.indexOf(4)>=0) svg+='<path d="M75 '+(top-40)+' c-9 0 -11 10 -6 16 l6 7 l6 -7 c5 -6 3 -16 -6 -16z" fill="#e5383b"/><path d="M71 '+(top-41)+' l4 -5 l4 5" stroke="#40916c" stroke-width="3" fill="none"/>';
+    $('#cupArt').setAttribute('viewBox','0 -52 150 222'); $('#cupArt').innerHTML=svg;
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return; var d=b.dataset;
+    if(d.f){filter=d.f;$$('#chips .chip').forEach(function(c){c.setAttribute('aria-pressed',c===b)});renderFlavors();}
+    else if(d.size!=null){B.size=+d.size;renderBuilder();}
+    else if(d.flav!=null){var i=+d.flav,n=SIZES[B.size][2],at=B.flav.indexOf(i); if(at>=0) B.flav.splice(at,1); else { if(B.flav.length>=n) B.flav.shift(); B.flav.push(i);} renderBuilder();}
+    else if(d.top!=null){var k=+d.top,p=B.tops.indexOf(k); if(p>=0) B.tops.splice(p,1); else B.tops.push(k); renderBuilder();}
+    else if(d.base!=null){B.base=+d.base;renderBuilder();}
+    else if(d.lang){setLang(d.lang==='es');}
+  });
+  var DAYS=[['Sunday','Domingo'],['Monday','Lunes'],['Tuesday','Martes'],['Wednesday','Miércoles'],['Thursday','Jueves'],['Friday','Viernes'],['Saturday','Sábado']];
+  function renderHours(){var d=new Date().getDay();$('#hours').innerHTML=[1,2,3,4,5,6,0].map(function(i){return '<tr'+(i===d?' class="today"':'')+'><td>'+(ES?DAYS[i][1]:DAYS[i][0])+(i===d?t(' (today)',' (hoy)'):'')+'</td><td>11 AM – 10 PM</td></tr>';}).join('');
+    var h=new Date().getHours(); $('#openNow').textContent=(h>=11&&h<22)?t('Open now · until 10 PM','Abierto ahora · hasta las 10 PM'):t('Opens at 11 AM · every day','Abrimos a las 11 AM · todos los días');}
+  $('#orderForm').addEventListener('submit',function(e){e.preventDefault();var f=e.target;
+    if(!f.name.value.trim()||!f.phone.value.trim()){$('#orderMsg').innerHTML='<div class="ok" style="background:#fde8e8;color:#7f1d1d">'+t('Please add your name and phone.','Agregue su nombre y teléfono.')+'</div>';return;}
+    $('#orderMsg').innerHTML='<div class="ok">'+t('Preview only, nothing was sent. On your live site this request goes straight to your phone.','Solo es una vista previa, no se envió nada. En su sitio real este pedido llega directo a su teléfono.')+'</div>';});
+  function setLang(es){ES=es;document.documentElement.lang=es?'es':'en';$$('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String((b.dataset.lang==='es')===es))});
+    $$('[data-es]').forEach(function(el){if(el.dataset.en==null) el.dataset.en=el.innerHTML; el.innerHTML=es?el.dataset.es:el.dataset.en;});
+    try{localStorage.setItem('lmc-lang',es?'es':'en')}catch(x){} renderFlavors();renderMenu();renderBuilder();renderHours();}
+  renderTrio();renderFlavors();renderMenu();renderBuilder();renderHours();
+  var want=null;try{want=localStorage.getItem('lmc-lang')}catch(x){} if(/[?&]lang=es/.test(location.search)) want='es'; if(want==='es') setLang(true);
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}})},{threshold:.12});$$('.reveal').forEach(function(el){io.observe(el)});} else $$('.reveal').forEach(function(el){el.classList.add('in')});
+})();
+</script>
+</body>
+</html>
