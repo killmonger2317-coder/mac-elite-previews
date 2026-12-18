@@ -17,6 +17,9 @@
   var DAYL = { Monday: 'lunes', Tuesday: 'martes', Wednesday: 'miércoles', Thursday: 'jueves', Friday: 'viernes', Saturday: 'sábado', Sunday: 'domingo' };
   // Patterns for text that carries numbers, dates or prices. Each returns Spanish or null.
   var RULES = [
+    [/^Step \[(\d)\] \[of 3\]$/, function (m) { return 'Paso [' + m[1] + '] [de 3]'; }],
+    [/^\[(\d+)%\] \[shade\]$/, function (m) { return '[' + m[1] + '%] [de tono]'; }],
+    [/^\[Sample estimate\](\$\d+)$/, function (m) { return '[Estimado de muestra]' + m[1]; }],
     [/^\[(\d+)\] is the tire width in millimeters\.$/, function (m) { return '[' + m[1] + '] es el ancho de la llanta en milímetros.'; }],
     [/^\[(\d+)\] means the sidewall is (\d+)% as tall as the tire is wide\.$/, function (m) { return '[' + m[1] + '] significa que el costado mide el ' + m[2] + '% del ancho de la llanta.'; }],
     [/^\[R(\d+)\] means it fits a (\d+)-inch wheel\.$/, function (m) { return '[R' + m[1] + '] significa que es para un rin de ' + m[2] + ' pulgadas.'; }],
