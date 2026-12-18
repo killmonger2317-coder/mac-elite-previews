@@ -2012,5 +2012,6 @@ window.MAC_ES_DICT = {
   "Told me exactly what was wrong and what it would cost before touching the car. Done the same day.": "Me dijeron exactamente qué estaba mal y cuánto costaría antes de tocar el carro. Listo el mismo día.",
   "Honest about what needed fixing now and what could wait. Fair price.": "Honestos sobre lo que había que arreglar ya y lo que podía esperar. Precio justo.",
   "Dropped it off in the morning and had it back by the afternoon. Bill matched the estimate.": "Lo dejé en la mañana y me lo regresaron en la tarde. La cuenta salió igual al presupuesto.",
-  "Add photos of the damage": "Agregar fotos del daño"
+  "Add photos of the damage": "Agregar fotos del daño",
+  "Carpets that look new again.": "Alfombras que se ven como nuevas."
 };
