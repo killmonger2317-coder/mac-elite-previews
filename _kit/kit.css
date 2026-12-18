@@ -48,3 +48,11 @@ html[data-look=classic] .demo{background:#111827;color:#fff}
 html[data-look=classic] .look-sw button[aria-pressed="true"]{background:#fff;color:#111827}
 @media (max-width:560px){.look-sw{display:flex;width:max-content;margin:6px auto 0}}
 
+/* Carpet price builder (2026-12-17) */
+.kit-step{display:inline-flex;align-items:center;gap:6px}
+.kit-step button{width:44px;height:44px;border-radius:50%;border:1.5px solid color-mix(in srgb,currentColor 25%,transparent);background:transparent;color:inherit;font:700 22px Inter,sans-serif;cursor:pointer}
+.kit-step input{width:72px;text-align:center;font:800 26px Inter,sans-serif}
+.kit-est{display:grid;gap:4px;padding:16px 18px;border-radius:16px;background:color-mix(in srgb,var(--kit-ac,#0891b2) 12%,transparent);border:1.5px solid color-mix(in srgb,var(--kit-ac,#0891b2) 40%,transparent)}
+.kit-est span{font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.kit-est strong{font:800 clamp(30px,5vw,40px) Inter,sans-serif}
+.kit-est small{opacity:.75;font-size:13px;line-height:1.45}

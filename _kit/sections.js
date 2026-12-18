@@ -22,7 +22,7 @@
           ['How do I pay?', 'You pay when the job is done and you are happy with it. Ask about the payment options we take.'],
           ['What about bad weather?', 'If the weather turns, we will reach out to move your appointment to the next good day.']] },
     mechanic: { noun: 'repair', type: 'mechanic',
-      g: [['mech-g1', 'Diagnostics'], ['mech-g2', 'Engine work'], ['mech-g3', 'Tires and brakes'], ['mech-g4', 'Repairs done right']],
+      g: [['mobile-g1', 'We come to you'], ['mech-g1', 'Diagnostics'], ['mech-g2', 'Engine work'], ['mech-g4', 'Repairs done right']],
       r: [['Car would not start in my driveway. They came out the same day, found the problem fast and explained everything.', 'Angela M.', 'No-start diagnosis'],
           ['Honest about what needed fixing now and what could wait. Saved me a tow and a shop bill.', 'Robert J.', 'Brakes'],
           ['Texted a description of the noise, got a clear quote back, and they fixed it at my job.', 'Keisha L.', 'Battery and starter']],
@@ -31,7 +31,7 @@
           ['Is there a trip or diagnostic fee?', 'Ask when you call. We tell you any fee before we come out.'],
           ['What can you not fix on site?', 'Some big jobs need a lift or a shop. If that is the case we will tell you up front.']] },
     tire: { noun: 'service', type: 'mechanic',
-      g: [['mech-g3', 'Tires and wheels'], ['mech-g2', 'Mount and balance'], ['mech-g1', 'Flat repair'], ['mech-g4', 'Back on the road']],
+      g: [['tire-g1', 'Mount and balance'], ['tire-g2', 'New and used in stock'], ['tire-g3', 'Done while you wait']],
       r: [['Called with my tire size and they had a set ready when I got there. In and out fast.', 'Darnell T.', 'New tires'],
           ['Fair price on good used tires. They showed me the tread before mounting them.', 'Maria G.', 'Used tires'],
           ['Picked up a nail on the way to work. Patched in fifteen minutes.', 'Steve R.', 'Flat repair']],
@@ -40,7 +40,7 @@
           ['Do you sell used tires?', 'Yes. Used tires are checked for tread and damage before we mount them.'],
           ['How long does it take?', 'Most tire jobs take 30 to 60 minutes.']] },
     body: { noun: 'estimate', type: 'mechanic',
-      g: [['mech-g2', 'Collision repair'], ['mech-g4', 'Paint and refinish'], ['mech-g1', 'Dents and bumpers'], ['mech-g3', 'Wheels and frame']],
+      g: [['body-g1', 'Paint and refinish'], ['body-g2', 'Dent and panel repair'], ['body-g3', 'Factory-match finish']],
       r: [['They handled everything with my insurance and the car looks like it never got hit.', 'Tasha B.', 'Collision repair'],
           ['My bumper was cracked and scuffed. The paint match is perfect.', 'Luis M.', 'Bumper repair'],
           ['Got a written estimate the same day and the final bill matched it.', 'Kevin D.', 'Dent repair']],
@@ -49,7 +49,7 @@
           ['Do I have to use the shop my insurer picks?', 'Ask your insurer. Many policies let you choose your own shop, and we can help with the call.'],
           ['How long will it take?', 'It depends on the damage and the parts. You get a time estimate with your written estimate.']] },
     coatings: { noun: 'estimate', type: 'home',
-      g: [['concrete-g1', 'Garage floors'], ['handy-g1', 'Prep and repair']],
+      g: [['coat-g1', 'Flake garage floors'], ['coat-g2', 'Metallic finishes'], ['concrete-g1', 'Prep and repair']],
       r: [['Our garage floor looks like a showroom now. Oil wipes right off.', 'Brian H.', 'Garage floor'],
           ['They fixed the cracks first, then coated. Clean work and on time.', 'Amy S.', 'Basement floor'],
           ['Our shop floor finally holds up to the forklift.', 'Tony V.', 'Commercial floor']],
@@ -57,6 +57,51 @@
           ['Will it hide cracks?', 'We repair cracks and grind the surface before coating, so it bonds well and looks smooth.'],
           ['Is it slippery?', 'We can add grip to the top coat. Ask about it at your estimate.'],
           ['How long does it last?', 'A well-prepped coating lasts for years. We explain the options at your estimate.']] },
+    shop: { noun: 'repair', type: 'mechanic',
+      g: [['mech-g2', 'Engine work'], ['mech-g1', 'Diagnostics'], ['tire-g3', 'Tires and brakes'], ['mech-g4', 'Repairs done right']],
+      r: [['Told me exactly what was wrong and what it would cost before touching the car. Done the same day.', 'Angela M.', 'Check engine light'],
+          ['Honest about what needed fixing now and what could wait. Fair price.', 'Robert J.', 'Brakes'],
+          ['Dropped it off in the morning and had it back by the afternoon. Bill matched the estimate.', 'Keisha L.', 'Tune-up']],
+      f: [['Do I need an appointment?', 'Booking online gets you a set time. Call ahead if you want to wait while we work.'],
+          ['Do you charge to diagnose?', 'Ask when you book. We tell you any fee before we start, and you approve repairs first.'],
+          ['Can I bring my own parts?', 'Ask us first. We will tell you if we can install them.'],
+          ['How long will my car be here?', 'Most repairs are done the same or next day. We call you with a time once we know the problem.']] },
+    heavy: { noun: 'repair', type: 'mechanic',
+      g: [['heavy-g1', 'Truck repair'], ['heavy-g2', 'Trailer and axle work'], ['mech-g2', 'Engine and diagnostics']],
+      r: [['Air leak on my trailer before a load. They found it fast and had me back on the road the same day.', 'Ray D.', 'Air brakes'],
+          ['Came out to the yard for a no-start. Fair price and they explained everything.', 'Mike S.', 'Roadside'],
+          ['Straight answers and they keep my two trucks running. Easy to reach.', 'Carla P.', 'Fleet service']],
+      f: [['Do you do roadside calls?', 'Ask when you call. Tell us where the truck is and what it is doing.'],
+          ['What do you work on?', 'Semi trucks, box trucks and trailers: brakes, air systems, electrical, lights and more.'],
+          ['Do you do DOT inspections?', 'Ask us about inspections when you call.'],
+          ['How fast can you get me back on the road?', 'We tell you a time once we see the problem. Down trucks come first.']] },
+    concrete: { noun: 'estimate', type: 'home',
+      g: [['concrete-g2', 'Driveways'], ['concrete-g1', 'Patios and walks'], ['coat-g1', 'Garage floors']],
+      r: [['New driveway looks great and they cleaned up every bit of mess.', 'Doug R.', 'Driveway'],
+          ['Fair estimate, showed up when they said, and the patio came out level and smooth.', 'Nina P.', 'Patio'],
+          ['Replaced our cracked sidewalk in a day. Good communication the whole way.', 'Sam K.', 'Sidewalk']],
+      f: [['Do you give free estimates?', 'Yes. Tell us the project and size and we set up a time to measure.'],
+          ['How soon can I drive on new concrete?', 'Usually about a week. We tell you the exact time for your pour.'],
+          ['Can you fix cracked concrete instead of replacing it?', 'Sometimes. We tell you honestly whether repair or replacement makes sense.'],
+          ['Do you pull permits?', 'Ask us. We tell you what your project needs.']] },
+    junk: { noun: 'pickup', type: 'home',
+      g: [['junk-g2', 'Furniture and mattresses'], ['junk-g1', 'Cleanouts']],
+      r: [['Cleared out a whole garage in an hour. Fair price and they swept up after.', 'Tasha W.', 'Garage cleanout'],
+          ['Took an old couch and a fridge the same day I called.', 'Brian M.', 'Furniture + appliance'],
+          ['Gave me the price on site before loading. No surprises.', 'Linda S.', 'Basement cleanout']],
+      f: [['How is the price set?', 'By how much of the truck your stuff fills. You get the price before we load anything.'],
+          ['What do you not take?', 'Some items like paint and chemicals need special handling. Ask us when you book.'],
+          ['Do I need to carry things out?', 'No. We do the lifting from wherever it is.'],
+          ['Can you come today?', 'Often, yes. Call or book and we will give you the first open time.']] },
+    carpet: { noun: 'cleaning', type: 'cleaning',
+      g: [['carpet-g1', 'Deep carpet cleaning'], ['carpet-g2', 'Upholstery'], ['carpet-g3', 'Truck-mounted power']],
+      r: [['Pet stains I thought were permanent are gone. The carpet looks years younger.', 'Megan T.', 'Pet stain + odor'],
+          ['Priced by the room, no upsell at the door. Dry by dinner.', 'James R.', '4 rooms + hall'],
+          ['Cleaned our sectional and two rugs. Smells fresh and looks great.', 'Patrice L.', 'Upholstery']],
+      f: [['How long does carpet take to dry?', 'Most carpets dry in a few hours. Opening windows or running the AC speeds it up.'],
+          ['How is the price set?', 'By the room, plus any stairs or add-ons. Use the price builder for a sample estimate.'],
+          ['Can you get pet urine out?', 'We treat the stain and the odor at the source. Old stains may lighten rather than vanish, and we tell you up front.'],
+          ['Do I need to move furniture?', 'Move small items and anything fragile. We work around large furniture or move it for you.']] },
     lawn: { noun: 'quote', type: 'lawn',
       ba: [I + 'lawn-before.webp', I + 'lawn-after.webp', 'Overgrown yard before', 'After cleanup and mowing'],
       g: [['lawn-g1', 'Weekly mowing'], ['lawn-g2', 'Trimming and edging'], ['lawn-g3', 'Clean, even cuts']],
@@ -116,7 +161,7 @@
           ['Is there a warranty?', 'Ask about the warranty on the film and the install when you get your quote.'],
           ['Can you install parts I bought online?', 'Usually, yes. Tell us what you have when you ask for a quote.']] },
     handyman: { noun: 'job', type: 'home',
-      g: [['app-g3', 'Kitchen updates'], ['home-g1', 'Exterior and trim'], ['app-g1', 'Fixture and appliance installs']],
+      g: [['handy-g2', 'Drywall and paint'], ['handy-g3', 'Doors and trim'], ['handy-g1', 'Repairs around the house']],
       r: [['Fixed three things on my list in one visit and cleaned up after. Easy to schedule too.', 'Pam R.', 'Repairs'],
           ['Hung shelves, patched drywall and replaced a door. Fair price and showed up on time.', 'Tony G.', 'Drywall and doors'],
           ['Got a clear quote from a text. No surprises when the job was done.', 'Alicia M.', 'Home repairs']],
@@ -125,7 +170,7 @@
           ['Are you insured?', 'Ask us for proof of insurance. We can send it before the visit.'],
           ['Can you bring materials?', 'Yes, or you can supply your own. We will tell you which is cheaper.']] },
     tree: { noun: 'estimate', type: 'lawn',
-      g: [['lawn-g2', 'Trimming and brush'], ['lawn-g1', 'Property care'], ['home-g2', 'Shrubs and landscaping']],
+      g: [['tree-g1', 'Climbing and trimming'], ['tree-g3', 'Bucket truck work'], ['tree-g2', 'Stump grinding']],
       r: [['A big limb came down in a storm and they were out the same day. Cleaned up everything.', 'Walt D.', 'Storm cleanup'],
           ['Fair estimate, and they took down two trees close to the house without a scratch.', 'Renee S.', 'Tree removal'],
           ['Trimmed everything back and hauled it all away. Yard looks great.', 'Carl B.', 'Trimming']],
@@ -134,7 +179,7 @@
           ['Do you haul away the debris?', 'Ask when you book. We tell you up front whether cleanup is included.'],
           ['Are you insured?', 'Ask us for proof of insurance before any work starts.']] },
     roofing: { noun: 'inspection', type: 'home',
-      g: [['home-g1', 'Roofs and exteriors'], ['home-g2', 'Gutters and curb appeal']],
+      g: [['roof-g2', 'New roofs'], ['roof-g3', 'Inspections and repairs'], ['roof-g1', 'Shingle work']],
       r: [['Found the leak fast and fixed it the same week. Explained what it needed and what it did not.', 'Dale H.', 'Leak repair'],
           ['Gave me an honest answer on repair versus replace and helped with the insurance paperwork.', 'Marsha T.', 'Storm damage'],
           ['Clean crew, fair price, and the roof looks great.', 'Eric L.', 'Roof replacement']],
@@ -143,7 +188,7 @@
           ['How long does a replacement take?', 'Most homes take one to three days, weather permitting.'],
           ['Is there a warranty?', 'Ask about workmanship and manufacturer warranties on your quote.']] },
     cleaning: { noun: 'cleaning', type: 'cleaning',
-      g: [['app-g3', 'Kitchens'], ['app-g2', 'Appliances and counters'], ['app-g1', 'Laundry rooms']],
+      g: [['clean-g1', 'Kitchens'], ['clean-g2', 'Living spaces'], ['clean-g3', 'Bathrooms']],
       r: [['They were thorough and careful with my things. The house smelled amazing.', 'Jenna K.', 'Deep clean'],
           ['Move-out clean got my full deposit back. Booked in two minutes.', 'Marcus P.', 'Move-out clean'],
           ['Same crew every other week, always on time. Worth every penny.', 'Dina W.', 'Recurring clean']],
@@ -186,7 +231,8 @@
   };
   if (ind === 'food') C.food = FOOD[sub] || FOOD.taqueria;
   var food = ind === 'food';
-  var c = C[ind]; if (!c) return;
+  var kind = kit ? (kit.dataset.kind || ind) : ind, fam = (d.body && d.body.className.match(/fam-(\w+)/) || [])[1] || '';
+  var c = C[kind] || C[ind]; if (!c) return;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }); }
   var css = d.createElement('style');
   css.textContent =
@@ -268,6 +314,16 @@
       list: [['Estimate', 'Written, with photos of the damage', 'free'], ['Paintless dent repair', 'Small dents and dings', 'from $125'], ['Bumper repair & refinish', 'Cracks, scuffs, paint match', 'from $350'], ['Scratch & paint repair', 'Per panel', 'from $250'], ['Collision repair', 'Insurance claims welcome', 'quoted']] },
     coatings: { h: 'Floors & prices', note: 'Prices depend on size and the condition of the concrete. You get a written estimate after we measure.',
       list: [['Estimate', 'Measured on site', 'free'], ['1-car garage', 'Flake epoxy system', 'from $1,200'], ['2-car garage', 'Flake epoxy system', 'from $2,000'], ['Basement or patio', 'Priced by square foot', 'quoted'], ['Crack repair', 'Filled before coating', 'included']] },
+    shop: { h: 'Common jobs & prices', note: 'Parts vary by vehicle. You approve the price before any work starts.',
+      list: [['Diagnostic', 'Find the problem, explain it plainly', 'from $89'], ['Oil change', 'Conventional or synthetic', '$45 – $95'], ['Brake pads', 'Per axle, parts included', 'from $180'], ['Check engine light', 'Scan and diagnosis', 'from $89'], ['Tune-up', 'Plugs, filters, inspection', 'from $150']] },
+    heavy: { h: 'Common jobs & prices', note: 'Every truck is different. You approve the price before any work starts.',
+      list: [['Diagnostic', 'Shop or roadside', 'from $150'], ['Air brake repair', 'Leaks, chambers, valves', 'quoted'], ['Trailer lights & wiring', 'Find and fix shorts', 'from $125 / hr'], ['Roadside service call', 'Plus labor and parts', 'from $175'], ['PM service', 'Oil, filters, grease, inspection', 'quoted']] },
+    concrete: { h: 'Common projects & prices', note: 'Prices depend on size, access and finish. You get a written estimate after we measure.',
+      list: [['Estimate', 'Measured on site', 'free'], ['Driveway', 'Tear-out and new pour', 'from $8 / sq ft'], ['Patio', 'Broom or stamped finish', 'from $9 / sq ft'], ['Sidewalk', 'Replace cracked sections', 'quoted'], ['Crack repair & sealing', 'Extend the life of your slab', 'from $250']] },
+    junk: { h: 'Priced by the load', note: 'You pay for the space your stuff takes in the truck. You get the price before we load.',
+      list: [['Single item', 'Couch, mattress or appliance', 'from $79'], ['1/4 truck', 'A few big items', 'from $150'], ['1/2 truck', 'Small room cleanout', 'from $275'], ['3/4 truck', 'Garage or basement', 'from $400'], ['Full truck', 'Whole-home cleanout', 'from $525']] },
+    carpet: { h: 'Priced by the room', note: 'A room is up to about 250 sq ft. Bigger rooms count as two. You approve the price before we start.',
+      list: [['Carpet cleaning', 'Per room, hot water extraction', 'from $45 / room'], ['Stairs', 'Per flight', 'from $40'], ['Pet stain & odor', 'Per room, treated at the source', 'add $20'], ['Carpet protector', 'Per room', 'add $15'], ['Sofa or sectional', 'Upholstery cleaning', 'from $99']] },
     lawn: { h: 'Plans & prices', note: 'Starting prices for a typical city lot. Bigger yards are quoted from photos.',
       list: [['Weekly mowing', 'Mow, trim, edge and blow', 'from $40 / visit'], ['Every-other-week mowing', 'Same service, every two weeks', 'from $50 / visit'], ['Spring or fall cleanup', 'Leaves, beds, branches, haul-away', 'from $150'], ['Mulch install', 'Delivered and spread', 'from $75 / yard'], ['Hedge trimming', 'Shaped and cleaned up', 'from $60']] },
     appliance: { h: 'Service call & common repairs', note: 'The service call fee is waived when you go ahead with the repair. Parts extra.',
@@ -289,7 +345,7 @@
     cleaning: { h: 'Plans & prices', note: 'Prices depend on size and condition. You approve the price before the first clean.',
       list: [['Standard clean', 'Kitchens, baths, floors, dusting', 'from $120'], ['Deep clean', 'Top to bottom, inside appliances', 'from $220'], ['Move-in / move-out', 'Empty home, deposit-ready', 'from $260'], ['Recurring service', 'Weekly or every other week', 'from $100 / visit'], ['Airbnb turnover', 'Quick reset between guests', 'from $90']] }
   };
-  var pr = PR[ind], prEl = null;
+  var pr = PR[kind] || PR[ind], prEl = null;
   if (pr) {
     var ph = '<h2 class="rv">' + esc(pr.h) + '</h2><span class="sx-tag">Sample prices · you set yours at the consultation</span>';
     if (pr.grid) {
@@ -318,19 +374,24 @@
     tire: [['Upfront prices', 'Your price before we start'], ['New and used', 'Options for every budget'], ['Quick service', 'Most jobs done while you wait'], ['Easy payment', 'Card or cash']],
     body: [['Free estimates', 'Written, before any work'], ['Insurance help', 'We work with your adjuster'], ['Paint matched', 'Blends with your factory color'], ['Repair warranty', 'Our work is backed']],
     coatings: [['Free estimates', 'Written price before any work'], ['Surface prep', 'Ground and repaired first'], ['Fully insured', 'Covered on your property'], ['Easy payment', 'Card, cash or Zelle']],
+    shop: [['Free estimates', 'Before any work starts'], ['No work without your OK', 'You approve every repair'], ['Repair warranty', 'Parts and labor backed'], ['Easy payment', 'Card or cash']],
+    heavy: [['Shop or roadside', 'We come to the truck'], ['Upfront pricing', 'You approve before work'], ['Fleet friendly', 'Keep your trucks moving'], ['Easy payment', 'Card, cash or account']],
+    concrete: [['Free estimates', 'Measured, written price'], ['Fully insured', 'Covered on your property'], ['Clean job site', 'We haul it all away'], ['Built to last', 'Proper base and reinforcement']],
+    junk: [['Price before we load', 'No surprises'], ['We do the lifting', 'From anywhere on the property'], ['Same-day pickup', 'When we have openings'], ['Donate and recycle', 'Less goes to the landfill']],
+    carpet: [['Priced by the room', 'Know the cost up front'], ['Dry in hours', 'Not days'], ['Pet-safe products', 'Kids and pets welcome back'], ['Easy payment', 'Card, cash or Zelle']],
     lawn: [['Free quotes', 'From a few photos'], ['Same day every week', 'You always know when'], ['Fully insured', 'Covered on your property'], ['Easy payment', 'Card, cash or Zelle']]
   };
   TR.food = [['Order ahead', 'Ready when you walk in'], ['Made fresh', 'Every day'], ['Party orders', 'Call a day ahead'], ['Easy payment', 'Card or cash at pickup']];
-  var tr = TR[ind], trEl = null;
+  var tr = TR[kind] || TR[ind], trEl = null;
   if (tr) trEl = sec('trust', 'sx-trust', '<h2 class="rv">Why ' + esc(name) + '</h2><span class="sx-tag">Sample promises · we confirm yours at the consultation</span><div class="sx-tr">' +
     tr.map(function (t, i) { return '<div class="sx-ti rv" style="transition-delay:' + i * 70 + 'ms"><span class="sx-ck" aria-hidden="true">&#10003;</span><b>' + esc(t[0]) + '</b><small>' + esc(t[1]) + '</small></div>'; }).join('') + '</div>');
 
   // Seasonal offer ribbon under the header (competitors run holiday gift cards, tax-season pushes, storm offers)
   var mo = new Date().getMonth() + 1, OF = null;
   if (ind === 'tax' && (mo >= 11 || mo <= 4)) OF = mo >= 11 ? 'Tax season opens soon. Book early and get the time you want.' : 'Tax season is here. Book your appointment before the rush.';
-  else if ((mo === 11 || mo === 12) && /detailing|cleaning|handyman|lawn/.test(ind)) OF = 'Holiday gift cards available. The easiest gift on the list.';
+  else if ((mo === 11 || mo === 12) && /detailing|cleaning|carpet|handyman|lawn/.test(ind)) OF = 'Holiday gift cards available. The easiest gift on the list.';
   else if ((mo >= 11 || mo <= 2) && ind === 'tire') OF = 'Winter ready: tire checks and swaps, most done while you wait.';
-  else if ((mo >= 11 || mo <= 2) && ind === 'mechanic') OF = 'Winter ready: battery, brake and tire checks at your door.';
+  else if ((mo >= 11 || mo <= 2) && ind === 'mechanic') OF = kind === 'mobile' ? 'Winter ready: battery, brake and tire checks at your door.' : 'Winter ready: battery, brake and tire checks while you wait.';
   else if ((mo === 11 || mo === 12) && ind === 'appliance') OF = 'Hosting for the holidays? Oven and fridge repairs, fast.';
   else if (ind === 'roofing' || ind === 'tree') OF = 'Storm damage? Ask about a free inspection.';
   else if (food) OF = { taqueria: 'Feeding a crowd? Taco trays for parties, order a day ahead.', bakery: 'Holiday orders: whole cakes and pan dulce trays, order a day ahead.', icecream: 'Party coming up? Paletas by the dozen, order a day ahead.' }[sub] || null;
@@ -343,19 +404,58 @@
     if (ab) { var ad = d.createElement('div'); ad.className = 'sx-areas'; ad.innerHTML = '<h3>Areas we serve</h3><div>' + AR.map(function (a) { return '<span>' + a + '</span>'; }).join('') + '</div><small>Sample list · we set your real service area together</small>'; ab.appendChild(ad); }
   }
 
-  // Order: services > tool > book > trust > pricing > work > reviews > how > faq > visit > cta
+
+  // Signature tools per trade (overhaul 2026-12-17): the one interactive piece the best sites in each trade offer.
+  var sigEl = null;
+  if (kind === 'tire') {
+    var opt = function (a, sel) { return a.map(function (v) { return '<option' + (v == sel ? ' selected' : '') + '>' + v + '</option>'; }).join(''); };
+    var W = [], A = [], R = []; for (var w = 175; w <= 315; w += 10) W.push(w); for (var a = 35; a <= 80; a += 5) A.push(a); for (var r = 14; r <= 22; r++) R.push(r);
+    sigEl = sec('size', 'sx-sig', '<h2 class="rv">Read your tire size</h2><p class="sx-pn rv" style="margin-top:-18px">It is printed on the side of your tire. Pick the three numbers and send them to us.</p>' +
+      '<div class="sx-size rv"><div class="sx-sz-row"><label><span>Width</span><select data-w>' + opt(W, 225) + '</select></label><b>/</b><label><span>Ratio</span><select data-a>' + opt(A, 65) + '</select></label><b>R</b><label><span>Rim</span><select data-r>' + opt(R, 17) + '</select></label></div>' +
+      '<div class="sx-sz-out"><div class="sx-sz-code" data-code>225/65R17</div><ul data-ex></ul><a class="btn" data-sms href="#">Text this size to ' + esc(name) + '</a></div></div>');
+    var szUpd = function () { var w = sigEl.querySelector('[data-w]').value, a = sigEl.querySelector('[data-a]').value, r = sigEl.querySelector('[data-r]').value, code = w + '/' + a + 'R' + r;
+      sigEl.querySelector('[data-code]').textContent = code;
+      sigEl.querySelector('[data-ex]').innerHTML = '<li><b>' + w + '</b> is the tire width in millimeters.</li><li><b>' + a + '</b> means the sidewall is ' + a + '% as tall as the tire is wide.</li><li><b>R' + r + '</b> means it fits a ' + r + '-inch wheel.</li>';
+      var sm = sigEl.querySelector('[data-sms]'); if (telHref) sm.href = 'sms:' + telHref.replace('tel:', '') + '?&body=' + encodeURIComponent('Hi ' + name + ', do you have ' + code + ' tires? I need them for my car.'); };
+    sigEl.addEventListener('change', szUpd); szUpd();
+  } else if (kind === 'body') {
+    sigEl = sec('claim', 'sx-sig', '<h2 class="rv">Insurance claim? We make it simple.</h2><span class="sx-tag">Sample process · we set yours at the consultation</span>' +
+      '<ol class="sx-steps4">' + [['Send photos', 'Snap the damage from a few angles and send them to us.'], ['Get your estimate', 'A written estimate you can give your insurer.'], ['We talk to your adjuster', 'We handle the back and forth on the repair.'], ['Drive away fixed', 'Paint matched and checked before you pick it up.']].map(function (x, i) { return '<li class="rv"><i>' + (i + 1) + '</i><b>' + esc(x[0]) + '</b><small>' + esc(x[1]) + '</small></li>'; }).join('') + '</ol>' +
+      '<div class="sx-up rv"><label class="btn"><span>Add photos of the damage</span><input type="file" accept="image/*" multiple data-up></label><p data-upm>Preview only: photos stay on your phone. On the live site they go straight to the shop with your estimate request.</p></div>');
+    sigEl.querySelector('[data-up]').addEventListener('change', function () { var n = this.files.length; if (n) sigEl.querySelector('[data-upm]').textContent = 'Preview only: ' + n + (n === 1 ? ' photo was' : ' photos were') + ' picked and nothing was sent. On the live site they go straight to the shop.'; });
+  } else if (kind === 'tint' || kind === 'wtint') {
+    sigEl = sec('shade', 'sx-sig', '<h2 class="rv">See the shade before you pick</h2><p class="sx-pn rv" style="margin-top:-18px">Tap a shade. The lower the number, the darker the tint.</p>' +
+      '<div class="sx-tint rv"><div class="sx-tw" data-tw><div class="sx-tw-glass" data-glass></div><span class="sx-tw-lbl" data-lbl>35%</span></div><div class="sx-tbtn">' +
+      [70, 50, 35, 20, 5].map(function (v) { return '<button type="button" data-v="' + v + '"' + (v === 35 ? ' aria-pressed="true"' : ' aria-pressed="false"') + '>' + v + '%</button>'; }).join('') + '</div>' +
+      '<p class="sx-tnote" data-tnote></p></div>');
+    var NOTE = { 70: 'Light. Cuts heat and glare and barely changes the look.', 50: 'Medium-light. A clean factory look.', 35: 'Medium. The most popular choice.', 20: 'Dark. More privacy. Check Indiana limits for front windows.', 5: 'Limo. Very dark. Usually only allowed on some rear windows.' };
+    var tset = function (v) { sigEl.querySelector('[data-glass]').style.opacity = ((100 - v) / 100 * 0.92).toFixed(2); sigEl.querySelector('[data-lbl]').textContent = v + '%'; sigEl.querySelector('[data-tnote]').textContent = NOTE[v] + ' We show you the legal shades for your vehicle before we start.'; [].forEach.call(sigEl.querySelectorAll('[data-v]'), function (b) { b.setAttribute('aria-pressed', b.dataset.v == v); }); };
+    sigEl.querySelector('.sx-tbtn').addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (b) tset(+b.dataset.v); }); tset(35);
+  }
+  if (sigEl) {
+    var sc = d.createElement('style');
+    sc.textContent = '.sx-size{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;padding:24px;border-radius:20px;background:var(--surface);border:1px solid color-mix(in srgb,var(--text) 10%,transparent)}' +
+      '.sx-sz-row{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}.sx-sz-row label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}.sx-sz-row select{font:700 26px var(--display);padding:10px 12px;border-radius:12px;border:2px solid color-mix(in srgb,var(--text) 18%,transparent);background:var(--bg);color:var(--text)}.sx-sz-row b{font:700 26px var(--display);padding-bottom:12px}' +
+      '.sx-sz-code{font:800 clamp(34px,5vw,48px) var(--display);color:var(--accent)}.sx-sz-out ul{margin:10px 0 18px;padding-left:18px;color:var(--muted)}.sx-sz-out li{margin:4px 0}' +
+      '.sx-steps4{list-style:none;padding:0;margin:0 0 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.sx-steps4 li{padding:20px;border-radius:18px;background:var(--surface);border:1px solid color-mix(in srgb,var(--text) 10%,transparent);display:grid;gap:6px}.alt .sx-steps4 li{background:var(--bg)}' +
+      '.sx-steps4 i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:800}.sx-steps4 small{color:var(--muted);font-size:14px}' +
+      '.sx-up{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:18px;border-radius:18px;border:1.5px dashed color-mix(in srgb,var(--text) 30%,transparent)}.sx-up input{position:absolute;opacity:0;width:1px;height:1px}.sx-up p{margin:0;flex:1;min-width:220px;color:var(--muted);font-size:14px}' +
+      '.sx-tint{display:grid;gap:16px;max-width:760px}.sx-tw{position:relative;aspect-ratio:16/7;border-radius:40px 120px 18px 18px;overflow:hidden;background:url(' + I + 'tint-g1.webp) center/cover;border:6px solid #111;box-shadow:0 20px 50px rgba(0,0,0,.35)}' +
+      '.sx-tw-glass{position:absolute;inset:0;background:#05070a;transition:opacity .35s}.sx-tw-lbl{position:absolute;right:16px;bottom:12px;font:800 28px var(--display);color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}' +
+      '.sx-tbtn{display:flex;flex-wrap:wrap;gap:8px}.sx-tbtn button{font:700 16px var(--body);padding:10px 18px;border-radius:999px;border:2px solid color-mix(in srgb,var(--text) 20%,transparent);background:transparent;color:var(--text);cursor:pointer}.sx-tbtn button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.sx-tnote{margin:0;color:var(--muted)}' +
+      '.sx-size>*{min-width:0}.sx-sz-out .btn{white-space:normal;text-align:center}@media (max-width:760px){.sx-size{grid-template-columns:1fr;padding:18px}.sx-steps4{grid-template-columns:1fr 1fr}}@media (max-width:460px){.sx-steps4{grid-template-columns:1fr}.sx-sz-row{gap:6px}.sx-sz-row select{font-size:19px;padding:8px 6px}.sx-sz-row b{font-size:20px;padding-bottom:10px}}';
+    d.head.appendChild(sc);
+  }
+  // Order depends on the layout family; default: services > tool > book > trust > pricing > work > reviews > how > faq > visit > cta
   function after(ref, el) { if (ref && ref.parentNode) ref.parentNode.insertBefore(el, ref.nextSibling); else main.appendChild(el); return el; }
-  var last = services;
-  if (tool) last = after(last, tool);
-  if (book) last = after(last, book);
-  if (trEl) last = after(last, trEl);
-  if (prEl) last = after(last, prEl);
-  last = after(last, workEl);
-  last = after(last, revEl);
-  if (how) last = after(last, how);
-  last = after(last, faqEl);
-  if (visit) last = after(last, visit);
-  after(last, ctaEl);
+  var ORDER = {
+    garage: [services, tool, sigEl, prEl, trEl, book, workEl, revEl, how, faqEl, visit, ctaEl],
+    studio: [services, sigEl, workEl, prEl, tool, book, revEl, trEl, how, faqEl, visit, ctaEl],
+    home: [tool, book, services, trEl, workEl, prEl, revEl, how, faqEl, visit, ctaEl],
+    office: [services, prEl, tool, book, trEl, revEl, how, workEl, faqEl, visit, ctaEl]
+  }[fam] || [services, tool, book, trEl, prEl, workEl, revEl, how, faqEl, visit, ctaEl];
+  var anchor = services && services.previousElementSibling;
+  ORDER.filter(Boolean).forEach(function (el, i) { if (i === 0 && !anchor) { main.insertBefore(el, main.firstChild); anchor = el; } else anchor = after(anchor, el); });
   // Alternate backgrounds so neighbours never match
   [].forEach.call(main.querySelectorAll(':scope > section'), function (s, i) { s.classList.toggle('alt', i % 2 === 0); });
 
@@ -363,7 +463,7 @@
   // Owner note: every booking lands in the business's private back office
   if (book) { var own = d.createElement('p'); own.className = 'sx-own rv'; own.innerHTML = 'For the owner: every booking here lands in your private back office, where you confirm jobs, block days off and set your hours. <a href="/backoffice.html">See the back office &rarr;</a>'; book.appendChild(own); }
   // Section menu under the header
-  var links = [['services', food ? 'Menu' : 'Services'], ['pricing', 'Prices'], ['work', food ? 'Photos' : 'Our work'], ['reviews', 'Reviews'], ['faq', 'FAQ'], ['visit', 'Area & hours']].filter(function (l) { return d.getElementById(l[0]); });
+  var links = [['services', food ? 'Menu' : 'Services'], ['size', 'Tire size'], ['claim', 'Insurance'], ['shade', 'Tint shades'], ['pricing', 'Prices'], ['work', food ? 'Photos' : 'Our work'], ['reviews', 'Reviews'], ['faq', 'FAQ'], ['visit', 'Area & hours']].filter(function (l) { return d.getElementById(l[0]); });
   var menu = d.createElement('nav'); menu.className = 'sx-menu'; menu.setAttribute('aria-label', 'Sections');
   menu.innerHTML = '<div class="wrap">' + links.map(function (l) { return '<a href="#' + l[0] + '">' + l[1] + '</a>'; }).join('') + (book ? '<a class="sx-book" href="#book">Book now</a>' : food && tool ? '<a class="sx-book" href="#tool">Order ahead</a>' : '') + '</div>';
   var top = d.querySelector('header.top'); top = top ? top.closest('.wrap') || top : null;
@@ -383,7 +483,7 @@
   if (demo) { var a = d.createElement('a'); a.className = 'sx-c'; a.href = 'https://maceliteconsulting.com/consult.html?type=' + c.type + '&business=' + encodeURIComponent(name); a.textContent = 'Start your free consultation →'; demo.appendChild(d.createTextNode(' ')); demo.appendChild(a); }
 
   // New sections join the page's reveal-on-scroll
-  var nr = [].slice.call(d.querySelectorAll('#trust .rv,#pricing .rv,#work .rv,#reviews .rv,#faq .rv,#cta .rv,.sx-own'));
+  var nr = [].slice.call(d.querySelectorAll('#trust .rv,#pricing .rv,#work .rv,#reviews .rv,#faq .rv,#cta .rv,.sx-sig .rv,.sx-own'));
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) nr.forEach(function (e) { e.classList.add('in'); });
   else { var ro = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }); }, { threshold: 0.12 }); nr.forEach(function (e) { ro.observe(e); }); }
 })();

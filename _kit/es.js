@@ -17,6 +17,10 @@
   var DAYL = { Monday: 'lunes', Tuesday: 'martes', Wednesday: 'miércoles', Thursday: 'jueves', Friday: 'viernes', Saturday: 'sábado', Sunday: 'domingo' };
   // Patterns for text that carries numbers, dates or prices. Each returns Spanish or null.
   var RULES = [
+    [/^\[(\d+)\] is the tire width in millimeters\.$/, function (m) { return '[' + m[1] + '] es el ancho de la llanta en milímetros.'; }],
+    [/^\[(\d+)\] means the sidewall is (\d+)% as tall as the tire is wide\.$/, function (m) { return '[' + m[1] + '] significa que el costado mide el ' + m[2] + '% del ancho de la llanta.'; }],
+    [/^\[R(\d+)\] means it fits a (\d+)-inch wheel\.$/, function (m) { return '[R' + m[1] + '] significa que es para un rin de ' + m[2] + ' pulgadas.'; }],
+    [/^Preview only: (\d+) (photo was|photos were) picked and nothing was sent\. On the live site they go straight to the shop\.$/, function (m) { return 'Solo vista previa: ' + m[1] + (m[1] === '1' ? ' foto elegida' : ' fotos elegidas') + ' y no se mandó nada. En el sitio real llegan directo al taller.'; }],
     [/^(\d+) open$/, function (m) { return m[1] + (m[1] === '1' ? ' libre' : ' libres'); }],
     [/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)$/, function (m) { return DAY[m[1]]; }],
     [/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d+)$/, function (m) { return m[2] + ' ' + MON[m[1]]; }],
@@ -207,7 +211,11 @@
     tire: function (v) { return 'Hola ' + N + ', necesito ' + lc(x(v.svc) || 'llantas') + '. ' + x(v.qty) + '.' + (v.size ? ' Medida / vehículo: ' + v.size : ''); },
     body: function (v) { return 'Hola ' + N + ', necesito un presupuesto para mi ' + (v.car || 'carro') + ': ' + lc(x(v.dmg) || 'daños de carrocería') + '. ' + x(v.ins) + '.'; },
     coatings: function (v) { return 'Hola ' + N + ', quisiera un precio para recubrir mi ' + lc(x(v.sp)) + '. Acabado: ' + lc(x(v.fin)) + '. Condición: ' + lc(x(v.cond)) + '.' + (v.where ? ' Código postal: ' + v.where : ''); },
-    cleaning: function (v) { return 'Hola ' + N + ', quisiera un precio para ' + lc(x(v.ty)) + ' de mi ' + lc(x(v.sp)) + ', ' + lc(x(v.fr)) + '.' + (v.where ? ' Código postal: ' + v.where : ''); }
+    cleaning: function (v) { return 'Hola ' + N + ', quisiera un precio para ' + lc(x(v.ty)) + ' de mi ' + lc(x(v.sp)) + ', ' + lc(x(v.fr)) + '.' + (v.where ? ' Código postal: ' + v.where : ''); },
+    carpet: function (v) { return 'Hola ' + N + ', quisiera limpieza de alfombras para ' + v.rooms + (v.rooms == 1 ? ' cuarto' : ' cuartos') + (v.st && v.st !== 'No stairs' ? ' + ' + lc(x(v.st)) + ' de escaleras' : '') + (v.ext ? ', más ' + lc(x(v.ext)) : '') + '.' + (v.where ? ' Código postal: ' + v.where : ''); },
+    junk: function (v) { return 'Hola ' + N + ', necesito que recojan cosas: ' + lc(x(v.ld)) + (v.it ? ' (' + lc(x(v.it)) + ')' : '') + '. Cuándo: ' + lc(x(v.wh)) + '.' + (v.where ? ' Ubicación: ' + v.where : ''); },
+    concrete: function (v) { return 'Hola ' + N + ', quisiera un presupuesto de concreto: ' + lc(x(v.pj)) + ', ' + lc(x(v.nw)) + ', ' + lc(x(v.sz)) + '.' + (v.where ? ' Ubicación: ' + v.where : ''); },
+    heavy: function (v) { return 'Hola ' + N + ', mi ' + lc(x(v.veh)) + ' tiene un problema: ' + lc(x(v.sym)) + '. Está: ' + lc(x(v.loc)) + '.' + (v.where ? ' Ubicación: ' + v.where : ''); }
   };
   window.MAC_ES = {
     get on() { return on; },

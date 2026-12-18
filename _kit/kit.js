@@ -1,6 +1,6 @@
 /* Industry toolkit for client previews. <script src="../_kit/kit.js" data-industry="detailing|mechanic|appliance|lawn|tax" data-accent="#hex" data-font="Google Font"> */
 (function () {
-  var me = document.currentScript, ind = me.dataset.industry, ac = me.dataset.accent || '#0891b2', font = me.dataset.font;
+  var me = document.currentScript, ind = me.dataset.industry, kind = me.dataset.kind || ind, ac = me.dataset.accent || '#0891b2', font = me.dataset.font;
   var d = document, root = d.documentElement;
   // Personal touches for one owner: colors, logo, tagline, prices and photos.
   // Source: a link ending in #p=<base64url JSON> made by the Call Desk "Personalize" panel (kept for this tab),
@@ -131,7 +131,7 @@
   if (ind === 'food') { var fs = d.createElement('script'); fs.src = '../_kit/food.js'; fs.async = false; d.head.appendChild(fs); return; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function chips(nm, arr, multi) { return '<div class="kit-chips">' + arr.map(function (a, i) { return '<label><input type="' + (multi ? 'checkbox' : 'radio') + '" name="' + nm + '" value="' + esc(a) + '"' + (!multi && i === 0 ? ' checked' : '') + '><span>' + esc(a) + '</span></label>'; }).join('') + '</div>'; }
-  var C = {
+  var CC = {
     detailing: { eyebrow: 'Build your detail', h: 'Pick your vehicle and package.', p: 'Choose what you need and send it straight to ' + name + '. You get a real quote back by text.',
       f: '<b>Vehicle</b>' + chips('veh', ['Car / sedan', 'Small SUV', 'Large SUV / minivan', 'Truck']) + '<b>Package</b>' + chips('pkg', ['Exterior wash & wax', 'Interior deep clean', 'Full detail (inside + out)', 'Paint correction / ceramic']) + '<b>Extras</b>' + chips('ext', ['Pet hair', 'Stain removal', 'Headlight restore', 'Engine bay'], 1) + '<b>Where should we come?</b><input name="where" placeholder="Neighborhood or ZIP">',
       msg: function (v) { return 'Hi ' + name + ', I\'d like a quote: ' + v.pkg + ' for my ' + v.veh.toLowerCase() + (v.ext ? ' + ' + v.ext : '') + (v.where ? '. Location: ' + v.where : '') + '.'; } },
@@ -176,8 +176,23 @@
       msg: function (v) { return 'Hi ' + name + ', I would like a price to coat my ' + v.sp.toLowerCase() + '. Finish: ' + v.fin + '. Condition: ' + v.cond.toLowerCase() + '.' + (v.where ? ' ZIP: ' + v.where : ''); } },
     cleaning: { eyebrow: 'Get a price', h: 'Tell us about your space.', p: 'Choose the space, the type of clean and how often. ' + name + ' will text back a price.',
       f: '<b>Space</b>' + chips('sp', ['House', 'Apartment', 'Move-out', 'Airbnb / rental', 'Office']) + '<b>Type of clean</b>' + chips('ty', ['Standard clean', 'Deep clean', 'Move-in / move-out']) + '<b>How often?</b>' + chips('fr', ['One time', 'Weekly', 'Every 2 weeks', 'Monthly']) + '<b>ZIP code</b><input name="where" placeholder="ZIP">',
-      msg: function (v) { return 'Hi ' + name + ', I would like a price for a ' + v.ty.toLowerCase() + ' of my ' + v.sp.toLowerCase() + ', ' + v.fr.toLowerCase() + '.' + (v.where ? ' ZIP: ' + v.where : ''); } }
-  }[ind];
+      msg: function (v) { return 'Hi ' + name + ', I would like a price for a ' + v.ty.toLowerCase() + ' of my ' + v.sp.toLowerCase() + ', ' + v.fr.toLowerCase() + '.' + (v.where ? ' ZIP: ' + v.where : ''); } },
+    carpet: { eyebrow: 'Price builder', h: 'Count your rooms. See a sample price.', p: 'Pick how many rooms and any extras. You see a sample estimate now, and ' + name + ' texts back your real price.',
+      f: '<b>How many rooms?</b><div class="kit-step"><button type="button" data-d="-1" aria-label="Fewer rooms">−</button><input name="rooms" type="number" min="1" max="12" value="3" inputmode="numeric" aria-label="Rooms"><button type="button" data-d="1" aria-label="More rooms">+</button></div>' +
+        '<b>Stairs</b>' + chips('st', ['No stairs', '1 flight', '2 flights']) + '<b>Extras</b>' + chips('ext', ['Pet stain & odor', 'Carpet protector', 'Sofa or sectional'], 1) + '<b>ZIP code</b><input name="where" placeholder="ZIP">' +
+        '<div class="kit-est"><span>Sample estimate</span><strong data-est>$135</strong><small>Sample prices: $45 a room, $129 minimum, stairs $40 a flight, pet treatment +$20 a room, protector +$15 a room, sofa $99. ' + name + ' sets the real prices.</small></div>',
+      msg: function (v) { return 'Hi ' + name + ', I would like carpet cleaning for ' + v.rooms + ' room' + (v.rooms == 1 ? '' : 's') + (v.st && v.st !== 'No stairs' ? ' + ' + v.st + ' of stairs' : '') + (v.ext ? ', plus ' + v.ext.toLowerCase() : '') + '.' + (v.where ? ' ZIP: ' + v.where : ''); } },
+    junk: { eyebrow: 'Price by the load', h: 'How much is going?', p: 'Pick about how much of the truck your stuff will fill. You get the price on site before we load.',
+      f: '<b>About how much?</b>' + chips('ld', ['Single item', '1/4 truck', '1/2 truck', '3/4 truck', 'Full truck']) + '<b>What is it?</b>' + chips('it', ['Furniture', 'Mattress', 'Appliances', 'Yard waste', 'Construction debris', 'Whole cleanout'], 1) + '<b>When?</b>' + chips('wh', ['Today', 'This week', 'Just pricing it out']) + '<b>Where?</b><input name="where" placeholder="Address or ZIP">',
+      msg: function (v) { return 'Hi ' + name + ', I need a junk pickup: about ' + v.ld.toLowerCase() + (v.it ? ' (' + v.it.toLowerCase() + ')' : '') + '. When: ' + v.wh.toLowerCase() + '.' + (v.where ? ' Location: ' + v.where : ''); } },
+    concrete: { eyebrow: 'Free estimate', h: 'Tell us about the project.', p: 'Pick the project and rough size and send it to ' + name + '. We set a time to measure and give you a written price.',
+      f: '<b>Project</b>' + chips('pj', ['Driveway', 'Patio', 'Sidewalk', 'Garage floor', 'Steps', 'Crack repair']) + '<b>New or replace?</b>' + chips('nw', ['New pour', 'Tear out and replace', 'Repair']) + '<b>Rough size</b>' + chips('sz', ['Small (under 200 sq ft)', 'Medium (200 to 600 sq ft)', 'Large (600+ sq ft)', 'Not sure']) + '<b>Where?</b><input name="where" placeholder="Address or ZIP">',
+      msg: function (v) { return 'Hi ' + name + ', I would like an estimate for a ' + v.pj.toLowerCase() + ': ' + v.nw.toLowerCase() + ', ' + v.sz.toLowerCase() + '.' + (v.where ? ' Location: ' + v.where : ''); } },
+    heavy: { eyebrow: 'Truck down?', h: 'Tell us what it is doing.', p: 'Pick the problem and where the truck is. ' + name + ' gets right back to you.',
+      f: '<b>Problem</b>' + chips('sym', ['Air brakes / air leak', 'Won\'t start', 'Lights or wiring', 'Engine warning', 'Tires', 'PM service', 'DOT inspection']) + '<b>Vehicle</b>' + chips('veh', ['Semi tractor', 'Trailer', 'Box truck', 'Other']) + '<b>Where is it?</b>' + chips('loc', ['At your shop', 'Roadside', 'At my yard']) + '<input name="where" placeholder="Address, mile marker or ZIP">',
+      msg: function (v) { return 'Hi ' + name + ', my ' + v.veh.toLowerCase() + ' has a problem: ' + v.sym.toLowerCase() + '. It is ' + v.loc.toLowerCase().replace('your shop', 'your shop (I can bring it)') + '.' + (v.where ? ' Location: ' + v.where : ''); } }
+  };
+  var C = CC[kind] || CC[ind];
   if (!C) return;
   host.innerHTML = '<div class="kit-wrap"><div class="kit-head"><span>' + C.eyebrow + '</span><h2>' + C.h + '</h2><p>' + esc(C.p) + '</p></div><form class="kit-form">' + C.f +
     '<div class="kit-out"><p class="kit-msg"></p><div class="kit-actions"><a class="kit-btn" data-sms>Text this to ' + esc(name) + '</a>' + (phone ? '<a class="kit-btn ghost" href="tel:' + phone + '">Or call</a>' : '') + '</div></div></form></div>';
@@ -192,9 +207,15 @@
     return v;
   }
   function upd() {
-    var v = read(), m = (window.MAC_ES && window.MAC_ES.on && window.MAC_ES.msg(ind, v)) || C.msg(v);
+    var v = read(), m = (window.MAC_ES && window.MAC_ES.on && (window.MAC_ES.msg(kind, v) || (CC[kind] ? null : window.MAC_ES.msg(ind, v)))) || C.msg(v);
     msgEl.textContent = '“' + m + '”';
     if (phone) sms.href = 'sms:' + phone + '?&body=' + encodeURIComponent(m);
+    if (kind === 'carpet') {
+      var r = Math.max(1, Math.min(12, parseInt(v.rooms, 10) || 1)), ex = v.ext || '', t = r * 45;
+      t += ({ '1 flight': 40, '2 flights': 80 })[v.st] || 0;
+      if (/Pet/.test(ex)) t += 20 * r; if (/protector/.test(ex)) t += 15 * r; if (/Sofa/.test(ex)) t += 99;
+      host.querySelector('[data-est]').textContent = '$' + Math.max(129, t);
+    }
     if (ind === 'tax') {
       var items = ['Photo ID for you (and spouse)', 'Social Security cards or numbers', 'Last year\'s tax return', 'Bank account and routing number for direct deposit'];
       (v.sit ? v.sit.split(', ') : []).forEach(function (k) { items = items.concat(DOCS[k] || []); });
@@ -203,6 +224,7 @@
       host.querySelector('.kit-count').innerHTML = '<strong>' + Math.ceil((new Date(y, 3, 15) - now) / 864e5) + '</strong> days until the April 15, ' + y + ' filing deadline. Book early and skip the rush.';
     }
   }
+  [].forEach.call(host.querySelectorAll('.kit-step button'), function (bt) { bt.addEventListener('click', function () { var i = host.querySelector('[name=rooms]'); i.value = Math.max(1, Math.min(12, (parseInt(i.value, 10) || 1) + +bt.dataset.d)); upd(); }); });
   form.addEventListener('input', upd); form.addEventListener('change', upd); form.addEventListener('submit', function (e) { e.preventDefault(); });
   upd();
 })();
