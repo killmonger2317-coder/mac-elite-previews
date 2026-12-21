@@ -37,6 +37,8 @@
     [/^(.+) has your request for (\w+), (\w+) (\d+) at (.+)\. You’ll get a call or text to confirm\.$/, function (m) { return m[1] + ' recibió su solicitud para el ' + DAYL[m[2]] + ' ' + m[4] + ' de ' + MONL[m[3]] + ' a las ' + m[5] + '. Le llamaremos o le enviaremos un texto para confirmar.'; }],
     [/^\[(\d+)\] days until the April 15, (\d+) filing deadline\. Book early and skip the rush\.$/, function (m) { return '[' + m[1] + '] días para la fecha límite del 15 de abril de ' + m[2] + '. Reserve temprano y evite las prisas.'; }],
     [/^[Ff]rom (\$[\d,.]+\+?(?: – \$[\d,.]+)?)(?: \/ (mo|hr|visit))?$/, function (m) { return 'Desde ' + m[1] + (m[2] ? ' / ' + { mo: 'mes', hr: 'hora', visit: 'visita' }[m[2]] : ''); }],
+    [/^Tomorrow, (.+)$/, function (m) { return 'Mañana, ' + m[1]; }],
+    [/^Pay (\$[\d,.]+)$/, function (m) { return 'Pagar ' + m[1]; }],
     [/^Call (\(\d{3}\) \d{3}-\d{4})$/, function (m) { return 'Llame al ' + m[1]; }],
     [/^Call \[(.+)\] · Text \[(.+)\]$/, function (m) { return 'Llame al [' + m[1] + '] · Texto al [' + m[2] + ']'; }],
     [/^Pick a time online or call (.+)\.$/, function (m) { return 'Elija una hora en línea o llame al ' + m[1] + '.'; }],

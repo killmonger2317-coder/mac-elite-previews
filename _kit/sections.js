@@ -208,7 +208,7 @@
           ['Ordered three dozen tacos for a birthday party. Ready on time and everyone loved them.', 'Carlos D.', 'Party order']],
       f: [['Can I order ahead?', 'Yes. Pick your food, choose a pickup time and it will be ready when you get here.'],
           ['Do you cater or do party trays?', 'Yes. Call a day ahead for big orders so we can have everything fresh.'],
-          ['How do I pay?', 'Pay when you pick up. Card or cash.'],
+          ['How do I pay?', 'Pay online when you order. We start on it once it is paid.'],
           ['Do you have vegetarian options?', 'Yes. Ask about bean, cheese and veggie tacos and burritos.']] },
     bakery: { noun: 'order', type: 'other',
       g: [['food-pan.svg', 'Pan dulce, fresh every morning'], ['food-cake.svg', 'Tres leches cakes'], ['food-aguas.svg', 'Café de olla and champurrado']],
@@ -218,7 +218,7 @@
       f: [['Can I order a cake ahead?', 'Yes. Whole cakes need one day. Order here or call us.'],
           ['When is the bread freshest?', 'Pan dulce comes out of the oven every morning.'],
           ['Do you take big orders for parties?', 'Yes. Trays of pan dulce and cakes for birthdays, quinceañeras and holidays.'],
-          ['How do I pay?', 'Pay when you pick up. Card or cash.']] },
+          ['How do I pay?', 'Pay online when you order. We start on it once it is paid.']] },
     icecream: { noun: 'order', type: 'other',
       g: [['food-paletas.svg', 'Paletas, fruit and cream'], ['food-icecream.svg', 'Ice cream by the scoop'], ['food-aguas.svg', 'Aguas frescas']],
       r: [['The mangonada is the best I have had. My kids ask to come here every weekend.', 'Daniela F.', 'Mangonada'],
@@ -227,7 +227,7 @@
       f: [['Can I order ahead?', 'Yes. Pick what you want, choose a pickup time and skip the line.'],
           ['Do you do party orders?', 'Yes. Paletas and ice cream for birthdays and events. Call a day ahead for big orders.'],
           ['Are the paletas made here?', 'Ask us about our flavors of the day.'],
-          ['How do I pay?', 'Pay when you pick up. Card or cash.']] }
+          ['How do I pay?', 'Pay online when you order. We start on it once it is paid.']] }
   };
   if (ind === 'food') C.food = FOOD[sub] || FOOD.taqueria;
   var food = ind === 'food';
@@ -381,7 +381,7 @@
     carpet: [['Priced by the room', 'Know the cost up front'], ['Dry in hours', 'Not days'], ['Pet-safe products', 'Kids and pets welcome back'], ['Easy payment', 'Card, cash or Zelle']],
     lawn: [['Free quotes', 'From a few photos'], ['Same day every week', 'You always know when'], ['Fully insured', 'Covered on your property'], ['Easy payment', 'Card, cash or Zelle']]
   };
-  TR.food = [['Order ahead', 'Ready when you walk in'], ['Made fresh', 'Every day'], ['Party orders', 'Call a day ahead'], ['Easy payment', 'Card or cash at pickup']];
+  TR.food = [['Order ahead', 'Ready when you walk in'], ['Made fresh', 'Every day'], ['Party orders', 'Call a day ahead'], ['Easy payment', 'Pay securely online']];
   var tr = TR[kind] || TR[ind], trEl = null;
   if (tr) trEl = sec('trust', 'sx-trust', '<h2 class="rv">Why ' + esc(name) + '</h2><span class="sx-tag">Sample promises · we confirm yours at the consultation</span><div class="sx-tr">' +
     tr.map(function (t, i) { return '<div class="sx-ti rv" style="transition-delay:' + i * 70 + 'ms"><span class="sx-ck" aria-hidden="true">&#10003;</span><b>' + esc(t[0]) + '</b><small>' + esc(t[1]) + '</small></div>'; }).join('') + '</div>');
