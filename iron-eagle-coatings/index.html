@@ -166,7 +166,7 @@ footer{padding:36px 0 96px;color:var(--mut);font-size:13px;border-top:1px solid 
 <script>
 (function(){
 var d=document,PH='+13175515187',NM='Iron Eagle Coatings',CH=[{"t": ["Garage floor coating", "Recubrimiento de cochera"], "w": ["Ground, repaired and coated with a flake finish that hides dirt and resists hot tires.", "Pulido, reparado y recubierto con acabado de hojuelas que esconde la suciedad y resiste llantas calientes."], "p": 1800, "x": [["Diamond-grind the concrete", "Pulido del concreto con diamante"], ["Repair cracks and pits", "Reparación de grietas y hoyos"], ["Base coat and flakes", "Capa base y hojuelas"], ["Clear topcoat", "Capa final transparente"]]}, {"t": ["Basement floor", "Piso de sótano"], "w": ["A clean, bright, easy-to-mop floor for your lower level.", "Un piso limpio, brillante y fácil de trapear para su nivel inferior."], "p": 1500, "x": [["Moisture check", "Revisión de humedad"], ["Grind and patch", "Pulido y parchado"], ["Epoxy coat", "Capa de epóxico"], ["Sealed finish", "Acabado sellado"]]}, {"t": ["Shop floor", "Piso de taller"], "w": ["Heavy-duty coatings for forklifts, tools and traffic.", "Recubrimientos de uso rudo para montacargas, herramientas y tráfico."], "p": 0, "x": [["Measure the space", "Medimos el espacio"], ["Heavy-duty prep", "Preparación para uso rudo"], ["Chemical-resistant coating", "Recubrimiento resistente a químicos"], ["Safety striping if you want it", "Líneas de seguridad si lo desea"]]}, {"t": ["Patio coating", "Recubrimiento de patio"], "w": ["A tough, slip-resistant finish for outdoor concrete.", "Un acabado resistente y antiderrapante para concreto exterior."], "p": 900, "x": [["Clean and grind", "Limpieza y pulido"], ["Fill cracks", "Rellenar grietas"], ["Colored coating", "Recubrimiento de color"], ["Anti-slip topcoat", "Capa final antiderrapante"]]}],SMS=["Hi {N}, I would like an estimate for: {T}. I will send photos.", "Hola {N}, quisiera un presupuesto para: {T}. Le mando fotos."],cur=0;
-function money(n){return '$'+n.toLocaleString('en-US')}
+function money(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0})}
 function show(i){cur=i;var c=CH[i];
  [].forEach.call(d.querySelectorAll('#chips .chip'),function(b,j){b.setAttribute('aria-pressed',j===i)});
  d.getElementById('rt').textContent=c.t[0];d.getElementById('rw').textContent=c.w[0];
@@ -178,7 +178,7 @@ function show(i){cur=i;var c=CH[i];
  d.getElementById('sms').href='sms:'+PH+'?&body='+encodeURIComponent(body)}
 d.getElementById('chips').addEventListener('click',function(ev){var b=ev.target.closest('.chip');if(!b)return;show(+b.dataset.i)});
 show(0);
-var dock=d.getElementById('dock'),hero=d.querySelector('.hero'),bk=d.getElementById('book');
+var dock=d.getElementById('dock'),hero=d.querySelector('.hero'),bk=d.getElementById('book')||d.getElementById('tool');
 function dk(){var bt=bk.getBoundingClientRect();dock.classList.toggle('on',scrollY>hero.offsetHeight-150&&!(bt.top<innerHeight&&bt.bottom>0))}
 addEventListener('scroll',dk,{passive:true});dk();
 var els=d.querySelectorAll('.rv');

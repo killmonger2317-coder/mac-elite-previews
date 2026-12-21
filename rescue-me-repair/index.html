@@ -166,7 +166,7 @@ footer{padding:36px 0 96px;color:var(--mut);font-size:13px;border-top:1px solid 
 <script>
 (function(){
 var d=document,PH='+13177213439',NM='Rescue Me Repair',CH=[{"t": ["Brake & air system", "Frenos y sistema de aire"], "w": ["Brake adjustment, air leaks and drum or pad replacement.", "Ajuste de frenos, fugas de aire y cambio de tambores o balatas."], "p": 200, "x": [["Air system leak test", "Prueba de fugas del sistema de aire"], ["Brake adjustment", "Ajuste de frenos"], ["Drums, pads and slack adjusters", "Tambores, balatas y ajustadores"], ["Road test", "Prueba de manejo"]]}, {"t": ["Trailer repair", "Reparación de remolques"], "w": ["Lights, doors, floors, axles and suspension on dry vans and flatbeds.", "Luces, puertas, pisos, ejes y suspensión en cajas secas y plataformas."], "p": 150, "x": [["Lights and wiring", "Luces y cableado"], ["Doors and floors", "Puertas y pisos"], ["Axles and suspension", "Ejes y suspensión"], ["Tires and wheel ends", "Llantas y mazas"]]}, {"t": ["Engine & transmission", "Motor y transmisión"], "w": ["Diagnostics and repair for diesel engines and drivelines.", "Diagnóstico y reparación de motores diésel y transmisiones."], "p": 150, "x": [["Scan for fault codes", "Escaneo de códigos de falla"], ["Fuel and turbo checks", "Revisión de combustible y turbo"], ["Transmission and clutch", "Transmisión y clutch"], ["A written price for the fix", "Un precio por escrito para la reparación"]]}, {"t": ["Roadside breakdown", "Avería en carretera"], "w": ["Call us and we tell you if we can reach you and how fast.", "Llámenos y le decimos si podemos llegar y qué tan rápido."], "p": 0, "x": [["Tell us where you are", "Dígannos dónde está"], ["We say how fast we can get there", "Le decimos qué tan rápido llegamos"], ["Fix it on the spot or tow to the shop", "Lo arreglamos o lo llevamos al taller"]]}, {"t": ["DOT & PM service", "Servicio DOT y mantenimiento"], "w": ["Annual inspections and preventive maintenance to keep you compliant.", "Inspecciones anuales y mantenimiento preventivo para cumplir con la norma."], "p": 125, "x": [["DOT inspection checklist", "Lista de inspección DOT"], ["Lights, brakes and tires", "Luces, frenos y llantas"], ["Fluids and filters", "Líquidos y filtros"], ["Sticker and paperwork", "Calcomanía y papeles"]]}],SMS=["Hi {N}, my truck or trailer needs help: {T}.", "Hola {N}, mi camión o remolque necesita ayuda: {T}."],cur=0;
-function money(n){return '$'+n.toLocaleString('en-US')}
+function money(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0})}
 function show(i){cur=i;var c=CH[i];
  [].forEach.call(d.querySelectorAll('#chips .chip'),function(b,j){b.setAttribute('aria-pressed',j===i)});
  d.getElementById('rt').textContent=c.t[0];d.getElementById('rw').textContent=c.w[0];
@@ -178,7 +178,7 @@ function show(i){cur=i;var c=CH[i];
  d.getElementById('sms').href='sms:'+PH+'?&body='+encodeURIComponent(body)}
 d.getElementById('chips').addEventListener('click',function(ev){var b=ev.target.closest('.chip');if(!b)return;show(+b.dataset.i)});
 show(0);
-var dock=d.getElementById('dock'),hero=d.querySelector('.hero'),bk=d.getElementById('book');
+var dock=d.getElementById('dock'),hero=d.querySelector('.hero'),bk=d.getElementById('book')||d.getElementById('tool');
 function dk(){var bt=bk.getBoundingClientRect();dock.classList.toggle('on',scrollY>hero.offsetHeight-150&&!(bt.top<innerHeight&&bt.bottom>0))}
 addEventListener('scroll',dk,{passive:true});dk();
 var els=d.querySelectorAll('.rv');

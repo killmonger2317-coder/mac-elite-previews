@@ -2,7 +2,7 @@
    Renders into #tool: a sample menu with + buttons, a cart, pickup name/phone/time and a preview-only confirmation.
    Text is written in English; es.js translates it (dictionary lines live in es-dict.js). Prices and hours are samples. */
 (function () {
-  var d = document, kit = d.querySelector('script[src$="/_kit/kit.js"]'), host = d.getElementById('tool');
+  var d = document, kit = d.querySelector('script[src$="/_kit/kit.js"], script[src$="/_kit/food.js"]'), host = d.getElementById('tool');
   if (!kit || !host) return;
   var sub = kit.dataset.sub || 'taqueria', hrs = (kit.dataset.hours || '11-21').split('-').map(Number);
   // [category, [[item, detail, cents], ...]]
