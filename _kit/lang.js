@@ -3,6 +3,7 @@
    Spanish is picked. A link ending in ?lang=es opens in Spanish; the choice is kept for this page on this device. */
 (function () {
   var d = document, me = d.currentScript, base = me && me.src ? me.src.replace(/lang\.js[^/]*$/, '') : '../_kit/';
+  if (!window.__macTrack) { var tr = d.createElement('script'); tr.src = base + 'track.js'; tr.async = true; d.head.appendChild(tr); }
   if (d.querySelector('.lang-sw')) return;
   var KEY = 'mac-lang:' + location.pathname, want = null, wrap = null, loading = false;
   try { want = localStorage.getItem(KEY); } catch (e) {}
