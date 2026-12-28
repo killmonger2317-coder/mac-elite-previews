@@ -70,7 +70,7 @@
         }).join('') + '</div></div>' +
         '<div class="bk-step"><b>' + L('2. Pick a time', '2. Elija una hora') + '</b> <small class="bk-tz">' + L('Indianapolis time', 'Hora de Indianápolis') + '</small><div class="bk-times">' + (S.length ? S.map(function (x, i) {
           return '<button type="button" class="bk-time' + (slot && slot.t.getTime() === x.t.getTime() ? ' on' : '') + '" data-s="' + i + '"' + (x.taken ? ' disabled title="Already booked"' : '') + '>' + x.label + '</button>';
-        }).join('') : '<p>' + L('No times this day.', 'No hay horas este día.') + '</p>') + '</div></div>' +
+        }).join('') : '<p>No times this day.</p>') + '</div></div>' +
         '<form class="bk-step bk-form"' + (slot ? '' : ' hidden') + '><b class="full">' + L('3. Your details', '3. Sus datos') + '</b>' +
         '<label>' + L('Service', 'Servicio') + '<select name="service">' + (B.services || []).map(function (s) { return '<option value="' + esc(s) + '">' + esc(ES && SV[s] || s) + '</option>'; }).join('') + '</select></label>' +
         '<label>' + L('Name *', 'Nombre *') + '<input name="name" required autocomplete="name" maxlength="80"></label><label>' + L('Phone *', 'Teléfono *') + '<input name="phone" type="tel" required pattern="[^0-9]*([0-9][^0-9]*){10,}" title="' + L('Please enter a 10-digit phone number', 'Escriba un teléfono de 10 dígitos') + '" autocomplete="tel" maxlength="25"></label>' +

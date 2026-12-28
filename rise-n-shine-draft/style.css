@@ -131,3 +131,7 @@ footer a{color:#fff;text-underline-offset:4px;display:inline-block;padding:5px 0
 /* QA 12-28: reserve the booking calendar's space so the $15 box doesn't jump */
 .cal [data-booking]{min-height:250px}
 @media(max-width:860px){.cal [data-booking]{min-height:300px}}
+/* 12-28: phone + WhatsApp icons beside her number */
+.ic{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.17em;margin-right:.4em;fill:currentColor;flex:none}.ic.wa{fill:#25D366}
+.btn .ic{margin-right:.45em}
+footer .copy{margin-top:18px;font-size:13px;opacity:.7}
