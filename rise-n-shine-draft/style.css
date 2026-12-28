@@ -15,8 +15,9 @@
   src: url(fonts/figtree.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-:root{--ink:#13202e;--teal:#0b6f69;--sun:#ffb547;--sun2:#ff9940;--dawn:#e4f1f3;--white:#fff;--soft:#4a5a68;--line:#c9d9dd;
---d:'Bricolage Grotesque',system-ui,sans-serif;--b:'Figtree',system-ui,sans-serif;--kit-ac:#0b6f69}
+/* her brand (12-27): dark navy + sky blue. --teal = sky deep enough for text, --sun = light sky for buttons, --sun2 = sky */
+:root{--ink:#14243a;--teal:#0a74b6;--sun:#2bb4ee;--sun2:#0b93dc;--dawn:#e3eef7;--white:#fff;--soft:#47586b;--line:#c6d6e4;
+--d:'Bricolage Grotesque',system-ui,sans-serif;--b:'Figtree',system-ui,sans-serif;--kit-ac:#0a74b6}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--white);color:var(--ink);font:18px/1.6 var(--b);-webkit-font-smoothing:antialiased}
 img,svg{display:block;max-width:100%}img{height:auto}a{color:inherit}p{margin:0}
@@ -120,3 +121,10 @@ footer a{color:#fff;text-underline-offset:4px;display:inline-block;padding:5px 0
 .rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 14px;columns:auto}.rooms figure{margin:0}.rooms img{aspect-ratio:4/5;object-fit:cover}.rooms figcaption{padding-bottom:0}
 @media(max-width:860px){.rooms{grid-template-columns:1fr 1fr;gap:20px 10px}}
 .more{margin-top:26px}.svcp ul{columns:1}.svcp h2{margin-bottom:6px}
+/* 12-28 polish: bigger logo, less gap under page headings, recent jobs, about facts */
+.logo img{height:86px}.bar{min-height:112px}
+.head+section{padding-top:clamp(40px,5vw,64px)}
+.recent{padding-top:0}.rooms.four{grid-template-columns:repeat(4,1fr)}.recent .act{margin-top:26px}
+.svc .more{margin-top:28px}
+.kf{list-style:none;margin:30px 0 0;padding:0;border-top:4px solid var(--ink)}.kf li{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:17px}.kf b{font-family:var(--d)}
+@media(max-width:860px){.logo img{height:62px}.bar{min-height:84px}.rooms.four{grid-template-columns:1fr 1fr}.kf li{grid-template-columns:1fr;gap:0}}
