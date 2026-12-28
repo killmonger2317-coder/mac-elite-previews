@@ -128,3 +128,6 @@ footer a{color:#fff;text-underline-offset:4px;display:inline-block;padding:5px 0
 .svc .more{margin-top:28px}
 .kf{list-style:none;margin:30px 0 0;padding:0;border-top:4px solid var(--ink)}.kf li{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:17px}.kf b{font-family:var(--d)}
 @media(max-width:860px){.logo img{height:62px}.bar{min-height:84px}.rooms.four{grid-template-columns:1fr 1fr}.kf li{grid-template-columns:1fr;gap:0}}
+/* QA 12-28: reserve the booking calendar's space so the $15 box doesn't jump */
+.cal [data-booking]{min-height:250px}
+@media(max-width:860px){.cal [data-booking]{min-height:300px}}
