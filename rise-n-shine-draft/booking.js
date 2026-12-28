@@ -28,7 +28,7 @@
     host.innerHTML = '<p class="bk-load">' + L('Loading open times…', 'Cargando horas disponibles…') + '</p>';
     rpc('booking_business', { p_slug: slug }).then(function (b) {
       if (!b) throw new Error('unknown');
-      B = b; delete B.hours['6']; delete B.hours['7']; B.name = B.name.replace('Services', 'Service'); B.services = ['Standard cleaning', 'Deep cleaning', 'Move-in or move-out', 'Post-construction', 'Offices and apartment buildings'];
+      B = b; delete B.hours['6']; delete B.hours['7']; B.services = ['Standard cleaning', 'Deep cleaning', 'Move-in or move-out', 'Post-construction', 'Offices and apartment buildings'];
       var now = new Date(), to = new Date(now.getTime() + (b.horizon_days + 1) * 864e5);
       return rpc('booking_busy', { p_slug: slug, p_from: now.toISOString(), p_to: to.toISOString() });
     }).then(function (rows) { busy = rows.map(function (r) { return [new Date(r.starts_at).getTime(), new Date(r.ends_at).getTime()]; }); render(); })
