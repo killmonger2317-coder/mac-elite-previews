@@ -135,3 +135,8 @@ footer a{color:#fff;text-underline-offset:4px;display:inline-block;padding:5px 0
 .ic{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.17em;margin-right:.4em;fill:currentColor;flex:none}.ic.wa{fill:#25D366}
 .btn .ic{margin-right:.45em}
 footer .copy{margin-top:18px;font-size:13px;opacity:.7}
+
+.revs{padding-top:0}.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;margin-top:28px}
+.quotes figure{margin:0;border-top:1px solid var(--line);padding-top:20px}.quotes span{color:var(--sun2);letter-spacing:3px}
+.quotes blockquote{margin:10px 0;font:600 21px/1.45 var(--d)}.quotes figcaption{color:var(--soft);font-size:16px}
+@media(max-width:760px){.quotes{grid-template-columns:minmax(0,1fr)}}
