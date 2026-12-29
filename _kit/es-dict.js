@@ -3586,5 +3586,7 @@ window.MAC_ES_DICT = {
   "Car audio & window tint · Since 1973": "Audio y polarizado · Desde 1973",
   "Car audio, window tint, remote start, dash cams and CarPlay, all installed in-house by our own techs on Keystone Ave.": "Audio, polarizado, encendido remoto, dash cams y CarPlay, todo instalado en nuestro taller por nuestros propios técnicos en Keystone Ave.",
   "Mon to Fri 9 AM to 6 PM · Sat and Sun closed": "Lun a Vie 9 AM a 6 PM · Sáb y Dom cerrado",
-  "Indy car audio [since 1973.]": "Audio para su carro [desde 1973.]"
+  "Indy car audio [since 1973.]": "Audio para su carro [desde 1973.]",
+  "Diagnostics, repairs and maintenance for domestic, foreign and exotic cars, done at your home or work. No tow, no waiting room.": "Diagnóstico, reparaciones y mantenimiento para autos nacionales, extranjeros y exóticos, en su casa o trabajo. Sin grúa, sin sala de espera.",
+  "Mon to Fri 9 AM to 6 PM": "Lun a Vie 9 AM a 6 PM"
 };
