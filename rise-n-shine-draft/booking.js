@@ -3,7 +3,7 @@
 (function () {
   var ES = document.documentElement.lang === 'es', LOC = ES ? 'es-US' : 'en-US', DRAFT = true;
   function L(e, s) { return ES ? s : e; }
-  var SV = { 'Standard cleaning': 'Limpieza regular', 'Deep cleaning': 'Limpieza profunda', 'Move-in or move-out': 'Mudanza', 'Post-construction': 'Después de obra', 'Offices and apartment buildings': 'Oficinas y edificios', 'RV cleaning': 'Limpieza de RV' };
+  var SV = { 'Standard cleaning': 'Limpieza regular', 'Deep cleaning': 'Limpieza profunda', 'Move-in or move-out': 'Mudanza', 'Post-construction': 'Después de obra', 'Offices and apartment buildings': 'Oficinas y edificios', 'Airbnb cleaning': 'Limpieza de Airbnb' };
   var URL_ = 'https://inpabeayftwtjqkluhja.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_AwbHNVs6rWIaoP6K59vApQ_Ms6yl-1K';
   function rpc(fn, body) {
     var ctl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
@@ -28,7 +28,7 @@
     host.innerHTML = '<p class="bk-load">' + L('Loading open times…', 'Cargando horas disponibles…') + '</p>';
     rpc('booking_business', { p_slug: slug }).then(function (b) {
       if (!b) throw new Error('unknown');
-      B = b; delete B.hours['6']; delete B.hours['7']; B.services = ['Standard cleaning', 'Deep cleaning', 'Move-in or move-out', 'Post-construction', 'Offices and apartment buildings', 'RV cleaning'];
+      B = b; delete B.hours['6']; delete B.hours['7']; B.services = ['Standard cleaning', 'Deep cleaning', 'Move-in or move-out', 'Post-construction', 'Offices and apartment buildings', 'Airbnb cleaning'];
       var now = new Date(), to = new Date(now.getTime() + (b.horizon_days + 1) * 864e5);
       return rpc('booking_busy', { p_slug: slug, p_from: now.toISOString(), p_to: to.toISOString() });
     }).then(function (rows) { busy = rows.map(function (r) { return [new Date(r.starts_at).getTime(), new Date(r.ends_at).getTime()]; }); render(); })
