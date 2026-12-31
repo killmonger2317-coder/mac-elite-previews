@@ -21,7 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Picture Perfect Concepts LLC","telephone":"+1-317-428-7424","email":"Pictureperfectconcepts@gmail.com","image":"https://previews.maceliteconsulting.com/picture-perfect-concepts/og.jpg","address":{"@type":"PostalAddress","streetAddress":"10331 Winchester Pl","addressLocality":"Indianapolis","addressRegion":"IN","postalCode":"46280","addressCountry":"US"},"areaServed":"Carmel, IN","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"19:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"4"}}</script>
 <style>
-:root{--ink:#0f1c33;--ink2:#17294a;--ink3:#22365c;--cu:#c9733f;--cu2:#e2a272;--brass:#b8925a;--cream:#f7f2ea;--marble:#fcfbf8;--mute:#5b6577;--line:rgba(15,28,51,.14);--f-d:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--f-b:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--gut:max(18px,env(safe-area-inset-left,0px));--gutr:max(18px,env(safe-area-inset-right,0px))}
+:root{--ink:#0f1c33;--ink2:#17294a;--ink3:#22365c;--cu:#c9733f;--cub:#b05a2a;--cubh:#9a4d24;--cu2:#e2a272;--brass:#b8925a;--cream:#f7f2ea;--marble:#fcfbf8;--mute:#5b6577;--line:rgba(15,28,51,.14);--f-d:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--f-b:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--gut:max(18px,env(safe-area-inset-left,0px));--gutr:max(18px,env(safe-area-inset-right,0px))}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font:400 17px/1.65 var(--f-b);color:var(--ink);background:var(--cream);overflow-x:hidden}
 img,video{max-width:100%;display:block}a{color:inherit}
@@ -41,8 +41,8 @@ header.solid{background:rgba(15,28,51,.94);box-shadow:0 6px 26px rgba(0,0,0,.22)
 .links{display:flex;align-items:center;gap:26px}
 .links a{color:#e9e4da;text-decoration:none;font:600 13.5px var(--f-b);letter-spacing:.04em}
 .links a:hover{color:var(--cu2)}
-.links a.call{display:inline-flex;align-items:center;gap:8px;background:var(--cu);color:#fff;padding:11px 18px;border-radius:999px;font:700 14px var(--f-b);text-decoration:none;transition:transform .2s,background .2s}
-.links a.call:hover{background:#d98650;color:#fff;transform:translateY(-2px)}
+.links a.call{display:inline-flex;align-items:center;gap:8px;background:var(--cub);color:#fff;padding:11px 18px;border-radius:999px;font:700 14px var(--f-b);text-decoration:none;transition:transform .2s,background .2s}
+.links a.call:hover{background:var(--cubh);color:#fff;transform:translateY(-2px)}
 /* hero */
 .hero{position:relative;background:var(--ink);color:#fff;overflow:hidden;min-height:100svh;display:flex;align-items:center;padding:96px 0 56px}
 .hex{position:absolute;inset:-10% -5%;width:110%;height:120%;opacity:.5;pointer-events:none}
@@ -56,7 +56,7 @@ header.solid{background:rgba(15,28,51,.94);box-shadow:0 6px 26px rgba(0,0,0,.22)
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 24px;opacity:0;animation:fade .8s .65s forwards}
 .cta.now{opacity:1;animation:none;margin:22px 0 0}
 .btn{display:inline-flex;align-items:center;gap:9px;padding:16px 26px;border-radius:999px;font:700 15.5px var(--f-b);text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
-.btn.p{background:var(--cu);color:#fff;box-shadow:0 10px 26px rgba(201,115,63,.38)}.btn.p:hover{transform:translateY(-3px);background:#d98650}
+.btn.p{background:var(--cub);color:#fff;box-shadow:0 10px 26px rgba(176,90,42,.4)}.btn.p:hover{transform:translateY(-3px);background:var(--cubh)}
 .btn.g{border:1.5px solid rgba(255,255,255,.4);color:#fff}.btn.g:hover{background:rgba(255,255,255,.1);transform:translateY(-3px)}
 .chips{display:flex;flex-wrap:wrap;gap:9px;opacity:0;animation:fade .8s .8s forwards}
 .chips span{font:700 12px var(--f-b);letter-spacing:.06em;padding:8px 14px;border:1px solid rgba(255,255,255,.28);border-radius:999px;color:#eceff5}
@@ -160,7 +160,7 @@ footer.site b{color:#e9e4da}
 .rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
 /* responsive */
 @media(max-width:1000px){.hero .wrap{grid-template-columns:1fr;gap:42px}.stage{max-width:340px}.grid{grid-template-columns:repeat(2,1fr)}.about .wrap,.visit .wrap,.quotes,.steps{grid-template-columns:1fr}.links a:not(.call){display:none}.stack{max-width:440px}}
-@media(max-width:560px){body{font-size:16px}.brand b{font-size:16px}.brand small{display:none}.hero{padding-top:88px}.stage .cap{left:-6px}.stage .tile{right:-10px;width:70px;height:80px}.grid{grid-template-columns:1fr}.card{min-height:340px}.mobcall{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;gap:8px;padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));background:rgba(15,28,51,.96);backdrop-filter:blur(8px)}.mobcall a{flex:1;text-align:center;padding:14px;border-radius:999px;font:700 15px var(--f-b);text-decoration:none;color:#fff;border:1.5px solid rgba(255,255,255,.35)}.mobcall a.c{background:var(--cu);border-color:var(--cu)}footer.site{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}.hero h1{font-size:clamp(58px,19vw,92px)}.links a.call{padding:10px 18px;font-size:13px;white-space:nowrap}.links a.call .n{display:none}
+@media(max-width:560px){body{font-size:16px}.brand b{font-size:16px}.brand small{display:none}.hero{padding-top:88px}.stage .cap{left:-6px}.stage .tile{right:-10px;width:70px;height:80px}.grid{grid-template-columns:1fr}.card{min-height:340px}.mobcall{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;gap:8px;padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));background:rgba(15,28,51,.96);backdrop-filter:blur(8px)}.mobcall a{flex:1;text-align:center;padding:14px;border-radius:999px;font:700 15px var(--f-b);text-decoration:none;color:#fff;border:1.5px solid rgba(255,255,255,.35)}.mobcall a.c{background:var(--cub);border-color:var(--cub)}footer.site{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}.hero h1{font-size:clamp(58px,19vw,92px)}.links a.call{padding:10px 18px;font-size:13px;white-space:nowrap}.links a.call .n{display:none}
 .hero{align-items:flex-end;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .hero .wrap{display:block;position:static;padding-left:var(--gut);padding-right:var(--gutr)}
 .stage{position:absolute;inset:0;max-width:none;max-height:none;aspect-ratio:auto;transform:none!important}
@@ -175,7 +175,7 @@ footer.site b{color:#e9e4da}
 <body>
 <div class="bar" id="bar"></div>
 <header id="hd"><div class="wrap nav">
-  <a class="brand" href="#top" aria-label="Picture Perfect Concepts home">
+  <a class="brand" href="#top" aria-label="Picture Perfect Concepts LLC">
     <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#0f1c33"/><rect x="8" y="8" width="48" height="48" rx="3" fill="none" stroke="#c9733f" stroke-width="3"/><rect x="13.5" y="13.5" width="37" height="37" fill="none" stroke="#b8925a" stroke-width="1.2"/><text x="32" y="43" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,Impact,sans-serif" font-weight="800" font-size="29" fill="#f7f2ea" letter-spacing=".5">PPC</text></svg>
     <span><b>Picture Perfect</b><small>CONCEPTS LLC</small></span>
   </a>
