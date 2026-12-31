@@ -315,9 +315,17 @@ var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* hero video: right size, autoplay muted, poster covers the gap */
 var v=document.getElementById('hv');
 v.src=innerWidth<700?'video/hero-720.mp4':'video/hero-1080.mp4';
-v.muted=true;
-if(rm){v.removeAttribute('autoplay');v.pause()}else{var p=v.play();if(p&&p.catch)p.catch(function(){})}
-document.addEventListener('visibilitychange',function(){if(rm)return;if(document.hidden)v.pause();else{var q=v.play();if(q&&q.catch)q.catch(function(){})}});
+v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');
+function go(){if(rm||document.hidden||!v.paused)return;var p=v.play();if(p&&p.catch)p.catch(function(){})}
+if(rm){v.removeAttribute('autoplay');v.pause()}else{
+ /* the file is ~4 MB: start the moment enough has loaded, and keep trying until it is really playing */
+ ['loadedmetadata','loadeddata','canplay','canplaythrough','progress'].forEach(function(ev){v.addEventListener(ev,go)});
+ v.load();go();
+ var tries=0,t=setInterval(function(){if(!v.paused||++tries>40)clearInterval(t);else go()},250);
+ ['pointerdown','touchstart','keydown','scroll','mousemove'].forEach(function(ev){addEventListener(ev,go,{once:true,passive:true})});
+ addEventListener('load',go);addEventListener('pageshow',go);
+}
+document.addEventListener('visibilitychange',function(){if(rm)return;if(document.hidden)v.pause();else go()});
 /* today's hours */
 var d=new Date().getDay(),r=document.querySelector('#hrs tr[data-d="'+d+'"]');if(r)r.className='today';
 /* reveal */
