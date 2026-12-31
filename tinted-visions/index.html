@@ -109,7 +109,7 @@ footer{padding:36px 0 90px;color:var(--mut);font-size:13px;border-top:1px solid 
   <div class="wrap hgrid">
     <div class="htext">
       <div class="kick">Window tint · Indianapolis</div>
-      <h1 class="A"><span>Tint</span><span class="o">Visions</span></h1>
+      <h1 class="A"><span><b>Tint</b></span><span class="o"><b>Visions</b></span></h1>
       <p class="lede">Window film for cars and trucks. Legal shades, clean edges, and the price up front.</p>
       <div class="acts"><a class="btn" href="#quote">Get a quote</a><a class="btn ghost" href="tel:+15133493526">Call us</a></div>
       <a class="rate" href="https://www.google.com/maps/search/?api=1&amp;query=Tinted+Visions+5610+Crawfordsville+Rd+Indianapolis" target="_blank" rel="noopener"><b>★ 4.7</b> · 30 Google reviews</a>
@@ -118,6 +118,7 @@ footer{padding:36px 0 90px;color:var(--mut);font-size:13px;border-top:1px solid 
   </div>
   <div class="wrap"><div class="facts"><span>Legal shades, explained<small>Sample promise</small></span><span>Price before we start<small>Sample promise</small></span><span>Most cars done in about two hours<small>Sample promise</small></span></div></div>
 </section>
+<div class="v3rib" aria-hidden="true"><div><span>Interior</span><i>✦</i><span>Exterior</span><i>✦</i><span>Full detail</span><i>✦</i><span>Ceramic coating</span><i>✦</i><span>Interior</span><i>✦</i><span>Exterior</span><i>✦</i><span>Full detail</span><i>✦</i><span>Ceramic coating</span><i>✦</i><span>Interior</span><i>✦</i><span>Exterior</span><i>✦</i><span>Full detail</span><i>✦</i><span>Ceramic coating</span><i>✦</i><span>Interior</span><i>✦</i><span>Exterior</span><i>✦</i><span>Full detail</span><i>✦</i><span>Ceramic coating</span><i>✦</i></div></div>
 
 <section class="paper sec" id="shade"><div class="wrap two">
   <div class="rv">
@@ -228,4 +229,43 @@ setShade(35);
 <link rel="stylesheet" href="../css/booking.css">
 <script src="../js/booking.js" defer></script>
 <script src="../_kit/lang.js"></script>
+<!--v3-motion--><style>
+.v3bar{position:fixed;left:0;top:0;height:3px;width:100%;transform:scaleX(0);transform-origin:0 50%;background:var(--ac);z-index:99;pointer-events:none}
+.v3 .hero h1 span{display:block;overflow:hidden}
+.v3 .hero h1 span>b{display:block;font:inherit;transform:translateY(105%);animation:v3up .9s cubic-bezier(.2,.8,.2,1) forwards}
+.v3 .hero h1 span:nth-child(2)>b{animation-delay:.14s}
+@keyframes v3up{to{transform:none}}
+.v3 .hero .lede,.v3 .hero .acts,.v3 .hero .rate,.v3 .hero .kick{opacity:0;transform:translateY(14px);animation:v3fade .8s .35s cubic-bezier(.2,.7,.2,1) forwards}
+.v3 .hero .acts{animation-delay:.5s}.v3 .hero .rate{animation-delay:.62s}
+@keyframes v3fade{to{opacity:1;transform:none}}
+.v3 .shot{overflow:hidden}.v3 .shot img{animation:v3kb 14s ease-out forwards;transform-origin:60% 40%}
+@keyframes v3kb{from{transform:scale(1.14)}to{transform:scale(1)}}
+.v3rib{overflow:hidden;border-block:1px solid #ffffff1f;background:var(--bg2);padding:16px 0;white-space:nowrap}
+.v3rib div{display:inline-flex;gap:46px;padding-left:46px;animation:v3mq 28s linear infinite;font:400 28px/1 var(--A);text-transform:uppercase;letter-spacing:.02em;color:#ffffffcc}
+.v3rib div i{color:var(--ac);font-style:normal}
+@keyframes v3mq{to{transform:translateX(-50%)}}
+.v3 .rv:nth-child(2){transition-delay:.08s}.v3 .rv:nth-child(3){transition-delay:.16s}
+.v3 .rcard,.v3 .gal figure,.v3 .st3{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.v3 .rcard:hover,.v3 .gal figure:hover,.v3 .st3:hover{transform:translateY(-5px);box-shadow:0 18px 38px #0004}
+.v3.story .hero h1{opacity:0;transform:translateY(26px);animation:v3fade .9s .1s cubic-bezier(.2,.7,.2,1) forwards}
+.v3.story .hero .hshot img{animation:v3kb 14s ease-out forwards;transform-origin:60% 40%}
+.v3.story .v3rib{background:var(--ink2);border-color:#ffffff1f}.v3.story .v3rib div{color:var(--tx);font-family:var(--D)}
+.v3.story .hero .hshot,.v3.story .hero .shot{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.v3rib div,.v3 .shot img{animation:none}.v3.story .hero h1,.v3.story .hero .hshot img,.v3 .hero h1 span>b,.v3 .hero .lede,.v3 .hero .acts,.v3 .hero .rate,.v3 .hero .kick{animation:none;opacity:1;transform:none}}
+</style><script>
+(function(){try{
+var d=document,r=d.documentElement,red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+r.classList.add('v3');if(!d.querySelector('.hero h1 span'))r.classList.add('story');
+var bar=d.createElement('div');bar.className='v3bar';d.body.appendChild(bar);
+function sp(){var h=r.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'}
+addEventListener('scroll',sp,{passive:true});sp();
+if(!red){var img=d.querySelector('.hero .shot img,.hero .hshot img');
+ addEventListener('scroll',function(){if(img&&scrollY<900)img.style.translate='0 '+(scrollY*.06)+'px'},{passive:true});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
+  var el=e.target,t=el.textContent,m=t.match(/\d[\d,]*/);if(!m)return;var n=+m[0].replace(/,/g,''),pre=t.slice(0,m.index),post=t.slice(m.index+m[0].length),t0=performance.now();
+  (function f(now){var p=Math.min(1,(now-t0)/1100),v=Math.round(n*(1-Math.pow(1-p,3)));el.textContent=pre+v.toLocaleString()+post;if(p<1)requestAnimationFrame(f)})(t0)})},{threshold:.6});
+ d.querySelectorAll('.hero h1 span:first-child>b').forEach(function(x){if(/^\s*\d/.test(x.textContent))io.observe(x)})}
+}catch(e){}})();
+</script>
+<script src="../_kit/track.js" defer></script>
 </body></html>
