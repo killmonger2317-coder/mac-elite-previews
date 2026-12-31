@@ -113,9 +113,9 @@ footer a{color:#fff;text-underline-offset:4px;display:inline-block;padding:5px 0
 /* wipe */
 @view-transition{navigation:auto}
 .scrub{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
-.wipe{position:relative;aspect-ratio:1/1;border-radius:8px;overflow:hidden;touch-action:pan-y;cursor:none;user-select:none;-webkit-user-select:none}
+.wipe{position:relative;aspect-ratio:1/1;border-radius:8px;overflow:hidden;touch-action:none;cursor:none;user-select:none;-webkit-user-select:none}
 .wipe img,.wipe canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}.wipe canvas{transition:opacity .6s}
-.wipe.ready .dirty{display:none}.wipe.done canvas{opacity:0}.wipe.done{cursor:default}
+.wipe.ready .dirty{display:none}.wipe.done canvas{opacity:0}.wipe.done{cursor:default;touch-action:pan-y}
 .ring{position:absolute;left:0;top:0;width:17%;aspect-ratio:1;border:4px solid var(--sun);border-radius:50%;pointer-events:none;opacity:0}
 @media(hover:hover){.wipe:hover .ring{opacity:1}.wipe.done .ring{opacity:0}}
 .gleam{position:absolute;fill:#fff;opacity:0;pointer-events:none}
