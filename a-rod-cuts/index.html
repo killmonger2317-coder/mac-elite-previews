@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A-Rod Cuts | Barbershop Concept</title>
+<meta name="description" content="Sample website concept for A-Rod Cuts, a barbershop. Skin fades, line-ups, beard work and online booking. Design concept by MAC Elite Consulting.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23d9a93f' font-family='Georgia' font-style='italic'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Yellowtail&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/booking.css">
+<script>try{if(sessionStorage.getItem('arc')!=='1'&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('cp');setTimeout(function(){document.documentElement.classList.remove('cp')},4200)}}catch(e){}</script>
+<style>
+:root{--ink:#0a0a0a;--ink2:#141414;--ink3:#1e1e1e;--bone:#f1ece2;--mut:#a39d90;--gold:#d9a93f;--gold2:#f0c766;--red:#c8323c;--blue:#2c5fc9;--kit-ac:#d9a93f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--bone);font:500 17px/1.6 Manrope,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+img,svg{max-width:100%}a{color:inherit;text-decoration:none}
+.D{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:.9}
+.S{font-family:Yellowtail,cursive;font-weight:400}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.lab{font:800 12px/1 Manrope;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:999px;font:800 13px/1 Manrope;letter-spacing:.14em;text-transform:uppercase;background:var(--gold);color:#120d00;border:0;cursor:pointer;transition:transform .25s,background .25s}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;color:var(--bone);border:1.5px solid #ffffff44}.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+/* curtain */
+#cur{position:fixed;inset:0;z-index:999;background:#0a0a0a;display:none;place-items:center;transition:transform 1s cubic-bezier(.77,0,.18,1)}
+html.cp #cur{display:grid}#cur.out{transform:translateY(-100%)}
+#cur .in{text-align:center}
+#cur .pole{width:62px;height:150px;margin:0 auto 18px;border-radius:31px;border:3px solid #ddd;overflow:hidden;background:repeating-linear-gradient(-45deg,#c8323c 0 14px,#f1ece2 14px 28px,#2c5fc9 28px 42px,#f1ece2 42px 56px);background-size:100% 160px;animation:pole 1.1s linear infinite}
+@keyframes pole{to{background-position:0 160px}}
+#cur .nm{font-size:76px;color:var(--gold)}
+#cur .ct{font:400 20px 'Bebas Neue';letter-spacing:.3em;color:var(--mut)}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:14px 0;padding-top:max(14px,env(safe-area-inset-top));transition:background .3s}
+nav.s{background:#0a0a0aeb;backdrop-filter:blur(12px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px}.logo .S{font-size:38px;color:var(--gold);line-height:1}.logo small{font:400 17px 'Bebas Neue';letter-spacing:.3em;color:var(--bone)}
+nav ul{display:flex;gap:28px;list-style:none;font:800 12px/1 Manrope;letter-spacing:.18em;text-transform:uppercase}
+nav ul a:hover{color:var(--gold)}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--red),var(--gold),var(--blue));z-index:60}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden;background:radial-gradient(900px 500px at 80% 40%,#2a2010 0,transparent 70%),radial-gradient(700px 500px at 10% 100%,#1a0d10 0,transparent 70%)}
+.hero .bg{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:0;opacity:.07;pointer-events:none;user-select:none}
+.hero .bg div{font:400 clamp(120px,20vw,300px)/.85 'Bebas Neue';white-space:nowrap;will-change:transform}
+.hgrid{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(72px,11vw,176px)}
+.hero h1 .S{display:block;font-size:.62em;color:var(--gold);line-height:.8;margin:-.02em 0 0 .12em;clip-path:inset(0 100% 0 0);animation:wr 1.4s .5s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes wr{to{clip-path:inset(-10% -5% -10% -5%)}}
+html.cp .hero h1 .S{animation-delay:4.6s}
+.hero p.lead{max-width:470px;color:#d6d0c4;margin:26px 0 32px;font-size:19px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.chair{position:relative;justify-self:center;width:min(360px,80vw);aspect-ratio:3/4;border-radius:180px 180px 24px 24px;background:linear-gradient(160deg,#241c0e,#0e0e0e 60%);border:1.5px solid #ffffff22;display:grid;place-items:center;overflow:hidden}
+.chair .pole{width:70px;height:74%;border-radius:35px;border:3px solid #e9e3d6;background:repeating-linear-gradient(-45deg,#c8323c 0 16px,#f1ece2 16px 32px,#2c5fc9 32px 48px,#f1ece2 48px 64px);background-size:100% 181px;animation:pole 1.6s linear infinite;box-shadow:0 0 60px #d9a93f33}
+.chair i{position:absolute;bottom:18px;left:0;right:0;text-align:center;font:800 11px Manrope;letter-spacing:.26em;color:var(--mut);text-transform:uppercase;font-style:normal}
+.tag{position:absolute;right:18px;top:28px;background:var(--gold);color:#120d00;font:400 22px 'Bebas Neue';letter-spacing:.1em;padding:8px 16px;border-radius:999px;transform:rotate(8deg)}
+/* marquee */
+.mqw{overflow:hidden;padding:14px 0;position:relative;z-index:2}.mq{background:var(--gold);color:#120d00;overflow:hidden;white-space:nowrap;padding:16px 0;transform:rotate(-1.2deg);margin:0 -20px;position:relative;z-index:2}
+.mq div{display:inline-block;font:400 40px/1 'Bebas Neue';letter-spacing:.06em;will-change:transform}
+.mq span{margin:0 28px}.mq b{color:var(--red)}
+/* sections */
+.sec{padding:130px 0}
+.h2{font-size:clamp(54px,8vw,120px);margin:14px 0 0}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+/* stacking services */
+.stack{position:relative;margin-top:60px}
+.sc{position:sticky;top:calc(90px + var(--i)*18px);display:grid;grid-template-columns:auto 1fr auto;gap:34px;align-items:center;padding:38px 44px;border-radius:28px;margin-bottom:26px;min-height:190px;border:1.5px solid #ffffff1c;background:var(--c);overflow:hidden;transition:transform .4s}
+.sc .n{font:400 70px 'Bebas Neue';color:#ffffff30}
+.sc h3{font:400 clamp(44px,5.4vw,78px)/.95 'Bebas Neue'}.sc p{color:#ddd6c6;max-width:560px;margin-top:8px}
+.sc .pr{font:400 clamp(44px,5vw,70px) 'Bebas Neue';color:var(--gold)}.sc small{display:block;font:800 10px Manrope;letter-spacing:.2em;color:var(--mut);text-transform:uppercase;text-align:right}
+.sc:nth-child(1){--c:#16130c}.sc:nth-child(2){--c:#1d1216}.sc:nth-child(3){--c:#0f1526}.sc:nth-child(4){--c:#1a1a1a}.sc:nth-child(5){--c:#221a0a}.sc:nth-child(6){--c:#151515}
+/* gallery */
+.hz{position:relative;height:420vh}
+.hz .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.hz .head{padding-top:84px;padding-bottom:24px}.hz .h2{font-size:clamp(44px,6vw,84px)}
+.hz .track{display:flex;gap:26px;padding:0 6vw;will-change:transform}
+.cut{flex:0 0 min(420px,76vw);aspect-ratio:3/4;border-radius:22px;position:relative;overflow:hidden;border:1.5px solid #ffffff1f;display:flex;flex-direction:column;justify-content:flex-end;padding:26px;background:var(--bg)}
+.cut svg{position:absolute;inset:0;width:100%;height:100%}
+.cut h4{position:relative;font:400 54px/.9 'Bebas Neue'}.cut p{position:relative;font-size:14px;color:#cfc8b9;margin-top:6px}
+.cut .ghost{position:absolute;top:10px;right:14px;font:400 150px/1 'Bebas Neue';color:transparent;-webkit-text-stroke:1.5px #ffffff26}
+.hzbar{height:3px;background:#ffffff1a;margin:34px 6vw 0;border-radius:3px}.hzbar i{display:block;height:100%;width:0;background:var(--gold);border-radius:3px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
+.st{padding:28px 24px;border-radius:22px;background:var(--ink2);border:1.5px solid #ffffff14}
+.st b{display:block;font:400 60px 'Bebas Neue';color:var(--gold)}.st h5{font:800 14px Manrope;letter-spacing:.14em;text-transform:uppercase;margin:6px 0 8px}.st p{font-size:15px;color:#bdb6a8}
+/* book */
+.book{background:var(--bone);color:#141414}
+.book .lab{color:#8a6a1d}.book .h2 .S{color:#a97d1a;font-size:.8em}
+.bgrid{display:grid;grid-template-columns:1fr 1.05fr;gap:50px;align-items:start;margin-top:10px}
+.bkcard{background:#0a0a0a;color:var(--bone);border-radius:26px;padding:30px;--kit-ac:#d9a93f}
+.hours{margin-top:26px;border-top:1.5px solid #14141422}.hours div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1.5px solid #14141422;font-weight:700}
+.note{font-size:13px;color:#6d675c;margin-top:16px}.bkcard .note{color:#8b857a}
+/* footer */
+footer{padding:80px 0 120px;text-align:center}
+footer .S{font-size:clamp(90px,16vw,220px);color:var(--gold);line-height:1}
+footer p{color:var(--mut);font-size:14px;max-width:560px;margin:14px auto 0}
+.dock{display:none}
+#ring{position:fixed;left:0;top:0;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--gold);z-index:998;pointer-events:none;transform:translate(-100px,-100px);transition:width .25s,height .25s,background .25s;display:grid;place-items:center;font:800 10px Manrope;letter-spacing:.14em;color:#120d00}
+#ring.big{width:74px;height:74px;background:var(--gold)}
+@media(max-width:900px){
+ nav ul{display:none}nav .btn{padding:12px 16px;font-size:11px}.logo small{display:none}.hgrid{grid-template-columns:1fr}.chair{order:-1;width:min(230px,60vw)}.hero{padding-top:100px}
+ .sc{position:relative;top:auto;grid-template-columns:1fr;gap:10px;padding:28px 24px}.sc .n{display:none}.sc small{text-align:left}
+ .hz{height:auto}.hz .pin{position:relative;height:auto;padding:60px 0}.hz .track{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.cut{scroll-snap-align:center}.hzbar{display:none}
+ .steps{grid-template-columns:1fr 1fr}.bgrid{grid-template-columns:1fr}.sec{padding:84px 0}
+ .dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;background:#0a0a0af2;backdrop-filter:blur(10px);padding:10px 14px calc(10px + env(safe-area-inset-bottom));gap:10px;border-top:1px solid #ffffff1a}.dock .btn{flex:1;justify-content:center;padding:14px 10px}
+ #ring{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 .S{clip-path:none}#cur{display:none!important}}
+</style>
+</head>
+<body>
+<div id="bar"></div><div id="ring"></div>
+<div id="cur"><div class="in"><div class="pole"></div><div class="nm S">A-Rod Cuts</div><div class="ct" id="cnt">00</div></div></div>
+
+<nav id="nav"><div class="wrap">
+ <a href="#top" class="logo"><span class="S">A-Rod</span><small>CUTS</small></a>
+ <ul><li><a href="#menu">Menu</a></li><li><a href="#styles">Styles</a></li><li><a href="#how">The chair</a></li><li><a href="#book">Book</a></li></ul>
+ <a href="#book" class="btn mag">Book a chair</a>
+</div></nav>
+
+<header class="hero" id="top">
+ <div class="bg" aria-hidden="true"><div data-sp="-.08">FRESH CUT FRESH CUT FRESH CUT</div><div data-sp=".08">LINE UP LINE UP LINE UP LINE UP</div><div data-sp="-.06">SKIN FADE SKIN FADE SKIN FADE</div></div>
+ <div class="wrap hgrid">
+  <div>
+   <div class="lab" style="margin-bottom:18px">Barbershop · Concept</div>
+   <h1 class="D">Step in<br>looking <span class="S">sharp.</span></h1>
+   <p class="lead">Clean fades, crisp line-ups and beard work, done with patience. Pick your time, sit down, and walk out right.</p>
+   <div class="cta"><a href="#book" class="btn mag" data-c="BOOK">Book a chair</a><a href="#menu" class="btn ghost mag" data-c="VIEW">See the menu</a></div>
+  </div>
+  <div class="chair"><div class="tag">Sample</div><div class="pole"></div><i>Concept illustration</i></div>
+ </div>
+</header>
+
+<div class="mqw"><div class="mq" aria-hidden="true"><div id="mq1"><span>SKIN FADES</span><b>✂</b><span>LINE-UPS</span><b>✂</b><span>BEARD WORK</span><b>✂</b><span>HOT TOWEL</span><b>✂</b><span>KIDS CUTS</span><b>✂</b><span>SKIN FADES</span><b>✂</b><span>LINE-UPS</span><b>✂</b><span>BEARD WORK</span><b>✂</b><span>HOT TOWEL</span><b>✂</b><span>KIDS CUTS</span><b>✂</b></div></div></div>
+
+<section class="sec" id="menu"><div class="wrap">
+ <div class="lab rv">The menu</div>
+ <h2 class="h2 D rv">Pick your <span class="S" style="color:var(--gold);font-size:.85em">cut</span></h2>
+ <p class="rv" style="max-width:560px;color:#bdb6a8;margin-top:18px">Sample services and prices for this concept. The real menu and prices are set by the shop.</p>
+ <div class="stack" id="stack">
+  <article class="sc" style="--i:0"><span class="n">01</span><div><h3>Haircut</h3><p>Scissor and clipper work, shaped to your head and how you wear it.</p></div><div><div class="pr">$30</div><small>Sample price</small></div></article>
+  <article class="sc" style="--i:1"><span class="n">02</span><div><h3>Skin fade</h3><p>Low, mid or high, blended from the skin up with no harsh lines.</p></div><div><div class="pr">$35</div><small>Sample price</small></div></article>
+  <article class="sc" style="--i:2"><span class="n">03</span><div><h3>Line-up</h3><p>Sharp edges on the hairline, temples and neck so the shape pops.</p></div><div><div class="pr">$15</div><small>Sample price</small></div></article>
+  <article class="sc" style="--i:3"><span class="n">04</span><div><h3>Beard trim</h3><p>Shape, taper and a hot towel finish to keep it neat.</p></div><div><div class="pr">$20</div><small>Sample price</small></div></article>
+  <article class="sc" style="--i:4"><span class="n">05</span><div><h3>Cut + beard</h3><p>The full reset. Fade, line-up and beard in one sit.</p></div><div><div class="pr">$50</div><small>Sample price</small></div></article>
+  <article class="sc" style="--i:5"><span class="n">06</span><div><h3>Kids cut</h3><p>Patient, quick and clean for the little ones, 12 and under.</p></div><div><div class="pr">$25</div><small>Sample price</small></div></article>
+ </div>
+</div></section>
+
+<section class="hz" id="styles"><div class="pin">
+ <div class="wrap head"><div class="lab">Styles we love</div><h2 class="h2 D">The <span class="S" style="color:var(--gold);font-size:.85em">lineup</span></h2></div>
+ <div class="track" id="track">
+  <div class="cut" style="--bg:linear-gradient(160deg,#1c1710,#0d0d0d)"><span class="ghost">01</span><svg viewBox="0 0 300 400" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d9a93f" stop-opacity=".0"/><stop offset="1" stop-color="#d9a93f" stop-opacity=".55"/></linearGradient></defs><path d="M60 330c0-120 20-210 90-210s90 90 90 210z" fill="url(#g1)"/><path d="M78 230c8-70 40-100 72-100s64 30 72 100" fill="none" stroke="#f1ece2" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 7"/></svg><h4>Low skin fade</h4><p>Clean and quiet. Goes with any length on top.</p></div>
+  <div class="cut" style="--bg:linear-gradient(160deg,#1a0f12,#0d0d0d)"><span class="ghost">02</span><svg viewBox="0 0 300 400" aria-hidden="true"><path d="M60 330c0-120 20-210 90-210s90 90 90 210z" fill="#c8323c" fill-opacity=".4"/><path d="M70 200c20-60 50-80 80-80s60 20 80 80" fill="none" stroke="#f1ece2" stroke-opacity=".6" stroke-width="2"/><path d="M60 250h180" stroke="#f1ece2" stroke-opacity=".3" stroke-dasharray="3 6"/></svg><h4>Taper + waves</h4><p>Tight sides, soft texture up top, brushed to shine.</p></div>
+  <div class="cut" style="--bg:linear-gradient(160deg,#0e1424,#0d0d0d)"><span class="ghost">03</span><svg viewBox="0 0 300 400" aria-hidden="true"><path d="M60 330c0-120 20-210 90-210s90 90 90 210z" fill="#2c5fc9" fill-opacity=".4"/><path d="M90 150l30-30 30 30 30-30 30 30" fill="none" stroke="#f1ece2" stroke-opacity=".6" stroke-width="2"/></svg><h4>Crop + line-up</h4><p>Short, sharp and low maintenance.</p></div>
+  <div class="cut" style="--bg:linear-gradient(160deg,#211a0a,#0d0d0d)"><span class="ghost">04</span><svg viewBox="0 0 300 400" aria-hidden="true"><path d="M60 330c0-120 20-210 90-210s90 90 90 210z" fill="#d9a93f" fill-opacity=".35"/><path d="M90 290c10 40 50 60 60 60s50-20 60-60" fill="none" stroke="#f1ece2" stroke-opacity=".7" stroke-width="3"/></svg><h4>Beard sculpt</h4><p>Shaped to your jaw, finished with a hot towel.</p></div>
+  <div class="cut" style="--bg:linear-gradient(160deg,#151515,#0d0d0d)"><span class="ghost">05</span><svg viewBox="0 0 300 400" aria-hidden="true"><path d="M60 330c0-120 20-210 90-210s90 90 90 210z" fill="#f1ece2" fill-opacity=".18"/><path d="M75 180c30-50 120-50 150 0" fill="none" stroke="#d9a93f" stroke-width="3"/></svg><h4>Mid fade + top</h4><p>The all-rounder. Tell us the height and we blend it.</p></div>
+ </div>
+ <div class="hzbar"><i id="hzp"></i></div>
+ <p class="wrap note" style="color:#7d776b;margin-top:14px">Illustrations are placeholders. The shop&rsquo;s own photos go here.</p>
+</div></section>
+
+<section class="sec" id="how"><div class="wrap">
+ <div class="lab rv">What to expect</div>
+ <h2 class="h2 D rv">Four steps. <span class="S" style="color:var(--gold);font-size:.85em">No rush.</span></h2>
+ <div class="steps">
+  <div class="st rv"><b>01</b><h5>Book online</h5><p>Pick a service, a day and a time that works.</p></div>
+  <div class="st rv"><b>02</b><h5>Talk it through</h5><p>Show a photo or describe the look before the clippers come on.</p></div>
+  <div class="st rv"><b>03</b><h5>The cut</h5><p>Take your time in the chair. Fade, shape, line-up, done right.</p></div>
+  <div class="st rv"><b>04</b><h5>Finish</h5><p>Hot towel, product and a mirror check before you leave.</p></div>
+ </div>
+</div></section>
+
+<section class="sec book" id="book"><div class="wrap">
+ <div class="bgrid">
+  <div>
+   <div class="lab">Book online</div>
+   <h2 class="h2 D">Grab your <span class="S">chair</span></h2>
+   <p style="max-width:470px;margin-top:18px;color:#3a362d">Choose a service, then a day and time. Open times are live and taken ones are crossed out.</p>
+   <div class="hours"><div><span>Tue to Fri</span><span>10 AM to 7 PM</span></div><div><span>Saturday</span><span>9 AM to 5 PM</span></div><div><span>Sun and Mon</span><span>Closed</span></div></div>
+   <p class="note">Sample hours for this concept.</p>
+  </div>
+  <div class="bkcard"><div data-booking="a-rod-cuts"></div><p class="note">Preview calendar with sample hours. Requests made here go to MAC Elite Consulting, not to a real barbershop.</p></div>
+ </div>
+</div></section>
+
+<footer><div class="wrap"><div class="S">A-Rod Cuts</div><p>Website concept by MAC Elite Consulting for a barbershop. Names, prices, hours and illustrations are samples and can be replaced with the shop&rsquo;s own.</p></div></footer>
+
+<div class="dock"><a class="btn ghost" href="#menu">Menu</a><a class="btn" href="#book">Book a chair</a></div>
+
+<script src="../js/booking.js" defer></script>
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(pointer:fine)').matches,desk=function(){return innerWidth>=900};
+var cur=$('#cur'),cnt=$('#cnt');
+if(document.documentElement.classList.contains('cp')){var n=0,t=setInterval(function(){n+=Math.ceil(Math.random()*9);if(n>=100){n=100;clearInterval(t);setTimeout(function(){cur.classList.add('out');document.documentElement.classList.remove('cp');try{sessionStorage.setItem('arc','1')}catch(e){}},350)}cnt.textContent=(n<10?'0':'')+n},70)}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+$$('.rv').forEach(function(e){io.observe(e)});
+var nav=$('#nav'),bar=$('#bar'),mq=$('#mq1'),bgs=$$('.hero .bg div'),hz=$('.hz'),track=$('#track'),hzp=$('#hzp'),cards=$$('.sc');
+function tick(){
+ var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+ nav.classList.toggle('s',y>40);bar.style.width=(y/h*100)+'%';
+ if(!reduce){
+  mq.style.transform='translateX('+(-(y*.35)%1200)+'px)';
+  bgs.forEach(function(d){d.style.transform='translateX('+(y*parseFloat(d.dataset.sp)*3)+'px)'});
+  if(desk()){
+   var r=hz.getBoundingClientRect(),tot=hz.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/tot)),max=track.scrollWidth-innerWidth+innerWidth*.12;
+   track.style.transform='translateX('+(-p*max)+'px)';hzp.style.width=(p*100)+'%';
+   cards.forEach(function(c,i){var nx=cards[i+1];if(!nx)return;var d=nx.getBoundingClientRect().top-c.getBoundingClientRect().top;var k=Math.max(0,Math.min(1,1-d/300));c.style.transform='scale('+(1-k*.05)+')';c.style.filter='brightness('+(1-k*.45)+')'})
+  }else{track.style.transform='';cards.forEach(function(c){c.style.transform='';c.style.filter=''})}
+ }
+}
+addEventListener('scroll',function(){requestAnimationFrame(tick)},{passive:true});addEventListener('resize',tick);tick();
+if(fine&&!reduce){var ring=$('#ring'),x=0,y=0,tx=0,ty=0;addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY},{passive:true});
+ (function l(){x+=(tx-x)*.2;y+=(ty-y)*.2;var b=ring.classList.contains('big')?37:9;ring.style.transform='translate('+(x-b)+'px,'+(y-b)+'px)';requestAnimationFrame(l)})();
+ $$('.btn,.sc,.cut').forEach(function(e){e.addEventListener('mouseenter',function(){ring.classList.add('big');ring.textContent=e.dataset.c||(e.classList.contains('btn')?'GO':'')});e.addEventListener('mouseleave',function(){ring.classList.remove('big');ring.textContent=''})});
+ $$('.mag').forEach(function(b){b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.22)+'px,'+((e.clientY-r.top-r.height/2)*.3)+'px)'});b.addEventListener('mouseleave',function(){b.style.transform=''})})}
+})();
+</script>
+<script src="../_kit/track.js" defer></script>
+</body>
+</html>
