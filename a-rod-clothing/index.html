@@ -119,6 +119,10 @@ footer p{color:var(--mut);font-size:13px;max-width:560px;margin:0 auto}
  #ring{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1,#cur .nm{clip-path:none}#cur{display:none!important}}
+.nr{display:flex;align-items:center;gap:14px}
+.lgbtn{font:800 11px/1 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:11px 16px;border-radius:999px;background:transparent;color:inherit;border:1.5px solid #ffffff3d;cursor:pointer;transition:.25s}
+.lgbtn:hover{border-color:var(var(--lime));color:var(var(--lime))}
+@media(max-width:900px){.lgbtn{padding:10px 13px;font-size:10px}.nr .btn{display:none}}
 </style>
 </head>
 <body>
@@ -128,7 +132,7 @@ footer p{color:var(--mut);font-size:13px;max-width:560px;margin:0 auto}
 <nav id="nav"><div class="wrap">
  <a href="#top" class="logo S chrome">A-Rod</a>
  <ul><li><a href="#drop">Drop 01</a></li><li><a href="#code">The code</a></li><li><a href="#list">The list</a></li></ul>
- <a href="#drop" class="cart">Bag <b id="cn">0</b></a>
+ <div class="nr"><button type="button" class="lgbtn" id="lg">Español</button><a href="#drop" class="cart"><span>Bag</span> <b id="cn">0</b></a></div>
 </div></nav>
 
 <header class="hero" id="top">
@@ -223,6 +227,36 @@ if(fine&&!reduce){var ring=$('#ring'),x=0,y=0,tx=0,ty=0;addEventListener('mousem
  (function l(){x+=(tx-x)*.2;y+=(ty-y)*.2;var b=ring.classList.contains('big')?42:8;ring.style.transform='translate('+(x-b)+'px,'+(y-b)+'px)';requestAnimationFrame(l)})();
  $$('.btn,.pc,.mc,button').forEach(function(e){e.addEventListener('mouseenter',function(){ring.classList.add('big');ring.textContent=e.dataset.c||(e.classList.contains('pc')?'VIEW':'')});e.addEventListener('mouseleave',function(){ring.classList.remove('big');ring.textContent=''})});
  var hero=$('.hero');hero.addEventListener('mousemove',function(e){var cx=(e.clientX/innerWidth-.5),cy=(e.clientY/innerHeight-.5);$('#h1').style.transform='translate('+(cx*24)+'px,'+(cy*16)+'px)'})}
+})();
+</script>
+<script>
+(function(){
+var RAW={"The": "El", "first": "primer", "drop": "drop", "Three rules.": "Tres reglas.", "no shortcuts.": "sin atajos.", "Get first dibs on": "Sé el primero en", "every drop.": "cada drop.", "Email": "Correo", "The code": "El código", "The list": "La lista", "Bag": "Bolsa", "Designer streetwear · Concept": "Moda urbana de diseñador · Concepto", "Made loud. Worn quiet.": "Hecho con fuerza. Usado con calma.", "Elevated street pieces with attitude, cut for the way you actually move through the city.": "Piezas urbanas de alto nivel con actitud, cortadas para cómo te mueves de verdad por la ciudad.", "Shop Drop 01": "Comprar Drop 01", "Sample concept · Scroll": "Concepto de muestra · Desliza", "Designer streetwear": "Moda urbana de diseñador", "Limited drops": "Ediciones limitadas", "Made to be seen": "Hecho para lucirse", "Drop 01 · Sample pieces": "Drop 01 · Piezas de muestra", "Concept pieces drawn for this preview. Names and prices are samples, swapped for the real line later.": "Piezas de concepto dibujadas para esta vista previa. Los nombres y precios son de muestra y se cambian por los de la línea real.", "Heavy tee": "Playera gruesa", "Oversized hoodie": "Sudadera oversize", "Boxy crewneck": "Suéter cuello redondo", "Six panel cap": "Gorra de seis paneles", "Noir Script Tee": "Playera Noir Script", "Caribe Hoodie": "Sudadera Caribe", "Volt Tee": "Playera Volt", "Bone Crewneck": "Suéter Bone", "Azul Hoodie": "Sudadera Azul", "Cap, Script": "Gorra Script", "Add to bag": "Agregar a la bolsa", "In your bag": "En tu bolsa", "Sample": "Muestra", "Heavy fabric, clean fit": "Tela pesada, corte limpio", "Pieces built on weight and shape first. This is where the real fabric and fit notes go.": "Piezas hechas primero con peso y forma. Aquí van las notas reales de tela y corte.", "Small runs only": "Solo tiradas pequeñas", "Limited drops keep every piece special. Drop sizes and dates are set by the designer.": "Las ediciones limitadas hacen especial cada pieza. El tamaño y las fechas los define el diseñador.", "One designer, one vision": "Un diseñador, una visión", "The line is designed by A-Rod. His own story and photos belong in this spot.": "La línea la diseña A-Rod. Su historia y sus fotos van en este espacio.", "Street. Luxury. Culture.": "Calle. Lujo. Cultura.", "Drop dates and early access land in your inbox first.": "Las fechas de cada drop y el acceso anticipado llegan primero a tu correo.", "Join the list": "Únete a la lista", "Preview only: nothing was sent or saved.": "Solo vista previa: no se envió ni se guardó nada.", "Your email": "Tu correo", "Concept page. This sign-up is a demo and doesn’t collect anything.": "Página de concepto. Este registro es una demostración y no recopila nada.", "Website concept by MAC Elite Consulting for a designer clothing line. Product art, names and prices are samples and can be replaced with the designer’s own.": "Concepto de sitio web de MAC Elite Consulting para una línea de ropa de diseñador. El arte, los nombres y los precios son de muestra y pueden cambiarse por los del diseñador.", "Shop": "Comprar"},LOADKIT=false,ES={};
+function nk(s){return s.replace(/\u2019/g,"'").replace(/\s+/g,' ').trim()}
+for(var k in RAW)ES[nk(k)]=RAW[k];
+var KEY='arlang:'+location.pathname,on=false,orig=new WeakMap(),oa=new WeakMap(),btn=document.getElementById('lg');
+function has(k){return Object.prototype.hasOwnProperty.call(ES,k)}
+function walk(){
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest('svg,[data-booking],#lg,.pc button'))return 3;return n.nodeValue.trim()?1:3}}),n,list=[];
+ while(n=w.nextNode())list.push(n);
+ list.forEach(function(n){
+  if(on){var t=orig.has(n)?orig.get(n):n.nodeValue,k=nk(t);if(has(k)){if(!orig.has(n))orig.set(n,t);var lead=t.match(/^\s*/)[0],tail=t.match(/\s*$/)[0];n.nodeValue=lead+ES[k]+tail}}
+  else if(orig.has(n)){n.nodeValue=orig.get(n);orig.delete(n)}
+ });
+ [].forEach.call(document.querySelectorAll('.pc button'),function(b){var inb=b.classList.contains('on');b.textContent=on?ES[inb?'In your bag':'Add to bag']:(inb?'In your bag':'Add to bag')});
+ [].forEach.call(document.querySelectorAll('[placeholder],[aria-label]'),function(i){
+  ['placeholder','aria-label'].forEach(function(at){if(!i.hasAttribute(at))return;var key='en'+at.replace('-','');if(on){if(!i.dataset[key])i.dataset[key]=i.getAttribute(at);var k=nk(i.dataset[key]);if(has(k))i.setAttribute(at,ES[k])}else if(i.dataset[key]){i.setAttribute(at,i.dataset[key])}})});
+ document.documentElement.lang=on?'es':'en';
+ if(btn){btn.textContent=on?'English':'Español';btn.setAttribute('aria-label',on?'Switch to English':'Cambiar a español')}
+}
+function kit(cb){if(window.MAC_ES)return cb();var n=0;['es-dict','es'].forEach(function(f){var s=document.createElement('script');s.src='../_kit/'+f+'.js';s.async=false;s.onload=function(){if(++n===2)cb()};document.head.appendChild(s)})}
+function set(v){on=v;walk();if(LOADKIT){if(on)kit(function(){window.MAC_ES.set(true)});else if(window.MAC_ES)window.MAC_ES.set(false)}try{localStorage.setItem(KEY,on?'es':'en')}catch(e){}}
+if(btn)btn.addEventListener('click',function(){set(!on)});
+document.addEventListener('click',function(e){if(on&&e.target.closest&&e.target.closest('.pc button'))setTimeout(walk,0)});
+var want=null;try{want=localStorage.getItem(KEY)}catch(e){}
+var q=(location.search.match(/[?&]lang=(es|en)\b/)||[])[1];if(q)want=q;
+function init(){if(want==='es')set(true)}
+if(document.readyState==='complete')setTimeout(init,60);else addEventListener('load',function(){setTimeout(init,60)});
 })();
 </script>
 <script src="../_kit/track.js" defer></script>

@@ -118,6 +118,10 @@ footer p{color:var(--mut);font-size:14px;max-width:560px;margin:14px auto 0}
  #ring{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 .S{clip-path:none}#cur{display:none!important}}
+.nr{display:flex;align-items:center;gap:14px}
+.lgbtn{font:800 11px/1 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:11px 16px;border-radius:999px;background:transparent;color:inherit;border:1.5px solid #ffffff3d;cursor:pointer;transition:.25s}
+.lgbtn:hover{border-color:var(var(--gold));color:var(var(--gold))}
+@media(max-width:900px){.lgbtn{padding:10px 13px;font-size:10px}.nr .btn{display:none}}
 </style>
 </head>
 <body>
@@ -127,7 +131,7 @@ footer p{color:var(--mut);font-size:14px;max-width:560px;margin:14px auto 0}
 <nav id="nav"><div class="wrap">
  <a href="#top" class="logo"><span class="S">A-Rod</span><small>CUTS</small></a>
  <ul><li><a href="#menu">Menu</a></li><li><a href="#styles">Styles</a></li><li><a href="#how">The chair</a></li><li><a href="#book">Book</a></li></ul>
- <a href="#book" class="btn mag">Book a chair</a>
+ <div class="nr"><button type="button" class="lgbtn" id="lg">Español</button><a href="#book" class="btn mag">Book a chair</a></div>
 </div></nav>
 
 <header class="hero" id="top">
@@ -228,6 +232,36 @@ if(fine&&!reduce){var ring=$('#ring'),x=0,y=0,tx=0,ty=0;addEventListener('mousem
  (function l(){x+=(tx-x)*.2;y+=(ty-y)*.2;var b=ring.classList.contains('big')?37:9;ring.style.transform='translate('+(x-b)+'px,'+(y-b)+'px)';requestAnimationFrame(l)})();
  $$('.btn,.sc,.cut').forEach(function(e){e.addEventListener('mouseenter',function(){ring.classList.add('big');ring.textContent=e.dataset.c||(e.classList.contains('btn')?'GO':'')});e.addEventListener('mouseleave',function(){ring.classList.remove('big');ring.textContent=''})});
  $$('.mag').forEach(function(b){b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.22)+'px,'+((e.clientY-r.top-r.height/2)*.3)+'px)'});b.addEventListener('mouseleave',function(){b.style.transform=''})})}
+})();
+</script>
+<script>
+(function(){
+var RAW={"Step in": "Entra", "looking": "luciendo", "sharp.": "fino.", "Pick your": "Elige tu", "cut": "corte", "The": "La", "lineup": "selección", "Four steps.": "Cuatro pasos.", "No rush.": "Sin prisa.", "Grab your": "Aparta tu", "chair": "silla", "FRESH CUT FRESH CUT FRESH CUT": "CORTE FRESCO CORTE FRESCO CORTE FRESCO", "LINE UP LINE UP LINE UP LINE UP": "DELINEADO DELINEADO DELINEADO DELINEADO", "SKIN FADE SKIN FADE SKIN FADE": "DEGRADADO DEGRADADO DEGRADADO", "A-Rod Cuts": "A-Rod Cuts", "Menu": "Menú", "Styles": "Estilos", "The chair": "La silla", "Book": "Reservar", "Book a chair": "Reservar silla", "Barbershop · Concept": "Barbería · Concepto", "Clean fades, crisp line-ups and beard work, done with patience. Pick your time, sit down, and walk out right.": "Degradados limpios, delineados precisos y trabajo de barba, hechos con paciencia. Elige tu hora, siéntate y sal luciendo bien.", "See the menu": "Ver el menú", "Sample": "Muestra", "Concept illustration": "Ilustración de concepto", "SKIN FADES": "DEGRADADOS", "LINE-UPS": "DELINEADOS", "BEARD WORK": "BARBA", "HOT TOWEL": "TOALLA CALIENTE", "KIDS CUTS": "CORTES INFANTILES", "The menu": "El menú", "Sample services and prices for this concept. The real menu and prices are set by the shop.": "Servicios y precios de muestra para este concepto. El menú y los precios reales los define la barbería.", "Haircut": "Corte", "Scissor and clipper work, shaped to your head and how you wear it.": "Trabajo de tijera y máquina, adaptado a tu cabeza y a cómo lo llevas.", "Sample price": "Precio de muestra", "Skin fade": "Degradado a piel", "Low, mid or high, blended from the skin up with no harsh lines.": "Bajo, medio o alto, difuminado desde la piel y sin líneas marcadas.", "Line-up": "Delineado", "Sharp edges on the hairline, temples and neck so the shape pops.": "Bordes definidos en la frente, las patillas y la nuca para resaltar la forma.", "Beard trim": "Arreglo de barba", "Shape, taper and a hot towel finish to keep it neat.": "Forma, degradado y toalla caliente para mantenerla impecable.", "Cut + beard": "Corte + barba", "The full reset. Fade, line-up and beard in one sit.": "El cambio completo. Degradado, delineado y barba en una sola sentada.", "Kids cut": "Corte infantil", "Patient, quick and clean for the little ones, 12 and under.": "Paciente, rápido y limpio para los más pequeños, de 12 años o menos.", "Styles we love": "Estilos que nos gustan", "Low skin fade": "Degradado bajo", "Clean and quiet. Goes with any length on top.": "Limpio y discreto. Va con cualquier largo arriba.", "Taper + waves": "Taper + ondas", "Tight sides, soft texture up top, brushed to shine.": "Lados cortos, textura suave arriba, cepillado para dar brillo.", "Crop + line-up": "Corte corto + delineado", "Short, sharp and low maintenance.": "Corto, definido y fácil de mantener.", "Beard sculpt": "Barba esculpida", "Shaped to your jaw, finished with a hot towel.": "Moldeada a tu mandíbula y rematada con toalla caliente.", "Mid fade + top": "Degradado medio + arriba", "The all-rounder. Tell us the height and we blend it.": "El versátil. Dinos la altura y la difuminamos.", "Illustrations are placeholders. The shop’s own photos go here.": "Las ilustraciones son marcadores. Aquí van las fotos de la barbería.", "What to expect": "Qué esperar", "Book online": "Reserva en línea", "Pick a service, a day and a time that works.": "Elige un servicio, un día y una hora que te convenga.", "Talk it through": "Lo platicamos", "Show a photo or describe the look before the clippers come on.": "Muestra una foto o describe el estilo antes de encender la máquina.", "The cut": "El corte", "Take your time in the chair. Fade, shape, line-up, done right.": "Tómate tu tiempo en la silla. Degradado, forma y delineado, bien hechos.", "Finish": "Acabado", "Hot towel, product and a mirror check before you leave.": "Toalla caliente, producto y un vistazo al espejo antes de irte.", "Choose a service, then a day and time. Open times are live and taken ones are crossed out.": "Elige un servicio, luego un día y una hora. Los horarios libres son en vivo y los ocupados aparecen tachados.", "Tue to Fri": "Mar a vie", "10 AM to 7 PM": "10 AM a 7 PM", "Saturday": "Sábado", "9 AM to 5 PM": "9 AM a 5 PM", "Sun and Mon": "Dom y lun", "Closed": "Cerrado", "Sample hours for this concept.": "Horario de muestra para este concepto.", "Preview calendar with sample hours. Requests made here go to MAC Elite Consulting, not to a real barbershop.": "Calendario de vista previa con horario de muestra. Las solicitudes hechas aquí llegan a MAC Elite Consulting, no a una barbería real.", "Website concept by MAC Elite Consulting for a barbershop. Names, prices, hours and illustrations are samples and can be replaced with the shop’s own.": "Concepto de sitio web de MAC Elite Consulting para una barbería. Los nombres, precios, horarios e ilustraciones son de muestra y pueden cambiarse por los de la barbería."},LOADKIT=true,ES={};
+function nk(s){return s.replace(/\u2019/g,"'").replace(/\s+/g,' ').trim()}
+for(var k in RAW)ES[nk(k)]=RAW[k];
+var KEY='arlang:'+location.pathname,on=false,orig=new WeakMap(),oa=new WeakMap(),btn=document.getElementById('lg');
+function has(k){return Object.prototype.hasOwnProperty.call(ES,k)}
+function walk(){
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest('svg,[data-booking],#lg,.pc button'))return 3;return n.nodeValue.trim()?1:3}}),n,list=[];
+ while(n=w.nextNode())list.push(n);
+ list.forEach(function(n){
+  if(on){var t=orig.has(n)?orig.get(n):n.nodeValue,k=nk(t);if(has(k)){if(!orig.has(n))orig.set(n,t);var lead=t.match(/^\s*/)[0],tail=t.match(/\s*$/)[0];n.nodeValue=lead+ES[k]+tail}}
+  else if(orig.has(n)){n.nodeValue=orig.get(n);orig.delete(n)}
+ });
+ [].forEach.call(document.querySelectorAll('.pc button'),function(b){var inb=b.classList.contains('on');b.textContent=on?ES[inb?'In your bag':'Add to bag']:(inb?'In your bag':'Add to bag')});
+ [].forEach.call(document.querySelectorAll('[placeholder],[aria-label]'),function(i){
+  ['placeholder','aria-label'].forEach(function(at){if(!i.hasAttribute(at))return;var key='en'+at.replace('-','');if(on){if(!i.dataset[key])i.dataset[key]=i.getAttribute(at);var k=nk(i.dataset[key]);if(has(k))i.setAttribute(at,ES[k])}else if(i.dataset[key]){i.setAttribute(at,i.dataset[key])}})});
+ document.documentElement.lang=on?'es':'en';
+ if(btn){btn.textContent=on?'English':'Español';btn.setAttribute('aria-label',on?'Switch to English':'Cambiar a español')}
+}
+function kit(cb){if(window.MAC_ES)return cb();var n=0;['es-dict','es'].forEach(function(f){var s=document.createElement('script');s.src='../_kit/'+f+'.js';s.async=false;s.onload=function(){if(++n===2)cb()};document.head.appendChild(s)})}
+function set(v){on=v;walk();if(LOADKIT){if(on)kit(function(){window.MAC_ES.set(true)});else if(window.MAC_ES)window.MAC_ES.set(false)}try{localStorage.setItem(KEY,on?'es':'en')}catch(e){}}
+if(btn)btn.addEventListener('click',function(){set(!on)});
+document.addEventListener('click',function(e){if(on&&e.target.closest&&e.target.closest('.pc button'))setTimeout(walk,0)});
+var want=null;try{want=localStorage.getItem(KEY)}catch(e){}
+var q=(location.search.match(/[?&]lang=(es|en)\b/)||[])[1];if(q)want=q;
+function init(){if(want==='es')set(true)}
+if(document.readyState==='complete')setTimeout(init,60);else addEventListener('load',function(){setTimeout(init,60)});
 })();
 </script>
 <script src="../_kit/track.js" defer></script>
